@@ -1,33 +1,72 @@
 {
   "week": "2026-W49",
-  "generated": "2026-12-05T04:41:46.150373+00:00",
+  "generated": "2026-12-05T05:02:16.798479+00:00",
   "method": "rules",
-  "editor_note": "30 relevant updates this week, most of them on EU reporting (CSRD / ESRS), Carbon pricing & markets. 1 flagged as potentially high impact.",
+  "editor_note": "33 relevant updates this week, mostly on Decarbonisation and National policy & reports. 2 flagged as potentially high impact.",
+  "category_notes": {},
+  "categories": {
+    "emissions_accounting": "Emissions accounting",
+    "decarbonisation": "Decarbonisation",
+    "reporting_regulation": "Reporting & disclosure",
+    "carbon_markets": "Carbon markets & pricing",
+    "national_policy": "National policy & reports"
+  },
   "items": [
     {
-      "title": "European Union adopts Omnibus Directive amending CSRD and CS3D | Italy | Global law firm",
-      "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOeHlzclB0VlEzbWlZQk1RNklVaGpGdWpZcnp2UFNZenBRTUcyc2d2bHh2dkVFU2IzcXotRG5MbXB2RmhLSVFPbGNHb0ZWTkpIMXhOa05JeEJkYzg1WTlsdnF4Unl0akdKcG9YR3N1V1RITUFqWUtmbGtkRGh4RUk3Y2pSdkFTSmhEZ21ZVTBtVmxZVjY5aG8zUDRKdXdRbTZYdXMxb0NhZG4za1hkdDhjUFhiR2JPTkUwNnY0ZFdfTEZmUTBUUlVGVUpsS1dXNFpmS2VGTGYzaEZOcjh6Y1lj?oc=5",
-      "source": "News – EU reporting (CSRD/ESRS/Omnibus)",
-      "publisher": "Norton Rose Fulbright",
-      "published": "2026-12-01T07:16:02+00:00",
-      "description": "",
-      "trust": 3,
-      "topics": [
-        "eu_reporting"
-      ],
+      "title": "Transmission lines are the big winner of new permitting reform bill",
+      "link": "https://www.canarymedia.com/articles/transmission/transmission-lines-winner-permitting-reform-bill",
+      "source": "Canary Media",
+      "publisher": "Canary Media",
+      "published": "2026-12-02T21:00:00+00:00",
+      "description": "The massive energy permitting reform bill passed by Congress on Tuesday has driven a wedge between traditional allies in the environmental and clean energy fields. But both sides agree that a lack of high-voltage power lines is the chief barrier to unleashing solar, wind, and energy storage. And the Bipartisan…",
+      "trust": 2,
+      "domain": "canarymedia.com",
+      "vetted_feed": true,
+      "category": "decarbonisation",
+      "scores": {
+        "decarbonisation": 2,
+        "national_policy": 2
+      },
       "jurisdictions": [
-        "EU"
+        "US"
       ],
-      "score": 12,
+      "score": 4,
       "impact": "high",
       "matched": [
-        "CSRD",
-        "omnibus"
+        "clean energy",
+        "Congress"
       ],
-      "summary": "",
+      "summary": "The massive energy permitting reform bill passed by Congress on Tuesday has driven a wedge between traditional allies in the environmental and clean energy fields. But both sides agree that a lack of high-voltage power lines is the chief barrier…",
       "why_it_matters": "",
       "summarised_by": "rules",
-      "id": "c3ba670ace185587"
+      "id": "9b89b917664e32a2"
+    },
+    {
+      "title": "COP31 Bulletin Day 12: Divisions on fossil fuels, adaptation finance and trade set to delay deal until Sunday",
+      "link": "https://www.climatechangenews.com/2026/11/21/cop31-bulletin-day-12-dont-ignore-us-panama-warns-as-cop31-runs-into-overtime/",
+      "source": "Climate Home News",
+      "publisher": "Climate Home News",
+      "published": "2026-11-21T07:46:00+00:00",
+      "description": "A COP31 cover decision is not likely to be adopted before 9am on Sunday, with many negotiators complaining they had not yet seen the full text The post COP31 Bulletin Day 12: Divisions on fossil fuels, adaptation finance and trade set to delay deal until Sunday appeared first on Climate Home News .",
+      "trust": 2,
+      "domain": "climatechangenews.com",
+      "vetted_feed": true,
+      "category": "national_policy",
+      "scores": {
+        "national_policy": 4
+      },
+      "jurisdictions": [
+        "Global"
+      ],
+      "score": 4,
+      "impact": "high",
+      "matched": [
+        "COP31"
+      ],
+      "summary": "A COP31 cover decision is not likely to be adopted before 9am on Sunday, with many negotiators complaining they had not yet seen the full text The post COP31 Bulletin Day 12: Divisions on fossil fuels, adaptation finance and trade…",
+      "why_it_matters": "",
+      "summarised_by": "rules",
+      "id": "f4c038f13d30d090"
     },
     {
       "title": "EFRAG seeks views on ISSB nature proposals",
@@ -37,75 +76,28 @@
       "published": "2026-11-30T14:38:36+00:00",
       "description": "The European Financial Reporting Advisory Group (EFRAG) has opened a consultation on its draft response to the International Sustainability Standards Board’s (ISSB) proposed Practice Statement on nature-related disclosures. The draft focuses on how well the proposals fit with the European Sustainability Reporting Standards (ESRS). EFRAG wants its comment letter to outline the European perspective and […]",
       "trust": 1,
-      "topics": [
-        "eu_reporting",
-        "issb"
-      ],
+      "domain": "xbrl.org",
+      "vetted_feed": true,
+      "category": "reporting_regulation",
+      "scores": {
+        "reporting_regulation": 18
+      },
       "jurisdictions": [
         "EU",
         "Global"
       ],
-      "score": 15,
+      "score": 18,
       "impact": "medium",
       "matched": [
         "EFRAG",
         "ESRS",
-        "ISSB"
+        "ISSB",
+        "sustainability reporting"
       ],
       "summary": "The European Financial Reporting Advisory Group (EFRAG) has opened a consultation on its draft response to the International Sustainability Standards Board’s (ISSB) proposed Practice Statement on nature-related disclosures. The draft focuses on how well the proposals fit with the European…",
       "why_it_matters": "",
       "summarised_by": "rules",
       "id": "cc27feae3fe31aed"
-    },
-    {
-      "title": "TNFD urges ISSB to elevate nature disclosure guidance into a formal sustainability reporting standard",
-      "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNOUU0OWNMb3VKbzE0UXlfYU43X3Nzb29PcDhzQmZEMklqTVF4UkFsM090NkFCTnZoWGZMWWVnbGU5MUk1OFFBMVhtdnNxMGZHQ1NwLVA1SnVocTdsS3NRUGZTOFB1dWJaLXFjY0tGVHA1bElQcng4UGdVczY2eFZRa2kwOFZIemNzYTdFRjBuaWdzS2tjR1NLcUlUMkV2Uk1qZ2RROUxXeUJsU3Q1UDNGMmJMSmhOTmItRGptQ2xuNHh2ODMybU5CQVJERU81UDJjQXhncW1HSGpHUQ?oc=5",
-      "source": "News – ISSB adoption",
-      "publisher": "Africa Sustainability Matters",
-      "published": "2026-12-01T07:12:58+00:00",
-      "description": "",
-      "trust": 3,
-      "topics": [
-        "issb"
-      ],
-      "jurisdictions": [
-        "Global"
-      ],
-      "score": 12,
-      "impact": "medium",
-      "matched": [
-        "ISSB",
-        "TNFD"
-      ],
-      "summary": "",
-      "why_it_matters": "",
-      "summarised_by": "rules",
-      "id": "28e2a7bc73147ade"
-    },
-    {
-      "title": "TNFD Calls on ISSB to Upgrade Nature Guidance to a Standard With Required Metrics",
-      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBka0twbjd2Y3JUelYyNDRwSnJNMFFZZ0wtNmI3dDZ1OXAyRjh2RVZPeXlVRFB3d0lQTmlNWHJwcW1GSTk0U3k0dVFrR0lEeG1sWmVMZW4zb0RMcmk2MEZLdHQ3UGY3STNTNmc?oc=5",
-      "source": "News – ISSB adoption",
-      "publisher": "ESG News",
-      "published": "2026-11-24T08:00:00+00:00",
-      "description": "",
-      "trust": 3,
-      "topics": [
-        "issb"
-      ],
-      "jurisdictions": [
-        "Global"
-      ],
-      "score": 12,
-      "impact": "medium",
-      "matched": [
-        "ISSB",
-        "TNFD"
-      ],
-      "summary": "",
-      "why_it_matters": "",
-      "summarised_by": "rules",
-      "id": "69ab4707f5de53cf"
     },
     {
       "title": "Commission consults on sustainability assurance standard",
@@ -115,21 +107,23 @@
       "published": "2026-11-30T14:45:42+00:00",
       "description": "The European Commission is consulting on the limited assurance standard that auditors and other assurance providers will apply to sustainability reporting under the Corporate Sustainability Reporting Directive (CSRD). The consultation draws on technical advice from the Committee of European Auditing Oversight Bodies (CEAOB), which uses the International Standard on Sustainability Assurance (ISSA) 5000 as its […]",
       "trust": 1,
-      "topics": [
-        "eu_reporting",
-        "assurance"
-      ],
+      "domain": "xbrl.org",
+      "vetted_feed": true,
+      "category": "reporting_regulation",
+      "scores": {
+        "reporting_regulation": 9,
+        "national_policy": 2
+      },
       "jurisdictions": [
-        "EU",
-        "Global"
+        "EU"
       ],
       "score": 11,
       "impact": "medium",
       "matched": [
-        "assurance",
         "CSRD",
-        "ISSA",
-        "limited assurance"
+        "European Commission",
+        "limited assurance",
+        "sustainability reporting"
       ],
       "summary": "The European Commission is consulting on the limited assurance standard that auditors and other assurance providers will apply to sustainability reporting under the Corporate Sustainability Reporting Directive (CSRD). The consultation draws on technical advice from the Committee of European Auditing…",
       "why_it_matters": "",
@@ -137,200 +131,192 @@
       "id": "fe40ae35aea70bf3"
     },
     {
-      "title": "WWF response to ISSB consultation on nature-related disclosures",
-      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBMb2lIcFZiMkQwZEw0dDNfUUNWNDc4eU9RMURtdXJaV3dqZFkxUnVQV0s2NVpkaWxJUXJmRHRDT0RneG5CVWZkaDNUZGROWFVoejlnNldxb2NwLTh0bFhQMTJwYmFkUi1VYThLSF9kb1FpUzh3dFdnRmVWcw?oc=5",
-      "source": "News – ISSB adoption",
-      "publisher": "Panda.org",
-      "published": "2026-12-03T09:23:12+00:00",
+      "title": "Campaigners challenge Tesco store plans over Scope 3 emissions",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQb0J3Smlzd3RYd1hjMUlCanRzdXRiUDZISHgwMGU4SXY3b3ZXbnlETXFLVHRjRnlzT25SaHhFblBWdFFHNFNPQ3c1ZVI2S0lCakd5Zzl2Nk5mWE54dk43RDB3Q05aV0JoYkVnRVplM0R0aHJtS1JNWjRTT2lDWkFIX09EeG9xcVlTU2l5TNIBmAFBVV95cUxOZTVUamRlYmhONmtXdS1XX3hyVkkySlJfTGJKalpNYlBrVEI0SzlKY1d1TDJQREM5MGhMamN6bVMwanJpMXZ1MnN0eUNGOWVJTDFZSm4xOGdXdXBfalVQSmY3RHhMdng3aVBvREE2STBaQlM5ZXdqaUNGdmExcFBJcVltTVk5MTdubExielI3Y2t3b0t1TDdvRA?oc=5",
+      "source": "News – emissions accounting",
+      "publisher": "edie",
+      "published": "2026-12-04T14:34:40+00:00",
       "description": "",
       "trust": 3,
-      "topics": [
-        "issb"
-      ],
-      "jurisdictions": [
-        "Global"
-      ],
+      "domain": "edie.net",
+      "vetted_feed": false,
+      "category": "emissions_accounting",
+      "scores": {
+        "emissions_accounting": 6
+      },
+      "jurisdictions": [],
       "score": 6,
       "impact": "medium",
       "matched": [
-        "ISSB"
-      ],
-      "summary": "",
-      "why_it_matters": "",
-      "summarised_by": "rules",
-      "id": "79ceab65d4d4db8d"
-    },
-    {
-      "title": "Update On Dutch CSRD Implementation: Revised Draft Implementation Decree Published And Submitted To Parliament",
-      "link": "https://news.google.com/rss/articles/CBMikgJBVV95cUxPR00zaDFSQmFBYzQwRG9EdFdtMzhnRG9nbjJnNGVYMnh0VFk5ZXlTQWdDWV81UHk1c2I4Z0VJRnphTUZkSWltazF2OEFVOFBVbDlMSVJUZGFCcHRKRl9iMXJuTm0zbWJDOV9iRk1wN2JHeVF4bE1DUEtPd0ZzdGZLMW51VzFxSmhYLV9LdU5fWEFGMlBFdVhOM01DVDVXNWZsR2VONkhsZnl5Q3p2V1BXNVlVQURzaE1ncjJ1NjA4M2tMNS1ES3JJX3U5S2tHSG9iNjZOYTY3eVFZNmlkVnI0NnkybTQwcTRfZ01IU3ZUSDhuY1ByOXpIMzZoZDJPb3pHUlNNUDFGZmhYOXFXRzJ1Zm9n?oc=5",
-      "source": "News – EU reporting (CSRD/ESRS/Omnibus)",
-      "publisher": "Legal 500",
-      "published": "2026-11-26T20:17:27+00:00",
-      "description": "",
-      "trust": 3,
-      "topics": [
-        "eu_reporting"
-      ],
-      "jurisdictions": [
-        "EU"
-      ],
-      "score": 6,
-      "impact": "medium",
-      "matched": [
-        "CSRD"
-      ],
-      "summary": "",
-      "why_it_matters": "",
-      "summarised_by": "rules",
-      "id": "4a73d3a731c4d39f"
-    },
-    {
-      "title": "[SMM Steel] China: CISA backs MOFCOM's CBAM consultation; billet default 102% above major mills' actual emissions",
-      "link": "https://news.google.com/rss/articles/CBMijgJBVV95cUxNRVF1NVUzSzNlTDQzREs4WWJobHZvZ21wM3d2SHVEalNJUzdqMS12bzhjTS1VNmFEU181bmNyaFlnSHBtcG5nNUFzeWl3cm0wb0YzaUo4cGpuODI5cGd5YlhteGluYlNIV3pyMEVSeG1CWTRwOU1lRmdMSWI5OUhkd05TZU1VY2x2U0hiVjFfeVNmSG5xR29EU2xmd3JZX0FRUkdralhHdkRibkREMnlSRDZTY2tsai1JaTN6S0NFWmduWFNGaGotSzM5RHl1ZUh2UEZuZnd2Wk5MMENDZTRfMVVtNzZaeFh0U3ZhVWZqUUpxam9VcVg4MGhfWjFsbktrOGRITV90OUt4VnloQVE?oc=5",
-      "source": "News – Carbon pricing & CBAM",
-      "publisher": "Shanghai Metals Market",
-      "published": "2026-12-04T07:38:00+00:00",
-      "description": "",
-      "trust": 3,
-      "topics": [
-        "carbon_markets"
-      ],
-      "jurisdictions": [
-        "Global"
-      ],
-      "score": 4,
-      "impact": "medium",
-      "matched": [
-        "CBAM"
-      ],
-      "summary": "",
-      "why_it_matters": "",
-      "summarised_by": "rules",
-      "id": "5f467579aa1cea61"
-    },
-    {
-      "title": "China consults businesses on impact of EU CBAM on trade",
-      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNNUxfOHBYMm4zcE1zc1hFRC1YTFYzUFNJMFRyQVgxbkwzOElxVnFzVEYtd3VXVGVOR2hmeVRXclFBZkE0cWtVdWU5OE5NNjFUTHNmZFlEMExrTmg3MV81Q2s3czRCbF9hRmplcTdxWGtaOV9iWHhlTmExV3EzckplMWFTbzd1Zkh0YVRR0gGQAUFVX3lxTE9qdWc0QVlEeFE4eFRZSjhlNEYwdHRrcy1hUEttTUNFYW1VSGJON0pZZmk4Tm96Y3k4QWFjYnNsT0t1cXNYb1psRkM1bjVMYjNmTDJJUk9WcC1KNnBhMzB3M1VGS2hXRk1Tc0c5SjVtWGhiQkhsX2todGFBQ3FqTjdhOUI2ZllEUVl5UXo1M3dhMg?oc=5",
-      "source": "News – Carbon pricing & CBAM",
-      "publisher": "GMK Center",
-      "published": "2026-12-02T13:19:20+00:00",
-      "description": "",
-      "trust": 3,
-      "topics": [
-        "carbon_markets"
-      ],
-      "jurisdictions": [
-        "Global"
-      ],
-      "score": 4,
-      "impact": "medium",
-      "matched": [
-        "CBAM"
-      ],
-      "summary": "",
-      "why_it_matters": "",
-      "summarised_by": "rules",
-      "id": "16032b6b7d601a26"
-    },
-    {
-      "title": "Chinese Metals Industry Supports MOFCOM Consultation on EU CBAM Impact",
-      "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNUkMxZ0JyYllRT1VnbzQtdVNEamZkbjZwZWtZcnFHVi1OUDhvMzM1cHBDSUdaTFBSQ1h0Rlgwck44RGxkMTZoV2pQa1NmUjg1OEM1LU80bU8xQkk4Y3p4ZTBYVHhoRWd5MmdwNE5KenFrUmxTZXB6cnFuTGxsZE1JZDIxdFphVENldHJwNzRhMjF3NXRENEM4QUJZNnNmaFhWaVJPVm12OF9nUVZwT3Y1b29IZGlNN2ZlSmg3YXRrZVhCLXZiYmExTEFDUTFrb1ZEN0ZKekxHTmZndGVRLUE?oc=5",
-      "source": "News – Carbon pricing & CBAM",
-      "publisher": "Shanghai Metals Market",
-      "published": "2026-12-02T07:41:00+00:00",
-      "description": "",
-      "trust": 3,
-      "topics": [
-        "carbon_markets"
-      ],
-      "jurisdictions": [
-        "Global"
-      ],
-      "score": 4,
-      "impact": "medium",
-      "matched": [
-        "CBAM"
-      ],
-      "summary": "",
-      "why_it_matters": "",
-      "summarised_by": "rules",
-      "id": "a81ffdb1899b6611"
-    },
-    {
-      "title": "Ninth Circuit Halts SB 261 and SB 253’s Scope 3 Reporting; Scope 1 and 2 Reporting Remains",
-      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQd2NlWlV2NmVBQ21QTG95QUlLYldRM05PRjFfS1c1WTh1WHBYc2FlemVaZEpUbWVsb3huNy1RU1ZwQ3hZdklhMTBRWmx0RDk2NDg5TWJ4TjhrbURXTVl3R0U5ank3aEdueGtNOEljaDdxVkZPV0N0MDdGajNoeU1iOHdibG5ZWkRzNlpMcXdvZlJVUFVTdXRrM09SREhqWS1VLW1DYWNGQktzX2Q3algzRGI2NU0zSXFOWVZyNFBSajI?oc=5",
-      "source": "News – US climate disclosure",
-      "publisher": "Environment, Land & Resources",
-      "published": "2026-11-26T00:46:07+00:00",
-      "description": "",
-      "trust": 3,
-      "topics": [
-        "us_disclosure",
-        "ghg_methodology"
-      ],
-      "jurisdictions": [
-        "US",
-        "Global"
-      ],
-      "score": 24,
-      "impact": "low",
-      "matched": [
-        "SB 253",
-        "SB 261",
-        "Scope 1",
         "Scope 3"
       ],
       "summary": "",
       "why_it_matters": "",
       "summarised_by": "rules",
-      "id": "5913d65a23306f15"
+      "id": "ca11701de1e913e7"
     },
     {
-      "title": "TNFD calls for full ISSB nature standard covering systemic risks and transition plans",
-      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNUTF1ZG5NNjBabVdLZ3VNaVE5NEpCbWVhOF9SVXdkajlFa2N0cHFzTW91Zl90eXdMX1c3c0hpTmV5ekwyTENNQngyNEJEOUI1SVJfUzg2Yzg1ZlVhbFJtWmVOdC1uMVB6aUhvLXJUYzZBNG5HU1Y0dG95OXluT2wxRWR6SVdvalVZejR5dnpzZHNPT3FiaGptalN3bkNVYVNpclRBUnBRYUFsTTN2NWZwSWJTaXk4MmVYbHk3eXY0a2N3V1lZcmd6aQ?oc=5",
-      "source": "News – ISSB adoption",
-      "publisher": "Green Central Banking",
-      "published": "2026-12-01T15:13:49+00:00",
-      "description": "",
-      "trust": 3,
-      "topics": [
-        "issb",
-        "targets"
-      ],
+      "title": "IPCC agrees 2027 budget but leaves key meetings hostage to report timeline row",
+      "link": "https://www.climatechangenews.com/2026/12/04/ipcc-agrees-2027-budget-but-leaves-key-meetings-hostage-to-report-timeline-row/",
+      "source": "Climate Home News",
+      "publisher": "Climate Home News",
+      "published": "2026-12-04T14:03:15+00:00",
+      "description": "After tense online talks, governments keep the UN climate science panel running but put off funding key meetings until they agree whether reports land before 2028's stocktake The post IPCC agrees 2027 budget but leaves key meetings hostage to report timeline row appeared first on Climate Home News .",
+      "trust": 2,
+      "domain": "climatechangenews.com",
+      "vetted_feed": true,
+      "category": "national_policy",
+      "scores": {
+        "national_policy": 4
+      },
       "jurisdictions": [
         "Global"
       ],
-      "score": 16,
-      "impact": "low",
+      "score": 4,
+      "impact": "medium",
       "matched": [
-        "ISSB",
-        "TNFD",
-        "transition plans"
+        "IPCC"
       ],
-      "summary": "",
+      "summary": "After tense online talks, governments keep the UN climate science panel running but put off funding key meetings until they agree whether reports land before 2028's stocktake The post IPCC agrees 2027 budget but leaves key meetings hostage to report…",
       "why_it_matters": "",
       "summarised_by": "rules",
-      "id": "84d70be519fb0b4d"
+      "id": "5b66d2f6e49b8fe4"
+    },
+    {
+      "title": "What’s on the climate calendar for December 2026?",
+      "link": "https://www.climatechangenews.com/2026/12/03/whats-on-the-climate-calendar-for-december-2026/",
+      "source": "Climate Home News",
+      "publisher": "Climate Home News",
+      "published": "2026-12-03T12:12:45+00:00",
+      "description": "In the wake of a disappointing COP31, key talks on green shipping and the IPCC's next set of science reports may not make much progress, while the G20 summit is set to focus on \"energy abundance\" The post What’s on the climate calendar for December 2026? appeared first on Climate Home News .",
+      "trust": 2,
+      "domain": "climatechangenews.com",
+      "vetted_feed": true,
+      "category": "national_policy",
+      "scores": {
+        "national_policy": 4
+      },
+      "jurisdictions": [
+        "Global"
+      ],
+      "score": 4,
+      "impact": "medium",
+      "matched": [
+        "COP31",
+        "IPCC"
+      ],
+      "summary": "In the wake of a disappointing COP31, key talks on green shipping and the IPCC's next set of science reports may not make much progress, while the G20 summit is set to focus on \"energy abundance\" The post What’s on…",
+      "why_it_matters": "",
+      "summarised_by": "rules",
+      "id": "386dda2a53bf1e31"
+    },
+    {
+      "title": "Q&A: What does right-wing victory in Spain mean for climate and energy?",
+      "link": "https://www.carbonbrief.org/qa-what-does-right-wing-victory-in-spain-mean-for-climate-and-energy",
+      "source": "Carbon Brief",
+      "publisher": "Carbon Brief",
+      "published": "2026-11-30T16:53:56+00:00",
+      "description": "After a snap election in Spain, the centre-left government of prime minister Pedro Sánchez is set to be replaced by… The post Q&A: What does right-wing victory in Spain mean for climate and energy? appeared first on Carbon Brief .",
+      "trust": 2,
+      "domain": "carbonbrief.org",
+      "vetted_feed": true,
+      "category": "national_policy",
+      "scores": {
+        "national_policy": 4
+      },
+      "jurisdictions": [
+        "EU"
+      ],
+      "score": 4,
+      "impact": "medium",
+      "matched": [
+        "government",
+        "minister"
+      ],
+      "summary": "After a snap election in Spain, the centre-left government of prime minister Pedro Sánchez is set to be replaced by… The post Q&A: What does right-wing victory in Spain mean for climate and energy? appeared first on Carbon Brief .",
+      "why_it_matters": "",
+      "summarised_by": "rules",
+      "id": "ccb62f8391829e22"
+    },
+    {
+      "title": "Flood-hit Nepal faces gap in climate solidarity after COP31 letdown",
+      "link": "https://www.climatechangenews.com/2026/11/27/flood-hit-nepal-faces-gap-in-global-climate-solidarity-after-cop31-letdown/",
+      "source": "Climate Home News",
+      "publisher": "Climate Home News",
+      "published": "2026-11-27T16:12:21+00:00",
+      "description": "A draft deal at the UN summit included a work programme on mountains and climate change, but that is now in limbo after the pact was abandoned The post Flood-hit Nepal faces gap in climate solidarity after COP31 letdown appeared first on Climate Home News .",
+      "trust": 2,
+      "domain": "climatechangenews.com",
+      "vetted_feed": true,
+      "category": "national_policy",
+      "scores": {
+        "national_policy": 4
+      },
+      "jurisdictions": [
+        "Global"
+      ],
+      "score": 4,
+      "impact": "medium",
+      "matched": [
+        "COP31"
+      ],
+      "summary": "A draft deal at the UN summit included a work programme on mountains and climate change, but that is now in limbo after the pact was abandoned The post Flood-hit Nepal faces gap in climate solidarity after COP31 letdown appeared…",
+      "why_it_matters": "",
+      "summarised_by": "rules",
+      "id": "931123f74b03bbda"
+    },
+    {
+      "title": "COP31 Bulletin Day 13: Talks fail as many countries reject main deal",
+      "link": "https://www.climatechangenews.com/2026/11/22/cop31-bulletin-day-13-new-draft-retains-electrification-goal-but-delays-adaptation-finance-and-science-decisions/",
+      "source": "Climate Home News",
+      "publisher": "Climate Home News",
+      "published": "2026-11-22T05:59:32+00:00",
+      "description": "The EU, the AILAC group of Latin American states and the Least Developed Countries (LDCs) said they could not accept the draft \"Antalya Pact\" The post COP31 Bulletin Day 13: Talks fail as many countries reject main deal appeared first on Climate Home News .",
+      "trust": 2,
+      "domain": "climatechangenews.com",
+      "vetted_feed": true,
+      "category": "national_policy",
+      "scores": {
+        "national_policy": 4
+      },
+      "jurisdictions": [
+        "EU",
+        "US",
+        "Global"
+      ],
+      "score": 4,
+      "impact": "medium",
+      "matched": [
+        "COP31"
+      ],
+      "summary": "The EU, the AILAC group of Latin American states and the Least Developed Countries (LDCs) said they could not accept the draft \"Antalya Pact\" The post COP31 Bulletin Day 13: Talks fail as many countries reject main deal appeared first…",
+      "why_it_matters": "",
+      "summarised_by": "rules",
+      "id": "c34ab5d88bb674a6"
     },
     {
       "title": "EFRAG Reconsiders Lighter CSRD Sustainability Reporting Rules for Non-EU Companies",
       "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPNzV0LUFSNkV0Zm0tWVlJaE83X0xVcmdCbk5lMEM1d3poSTFwQVROdUplcURRLURwWm9BYTV3czlQd1BiaGtwSG9ia3hSaXBUM3hTWmtLMmY2UkJuS2lySkdKdFh3dGtKRnJBWkdveUl4QWpGblV2VmJQeEtTUXJhUURvRm9DR0NpVHhBcDV5V3Z0ak80b05Vel9FcnotSzhNMmJKMk14SjNWMEdq?oc=5",
-      "source": "News – EU reporting (CSRD/ESRS/Omnibus)",
+      "source": "News – reporting regulation",
       "publisher": "ESG Today",
       "published": "2026-12-02T14:01:23+00:00",
       "description": "",
       "trust": 3,
-      "topics": [
-        "eu_reporting"
-      ],
+      "domain": "esgtoday.com",
+      "vetted_feed": false,
+      "category": "reporting_regulation",
+      "scores": {
+        "reporting_regulation": 18
+      },
       "jurisdictions": [
         "EU"
       ],
-      "score": 12,
+      "score": 18,
       "impact": "low",
       "matched": [
         "CSRD",
-        "EFRAG"
+        "EFRAG",
+        "sustainability reporting"
       ],
       "summary": "",
       "why_it_matters": "",
@@ -340,14 +326,17 @@
     {
       "title": "EFRAG to rethink CSRD reporting reliefs for non-EU firms",
       "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPQ3BrX0lDOEtpR3c4clRpeGs0VklYWGMtYjQ4V1N3ZV8wV2YwRzNpZ3NNUFNWUlc2THlUbG01eExjR3RyVVUzTXdBSEpxMkpNTzMxRW5CYXVjazFGdHVsSjZXUU1qLWlrb3RCWDRIdW4wTjFrYVduaTlrYlRwMEtEV2d1VC1sdG9sdTZ0NkFBV2ZXV1pnMXd4RlBR?oc=5",
-      "source": "News – EU reporting (CSRD/ESRS/Omnibus)",
+      "source": "News – reporting regulation",
       "publisher": "Responsible Investor",
       "published": "2026-12-01T14:25:39+00:00",
       "description": "",
       "trust": 3,
-      "topics": [
-        "eu_reporting"
-      ],
+      "domain": "responsible-investor.com",
+      "vetted_feed": false,
+      "category": "reporting_regulation",
+      "scores": {
+        "reporting_regulation": 12
+      },
       "jurisdictions": [
         "EU"
       ],
@@ -365,15 +354,17 @@
     {
       "title": "IFS Launches New Solution to Manage Sustainability Data for CSRD, ISSB Reporting",
       "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNRkRYWGUtZG41LVJYSXJSV0tmR1RTdGh1TnNVaWtncTE5b0tySnhia1psNUhYY0pLd2Y4dXFXZnVYU3AxcEM3NmpNTG5Zd3F6RmdHUlRmU1JWS3ItQUtQMl9JMVZNTThmeE1tVmVLaGZuZVJEdGdkalpuWEFXSEtCVlloYnlaeTAwS0h5bmFSR3BoaWRrMGpnWm54ZXptc24wVkU3RUpBTQ?oc=5",
-      "source": "News – EU reporting (CSRD/ESRS/Omnibus)",
+      "source": "News – reporting regulation",
       "publisher": "ESG Today",
       "published": "2026-12-01T12:32:26+00:00",
       "description": "",
       "trust": 3,
-      "topics": [
-        "eu_reporting",
-        "issb"
-      ],
+      "domain": "esgtoday.com",
+      "vetted_feed": false,
+      "category": "reporting_regulation",
+      "scores": {
+        "reporting_regulation": 12
+      },
       "jurisdictions": [
         "EU",
         "Global"
@@ -390,380 +381,542 @@
       "id": "e32a2c9d74dc6538"
     },
     {
-      "title": "Ninth Circuit Narrows California Climate Disclosure Requirements As November 10 Scope 1 And Scope 2 Reporting Deadline Passes",
-      "link": "https://news.google.com/rss/articles/CBMimAJBVV95cUxQenVsQnNaRUs0YzgtSzc3QTRCOThLZDZvSTB3d3pSd0xwLVpLMUJtb0p0ai1jZGJvbC1yczlzZkZVc3o3dHlwN25OeVFUSy1MbmREMENRLUxWT0JUdDBTdUJXdjJyczVrdEhCU0VuSHc1LXRGTWxiM2hlUE9kOFFiZFQ2QkNfZWFMMmJwQXpZRTBfV1hFNUk2aER0bXgzWmNGOEl0Q2lvb1pCVXFyNmJsSzhxRnk5c0EtOHJLM2lBSVc5LXBWWlBJak9jMVpSeTBnd1hYOGFSamZwQlNtVHRoU1YwMkxyeEFlOGtZdEh1eWtSYk9rcHV3Y0tqZkt1eW5WeGNHaEZ3bFRIVmpQSGYzQ3VjMXdaMUxJ?oc=5",
-      "source": "News – US climate disclosure",
-      "publisher": "Legal 500",
-      "published": "2026-12-01T10:50:13+00:00",
+      "title": "Meta rethinks 2030 net-zero goal as data center carbon footprint climbs",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQVDA3U0ZxRUJoSnZXelJWOWk1VFJNVmFFc2NGRV9CM19JekU5QVpKdkc1ZUFMZWJJZGRMOVQ5SU93UWVNLWJFQnlpZEZWdm9OX3JEMF9yclA2Vm81eW9zUTlEV2VGN1h2d0ZGanZBaUZDZGRpa2pabkk3UkZncVZVcnVjaHc1b0RBamp4bW5Zd3pUanEwYzV6el9JSzVyQU5UNVlpcktQZWFRRWZZ?oc=5",
+      "source": "News – decarbonisation",
+      "publisher": "ESG Dive",
+      "published": "2026-12-03T18:07:27+00:00",
       "description": "",
       "trust": 3,
-      "topics": [
-        "ghg_methodology"
-      ],
-      "jurisdictions": [
-        "Global"
-      ],
-      "score": 12,
-      "impact": "low",
-      "matched": [
-        "Scope 1",
-        "Scope 2"
-      ],
-      "summary": "",
-      "why_it_matters": "",
-      "summarised_by": "rules",
-      "id": "42a0c6dfb5cfc126"
-    },
-    {
-      "title": "CSRD and Omnibus I implementation tracker",
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPSE5PTXBXM21aTW1ZbDNoVEFPU2cwaDA4YklPMHlKbVE4Z3BjcVFGU0l0aEVGNERYek5EVGsxQUtaX0pyeUdqVFI5UzJvWFljSm04YTBUQ1owVDFIdzJKWGd4eExPZ1lweHk0bDFZUU90MV9iQTZ0cnlxTTVZSjFCUDRaMkFUaHM1UndLUG9yamZmUXVmWlZPeV9HNHUzMXpvd2c?oc=5",
-      "source": "News – EU reporting (CSRD/ESRS/Omnibus)",
-      "publisher": "Freshfields",
-      "published": "2026-11-25T08:00:00+00:00",
-      "description": "",
-      "trust": 3,
-      "topics": [
-        "eu_reporting"
-      ],
-      "jurisdictions": [
-        "EU"
-      ],
-      "score": 12,
-      "impact": "low",
-      "matched": [
-        "CSRD",
-        "omnibus"
-      ],
-      "summary": "",
-      "why_it_matters": "",
-      "summarised_by": "rules",
-      "id": "1fb52e9b6b5aeee9"
-    },
-    {
-      "title": "Inside Cpl's Push for CSRD Readiness & 2045 Net Zero Goals",
-      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPOXVVZWFpRVhmQmtwQzI2WVNkaU8wN3R4SHBBOE9McmFldVZVdUhLQW81NGZYdkl5WjM4WHJsYVo1V3dNOGxiVTNPSGM5V2ZrdnBlTDVYXzhiblRvc1VnYWQwanV6OWlqRjA3Xy1IZFhUelctdk9LMzJqNnV0X1pORjBfbkRaSTc0MmtXcHJzQzk1aVRu?oc=5",
-      "source": "News – EU reporting (CSRD/ESRS/Omnibus)",
-      "publisher": "Sustainability Magazine",
-      "published": "2026-11-23T17:45:14+00:00",
-      "description": "",
-      "trust": 3,
-      "topics": [
-        "eu_reporting",
-        "targets"
-      ],
-      "jurisdictions": [
-        "EU",
-        "Global"
-      ],
+      "domain": "esgdive.com",
+      "vetted_feed": false,
+      "category": "emissions_accounting",
+      "scores": {
+        "emissions_accounting": 6,
+        "decarbonisation": 4
+      },
+      "jurisdictions": [],
       "score": 10,
       "impact": "low",
       "matched": [
-        "CSRD",
-        "net zero"
+        "carbon footprint",
+        "net-zero"
       ],
       "summary": "",
       "why_it_matters": "",
       "summarised_by": "rules",
-      "id": "0d517a72d0cb9bde"
+      "id": "2ad5408d09c57cdf"
     },
     {
-      "title": "Regulatory Review: COP31 concludes, SFDR deal and carbon border tariffs",
-      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNTzM4ZkxZOElTMERJVWFuVHdSQVZSZHZiRGs3WGh4VFYwaXpSNEd6dDczTl9CN2dqaVhNSEF6dzVVTkpvTGpsMXBCZ1dFTHdjbUwybEp5VVU0aFg2V0wyWUlRenF1bWxDRVdtUk1yVnpManNmdk5jbVd5T1BocDRZelhqbw?oc=5",
-      "source": "News – Carbon pricing & CBAM",
-      "publisher": "Sustainable Views",
-      "published": "2026-11-23T08:00:00+00:00",
-      "description": "",
-      "trust": 3,
-      "topics": [
-        "eu_reporting",
-        "carbon_markets"
-      ],
-      "jurisdictions": [
-        "EU",
-        "Global"
-      ],
-      "score": 10,
-      "impact": "low",
-      "matched": [
-        "carbon border",
-        "SFDR"
-      ],
-      "summary": "",
-      "why_it_matters": "",
-      "summarised_by": "rules",
-      "id": "3c23614a7da18ed1"
-    },
-    {
-      "title": "WindEurope regrets the outcome of negotiations on extending the EU’s Carbon Border Adjustment Mechanism (CBAM)",
-      "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNM0l4UzAyVzluNmQ4TUxuajRmUWE1QWwwS1ZHd3laQjNBYmhTU3BrSWJfbzJZMXdyNmZuNkpIV082NkZCN1VwTWxGd1dpVlJtRWhOS1hiR2ZtZHI5V1ljSEtIWUhlSFhPVi1KaW1FVTBaZFVxZzBrQ2JHaDZ4QkxjaThrVzVfbjl4RkxQeGM3X21QX0xTX0FYeEQ2bm5ZQndTcm9aZ1BybWI5cVRLLXpuQ010VXMzSmV3SHMxT1pJTXh5cDRBM1JTRF94NXpCWG1oZnc?oc=5",
-      "source": "News – Carbon pricing & CBAM",
-      "publisher": "WindEurope",
-      "published": "2026-12-04T08:56:28+00:00",
-      "description": "",
-      "trust": 3,
-      "topics": [
-        "carbon_markets"
-      ],
+      "title": "Who signed up to COP31’s electrification pledge? Türkiye won’t say",
+      "link": "https://www.climatechangenews.com/2026/12/02/who-signed-up-to-cop31s-electrification-pledge-turkiye-wont-say/",
+      "source": "Climate Home News",
+      "publisher": "Climate Home News",
+      "published": "2026-12-02T14:39:08+00:00",
+      "description": "Without a public list of the roughly 80 countries backing COP31's electrification pledge, analysts warn governments can't be held to account for delivering on it The post Who signed up to COP31’s electrification pledge? Türkiye won’t say appeared first on Climate Home News .",
+      "trust": 2,
+      "domain": "climatechangenews.com",
+      "vetted_feed": true,
+      "category": "decarbonisation",
+      "scores": {
+        "decarbonisation": 4,
+        "national_policy": 4
+      },
       "jurisdictions": [
         "Global"
       ],
       "score": 8,
       "impact": "low",
       "matched": [
-        "carbon border",
+        "COP31",
+        "electrification"
+      ],
+      "summary": "Without a public list of the roughly 80 countries backing COP31's electrification pledge, analysts warn governments can't be held to account for delivering on it The post Who signed up to COP31’s electrification pledge? Türkiye won’t say appeared first on…",
+      "why_it_matters": "",
+      "summarised_by": "rules",
+      "id": "a56df531a2c022cd"
+    },
+    {
+      "title": "Australia and South Korea’s clean energy deal could boost low-carbon trade",
+      "link": "https://www.climatechangenews.com/2026/11/23/australia-and-south-koreas-clean-energy-deal-could-boost-low-carbon-trade/",
+      "source": "Climate Home News",
+      "publisher": "Climate Home News",
+      "published": "2026-11-23T13:58:44+00:00",
+      "description": "The deal aims to connect Australia's renewable resources with Korean industries' clean energy demand, potentially transforming a relationship built on coal and gas The post Australia and South Korea’s clean energy deal could boost low-carbon trade appeared first on Climate Home News .",
+      "trust": 2,
+      "domain": "climatechangenews.com",
+      "vetted_feed": true,
+      "category": "decarbonisation",
+      "scores": {
+        "decarbonisation": 8
+      },
+      "jurisdictions": [
+        "Australia",
+        "Asia-Pacific"
+      ],
+      "score": 8,
+      "impact": "low",
+      "matched": [
+        "clean energy",
+        "low-carbon"
+      ],
+      "summary": "The deal aims to connect Australia's renewable resources with Korean industries' clean energy demand, potentially transforming a relationship built on coal and gas The post Australia and South Korea’s clean energy deal could boost low-carbon trade appeared first on Climate…",
+      "why_it_matters": "",
+      "summarised_by": "rules",
+      "id": "c8561417d030a1e2"
+    },
+    {
+      "title": "EU Reaches Deal to More Than Double CBAM Carbon Tax Scope to €265 Billion in Imports",
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOWHh0UjlNT3lQN2I2OGV6LW9DQ1FGV3JDUW5YQUk0LWlhYmZNSkFGNGYzV256dHJYdDZUZTlUY3FqOVNMaExuVE5DbXRjTUMyUzdpbkNlR3E4WnJ0SElJSUZDMTM2S2dCSHJONFgxblppQ3lCSzgwQzB6X2FZTTY2cS1MbGgxRTFKdS1xMzRZTnhpVXhuc0JlZjI1NXdXdzYwdENnZ1R2cUp5d1hONk5iaQ?oc=5",
+      "source": "News – carbon markets",
+      "publisher": "ESG Today",
+      "published": "2026-12-01T10:47:26+00:00",
+      "description": "",
+      "trust": 3,
+      "domain": "esgtoday.com",
+      "vetted_feed": false,
+      "category": "carbon_markets",
+      "scores": {
+        "carbon_markets": 8
+      },
+      "jurisdictions": [
+        "EU"
+      ],
+      "score": 8,
+      "impact": "low",
+      "matched": [
+        "carbon tax",
         "CBAM"
       ],
       "summary": "",
       "why_it_matters": "",
       "summarised_by": "rules",
-      "id": "faa20fdb45f7168f"
+      "id": "6510abb042473ef3"
     },
     {
-      "title": "Proof of concept demonstrates cross border and cross company CO2 emissions data exchange to support compliance with the EU Carbon Border Adjustment Mechanism (CBAM)",
-      "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQTkprVVBORXBnTm1CNzZiTmczUV8tM2VfS1RHUV9aMHZrSFVLNDkzNEhtSEc5ckdMRXFJbnFkeWxWOHU4NGk0bldaOEZ2em5HTTdTMGgyRnBmYzMtVVRLcHhZblVPYUJRZ2hUMjJHZW51d1RKdS00U1ZJSlc5QV84QWxleFBRNHFmZWpJbWxqalc0bVVTZXBBQ3BHME9WZzR3WjY3NHdRbm9ibk04TFlBRGZsanE2TmY4MEdFRDU5T1dFc3BBcmJYeFNubHowMnhxQTVFeWtOUW91YjNmVldTNDVFdnM?oc=5",
-      "source": "News – Carbon pricing & CBAM",
-      "publisher": "JCN Newswire",
-      "published": "2026-12-04T03:39:00+00:00",
+      "title": "Carbon border adjustment mechanism: Council and Parliament strike deal on stronger rules",
+      "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOb3dud1NSd214RzhtUDV4WjFlRk9DeDVZd0lEVnpPWVEyUWYwTjdJOWVSS25QWTBqenU2UnV1OG5oVk50Y3JLZWFUQ1lRSXU1Z09Mckw1MUdkdEowd3pVREhweHVIV2s3dlVvb1JLSEhhUFIycE1Uel9VVGN6dlNKaV9yMVFzX0FfSE1UUG90Mm00d2Z0aGJKa280aFVucXExU1M2ekFMNWJjYXdhanBfbE0tTVBxSUIwWXYwMm5jTkt1R1Q3eG1HTXpidDJjU2R1VUw4aDdpTnYwemtZUjdjVnJEX2c2bE01Z0pJ?oc=5",
+      "source": "News – carbon markets",
+      "publisher": "Council, European Union",
+      "published": "2026-12-01T05:14:53+00:00",
       "description": "",
       "trust": 3,
-      "topics": [
-        "carbon_markets"
-      ],
-      "jurisdictions": [
-        "Global"
-      ],
+      "domain": "consilium.europa.eu",
+      "vetted_feed": false,
+      "category": "carbon_markets",
+      "scores": {
+        "carbon_markets": 4,
+        "national_policy": 4
+      },
+      "jurisdictions": [],
       "score": 8,
       "impact": "low",
       "matched": [
         "carbon border",
-        "CBAM"
+        "parliament"
       ],
       "summary": "",
       "why_it_matters": "",
       "summarised_by": "rules",
-      "id": "d62dec3159056d76"
+      "id": "b1747a5754051793"
     },
     {
-      "title": "CBAM: Tighter carbon border adjustment rules for Chinese exports",
-      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQYlA4a0czWlJPelJTX180U1hrN2t2cWpnMjVGd3phZ24xa1ZGYWRIZkV4ZmJyRmZ2MW8ySXZqOTV5ay12alNTNkFweE5Xb0gyUHAxSXUtM1JQeFVsYThRazI2b2RGS3J3T2hHUnlKSEN6NENTdlJzaXBuQjhZZm1ETi1MQTUtZ2FLTF9OM1ZmTkRTX3ZSSnllRzBmcDlkQQ?oc=5",
-      "source": "News – Carbon pricing & CBAM",
-      "publisher": "Table.Briefings",
-      "published": "2026-12-01T21:43:56+00:00",
-      "description": "",
-      "trust": 3,
-      "topics": [
-        "carbon_markets"
-      ],
-      "jurisdictions": [
-        "Global"
-      ],
-      "score": 8,
-      "impact": "low",
-      "matched": [
-        "carbon border",
-        "CBAM"
-      ],
-      "summary": "",
-      "why_it_matters": "",
-      "summarised_by": "rules",
-      "id": "8a61ae58d5eadbf3"
-    },
-    {
-      "title": "Stevanato Group’s Greenhouse Gas Emissions Reduction Targets Validated by the Science Based Targets initiative (SBTi)",
-      "link": "https://news.google.com/rss/articles/CBMijwJBVV95cUxPRDJtYmFqS2IzcXBOY3ZacmYwQzFxNE5HdGtzN2c4VEZ4NWNDdWE2Rkllb2U2NVMxYkNna2tlbGxjM0JpNlFfV1JqUEpxNkxwc1lmSncyVkRVQVA2Q1JiUFZZYzlCbXRaZFRYYmJJLWdXSzMySFhLNERiX1JVbkE5VGxpRHA0N2k5V3BYWDYyMWxRc185YTlvWlh3TFJMYThtVmR2VU9NTjhHeXFnLXEtV0RXcnB6ekcza2xURThaQ1Y2OERnNl8tVHFfWTRVVjYzM2VzeS1oQmFFaTVzTHIwb1Q1QVF2MTA2NGl6aU1qbllsQ2c4MXRGMThOVkoxOWRqNldPdEMybUkyczdhVFow?oc=5",
-      "source": "News – SBTi & GHG Protocol",
-      "publisher": "Stevanato Group S.p.A. (STVN)",
-      "published": "2026-12-01T11:30:00+00:00",
-      "description": "",
-      "trust": 3,
-      "topics": [
-        "targets"
-      ],
-      "jurisdictions": [
-        "Global"
-      ],
-      "score": 8,
-      "impact": "low",
-      "matched": [
-        "SBTi",
-        "Science Based Targets"
-      ],
-      "summary": "",
-      "why_it_matters": "",
-      "summarised_by": "rules",
-      "id": "8791eb94637ddcfd"
-    },
-    {
-      "title": "Carbon Border Adjustment Mechanism (CBAM) Explained: Costs, Deadlines, and the 2027 Compliance Cycle",
-      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQZ1VxUXRCc2JSRmN6bkhNck1rc3V3VkVWdEdhLW5ZMS05ZVRveDdUejQ1elhLQmpjMWFZeU1zNU94LUJudEtMNURxZFl3NjlvR01jeTdxd2hyeXg3RUc2SU9hQ3p1MXBacktNMllaMDBjNlVmS0RtWnh3MmFsb09idFhZZkNzSHFJMVlORThNSkRzaTFMdGtuOHprRElNeE5lNVFDbFM2QQ?oc=5",
-      "source": "News – Carbon pricing & CBAM",
-      "publisher": "Environment+Energy Leader",
-      "published": "2026-11-30T16:10:32+00:00",
-      "description": "",
-      "trust": 3,
-      "topics": [
-        "carbon_markets"
-      ],
-      "jurisdictions": [
-        "Global"
-      ],
-      "score": 8,
-      "impact": "low",
-      "matched": [
-        "carbon border",
-        "CBAM"
-      ],
-      "summary": "",
-      "why_it_matters": "",
-      "summarised_by": "rules",
-      "id": "98607854507d716d"
-    },
-    {
-      "title": "Norway And Iceland Join EU Carbon Border Tax From 2027 As CBAM Expands Across Europe",
-      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNbEF4STlZVVJPLUpEWUpZOVdJZEFqclo5TGlTNHNMTjlRc0lGNW1MOWMyQkZSYmJycjdrS1VOYXhWU24tR2JHM1JaSzRIaWZSYzl3bFlpb1NfdWZRQlROLTE3Wjc3TnFsRDE1dEZqd1BsZFJDNjBVOXdhaGZwNzBfWC1ESkhkbFJIb3hjeWhGR1l0dloyZXF2aUtzZ0tGYjIwajNkSjE4WExUQVhVbWNR?oc=5",
-      "source": "News – Carbon pricing & CBAM",
-      "publisher": "Carbon Herald",
-      "published": "2026-11-25T08:00:00+00:00",
-      "description": "",
-      "trust": 3,
-      "topics": [
-        "carbon_markets"
-      ],
-      "jurisdictions": [
-        "Global"
-      ],
-      "score": 8,
-      "impact": "low",
-      "matched": [
-        "carbon border",
-        "CBAM"
-      ],
-      "summary": "",
-      "why_it_matters": "",
-      "summarised_by": "rules",
-      "id": "37822b8a10251b42"
-    },
-    {
-      "title": "KPIT Technologies Secures SBTi Validation for Near-Term and Net-Zero Emissions Targets",
-      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPT1JCeE4xNmtVV2M2dWNhRXg2dXYwM3pzX1JQQ3BWR3lvdmxRYjNEQTVxUDVUbVdNSzFieXdUSk5mZ3FkUjlDMWR6cTYwYVdtLWpkZ3I3VlVrbXp1ZWg0SHFiT1BVVGtqYWlkdkJVYy00RjRYb3F5dXNNRjc1Z3pzc2JTaEdZODRqbExVeXdvUkpFUFdNTjFMMlhlMEtrcHdxd2E5VFllcVhtLTZQcFBnVWJaMnVoVThfZXdydw?oc=5",
-      "source": "News – SBTi & GHG Protocol",
-      "publisher": "Machine Maker",
-      "published": "2026-11-24T12:39:53+00:00",
-      "description": "",
-      "trust": 3,
-      "topics": [
-        "targets"
-      ],
-      "jurisdictions": [
-        "Global"
-      ],
-      "score": 8,
-      "impact": "low",
-      "matched": [
-        "net-zero",
-        "SBTi"
-      ],
-      "summary": "",
-      "why_it_matters": "",
-      "summarised_by": "rules",
-      "id": "2c7ebf27b46ef861"
-    },
-    {
-      "title": "MBM Group's ESG Report 2025 becomes first in the woven RMG industry to receive reasonable assurance",
-      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOMXZjZXN1c253M20zZkR2emFYN25uclFjODhtWkVMMlYtWlRNYzFxNEU3Tk9EdDN6bExJMnJiRS1QZWY1dV9VUXViVklTcjNWTTF3TUZ0ZE96RDE1OEthS2JfY3pWaldQNFNVN3BSa3NYc1FfOTRIS3R2MXh3NjBvbU9sYzB6UDVRa2FBOXRCckRPZWQxODVOZS1XaWVORVBjNnFBLWI1QXJENjlFYm93?oc=5",
-      "source": "News – EU reporting (CSRD/ESRS/Omnibus)",
-      "publisher": "Textile Today",
-      "published": "2026-11-23T10:32:47+00:00",
-      "description": "",
-      "trust": 3,
-      "topics": [
-        "assurance"
-      ],
-      "jurisdictions": [
-        "Global"
-      ],
-      "score": 8,
-      "impact": "low",
-      "matched": [
-        "assurance",
-        "reasonable assurance"
-      ],
-      "summary": "",
-      "why_it_matters": "",
-      "summarised_by": "rules",
-      "id": "8c6b6d52ea307e8b"
-    },
-    {
-      "title": "EFRAG: European Parliament plans to investigate allegations",
-      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNa2c1enczZTVBQkRwY0c1RWpaWmZzZ1RkRmIxazV5VjdydlFvOW9ScXh1X1UzNm5JNEREY1dmNWREQWdjZm5LbTdKUlBSR3NxT19FR3hsaDg3SUFMQzhxS3dfNjY3NVhvcWRKbnFMMGZGaHQxdEpaS1NXbmhiTEJmQ2Y4NlFhWXpwVnJRNl9xamptbzd2bE03eC1EV0Nzemo2LUJxSg?oc=5",
-      "source": "News – EU reporting (CSRD/ESRS/Omnibus)",
-      "publisher": "Table.Briefings",
-      "published": "2026-12-04T04:22:12+00:00",
-      "description": "",
-      "trust": 3,
-      "topics": [
-        "eu_reporting"
-      ],
+      "title": "EU Facilitates €120 Million Carbon Removal Investments from Buyers Including Deloitte, Salesforce",
+      "link": "https://www.esgtoday.com/eu-facilitates-e120-million-carbon-removal-investments-from-buyers-including-deloitte-salesforce/?utm_source=rss&utm_medium=rss&utm_campaign=eu-facilitates-e120-million-carbon-removal-investments-from-buyers-including-deloitte-salesforce",
+      "source": "ESG Today",
+      "publisher": "ESG Today",
+      "published": "2026-12-03T15:15:07+00:00",
+      "description": "The European Commission announced the first wave of signed and planned offtake agreements by corporate […]",
+      "trust": 2,
+      "domain": "esgtoday.com",
+      "vetted_feed": true,
+      "category": "carbon_markets",
+      "scores": {
+        "carbon_markets": 4,
+        "national_policy": 2
+      },
       "jurisdictions": [
         "EU"
       ],
       "score": 6,
       "impact": "low",
       "matched": [
-        "EFRAG"
+        "carbon removal",
+        "European Commission"
       ],
-      "summary": "",
+      "summary": "The European Commission announced the first wave of signed and planned offtake agreements by corporate […]",
       "why_it_matters": "",
       "summarised_by": "rules",
-      "id": "3b22e96246507303"
+      "id": "c96089b8a12da56c"
     },
     {
-      "title": "Exempt from financial consolidation, but in scope for CSRD?",
-      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQWHB6bDdsQ3hBOEY0ZjJaaHBmejdsYjBDX1RoR3NLNXhwd25DZjc1Y1BmS05jQXdfSV9XeWhvVnBmVzdiRGlEc2FUblNVU2NQUFR5Zld0bUdGc1NMYnMtWXl6RTdqMzJnZnVhOFEyd0h5T1R2Q050a080MUd4czJTWGtDVG1EVC1COGxHcGN0RFhTNjBMd2kyOXRfVURvc3l6bVM2U0dVSktMbWIzOWc?oc=5",
-      "source": "News – EU reporting (CSRD/ESRS/Omnibus)",
-      "publisher": "kpmg.com",
-      "published": "2026-12-02T19:25:15+00:00",
-      "description": "",
-      "trust": 3,
-      "topics": [
-        "eu_reporting"
+      "title": "CDP Reports 18% Increase in Companies Awarded Top Sustainability Reporting Scores in 2026",
+      "link": "https://www.esgtoday.com/cdp-reports-18-increase-in-companies-receiving-top-sustainability-reporting-scores/?utm_source=rss&utm_medium=rss&utm_campaign=cdp-reports-18-increase-in-companies-receiving-top-sustainability-reporting-scores",
+      "source": "ESG Today",
+      "publisher": "ESG Today",
+      "published": "2026-12-03T12:59:44+00:00",
+      "description": "Environmental sustainability reporting platform CDP announced the release of its “A List” of top performers […]",
+      "trust": 2,
+      "domain": "esgtoday.com",
+      "vetted_feed": true,
+      "category": "reporting_regulation",
+      "scores": {
+        "reporting_regulation": 6
+      },
+      "jurisdictions": [],
+      "score": 6,
+      "impact": "low",
+      "matched": [
+        "sustainability reporting"
       ],
+      "summary": "Environmental sustainability reporting platform CDP announced the release of its “A List” of top performers […]",
+      "why_it_matters": "",
+      "summarised_by": "rules",
+      "id": "627915ca2a3fe972"
+    },
+    {
+      "title": "In rare reversal, Idaho county overturns ban on clean energy",
+      "link": "https://www.canarymedia.com/articles/clean-energy/idaho-county-overturns-clean-energy-ban",
+      "source": "Canary Media",
+      "publisher": "Canary Media",
+      "published": "2026-12-02T22:00:00+00:00",
+      "description": "A trio of Republican commissioners voted unanimously to overturn a nearly three-year-old ban on utility-scale renewables in rural Bannock County, Idaho, marking a rare example of a community opening up to clean power after shunning it. The Tuesday vote came after a fierce debate over the county’s future that has…",
+      "trust": 2,
+      "domain": "canarymedia.com",
+      "vetted_feed": true,
+      "category": "decarbonisation",
+      "scores": {
+        "decarbonisation": 6
+      },
+      "jurisdictions": [],
+      "score": 6,
+      "impact": "low",
+      "matched": [
+        "clean energy",
+        "renewables"
+      ],
+      "summary": "A trio of Republican commissioners voted unanimously to overturn a nearly three-year-old ban on utility-scale renewables in rural Bannock County, Idaho, marking a rare example of a community opening up to clean power after shunning it. The Tuesday vote came…",
+      "why_it_matters": "",
+      "summarised_by": "rules",
+      "id": "442761532f82541a"
+    },
+    {
+      "title": "After taking on fossil fuels at COP31, Panama fronts Trump’s attack on green shipping",
+      "link": "https://www.climatechangenews.com/2026/11/30/after-taking-on-fossil-fuels-at-cop31-panama-fronts-trumps-attack-on-green-shipping/",
+      "source": "Climate Home News",
+      "publisher": "Climate Home News",
+      "published": "2026-11-30T10:56:16+00:00",
+      "description": "Climate campaigners and a Pacific minister call on Panama to bring its COP31 leadership to crunch IMO talks on cutting emissions from the maritime sector The post After taking on fossil fuels at COP31, Panama fronts Trump’s attack on green shipping appeared first on Climate Home News .",
+      "trust": 2,
+      "domain": "climatechangenews.com",
+      "vetted_feed": true,
+      "category": "national_policy",
+      "scores": {
+        "national_policy": 6
+      },
       "jurisdictions": [
-        "EU"
+        "Global"
       ],
       "score": 6,
       "impact": "low",
       "matched": [
-        "CSRD"
+        "COP31",
+        "minister"
       ],
-      "summary": "",
+      "summary": "Climate campaigners and a Pacific minister call on Panama to bring its COP31 leadership to crunch IMO talks on cutting emissions from the maritime sector The post After taking on fossil fuels at COP31, Panama fronts Trump’s attack on green…",
       "why_it_matters": "",
       "summarised_by": "rules",
-      "id": "ae9a2e653cf28305"
+      "id": "4c0861bcddfbc2c0"
     },
     {
-      "title": "Bought Too Much ESG Software? Rethinking Your Platform After the Omnibus Scope Cuts",
-      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPWTREZVVicTMwMWIwMlZyTERzVGNiS0h3ckhBQUdGRjFLR2YyQ29HbXZWTGRqVXhteGU2VHVvZ1B6bS02ZUZjNzRqaFNuaGxocWxZOGVsU3IwSjdzWEFxbU9mZk5OMkhUODJ3cE5WVHB2UGxGODN5MEtvNTdWdTJIUw?oc=5",
-      "source": "News – EU reporting (CSRD/ESRS/Omnibus)",
-      "publisher": "Startup Info",
-      "published": "2026-12-02T09:52:20+00:00",
-      "description": "",
-      "trust": 3,
-      "topics": [
-        "eu_reporting"
-      ],
+      "title": "What was agreed – and not agreed – on key issues at COP31 talks?",
+      "link": "https://www.climatechangenews.com/2026/11/23/what-was-agreed-and-not-agreed-on-key-issues-at-cop31-talks/",
+      "source": "Climate Home News",
+      "publisher": "Climate Home News",
+      "published": "2026-11-23T16:25:44+00:00",
+      "description": "Climate Home News walks you through the main outcomes on negotiated items, ranging from finance to adaptation and carbon markets The post What was agreed – and not agreed – on key issues at COP31 talks? appeared first on Climate Home News .",
+      "trust": 2,
+      "domain": "climatechangenews.com",
+      "vetted_feed": true,
+      "category": "national_policy",
+      "scores": {
+        "carbon_markets": 2,
+        "national_policy": 4
+      },
       "jurisdictions": [
-        "EU"
+        "Global"
       ],
       "score": 6,
       "impact": "low",
       "matched": [
-        "omnibus"
+        "carbon markets",
+        "COP31"
+      ],
+      "summary": "Climate Home News walks you through the main outcomes on negotiated items, ranging from finance to adaptation and carbon markets The post What was agreed – and not agreed – on key issues at COP31 talks? appeared first on Climate…",
+      "why_it_matters": "",
+      "summarised_by": "rules",
+      "id": "7cdd53f1db463426"
+    },
+    {
+      "title": "IEA: ‘Largest energy shock in history’ is ‘turbocharging’ electrification",
+      "link": "https://www.carbonbrief.org/iea-largest-energy-shock-in-history-is-turbocharging-electrification",
+      "source": "Carbon Brief",
+      "publisher": "Carbon Brief",
+      "published": "2026-12-04T15:13:18+00:00",
+      "description": "The ongoing Hormuz crisis has triggered the “largest energy shock in history”, according to the International Energy Agency (IEA). Dr… The post IEA: ‘Largest energy shock in history’ is ‘turbocharging’ electrification appeared first on Carbon Brief .",
+      "trust": 2,
+      "domain": "carbonbrief.org",
+      "vetted_feed": true,
+      "category": "decarbonisation",
+      "scores": {
+        "decarbonisation": 4
+      },
+      "jurisdictions": [
+        "Global"
+      ],
+      "score": 4,
+      "impact": "low",
+      "matched": [
+        "electrification"
+      ],
+      "summary": "The ongoing Hormuz crisis has triggered the “largest energy shock in history”, according to the International Energy Agency (IEA). Dr… The post IEA: ‘Largest energy shock in history’ is ‘turbocharging’ electrification appeared first on Carbon Brief .",
+      "why_it_matters": "",
+      "summarised_by": "rules",
+      "id": "ea07bb1f83291868"
+    },
+    {
+      "title": "A.P. Moller Capital Launches India-Focused Clean Energy Infrastructure Platform with 5GW Target",
+      "link": "https://www.esgtoday.com/a-p-moller-launches-india-focused-clean-energy-platform-with-5gw-target/?utm_source=rss&utm_medium=rss&utm_campaign=a-p-moller-launches-india-focused-clean-energy-platform-with-5gw-target",
+      "source": "ESG Today",
+      "publisher": "ESG Today",
+      "published": "2026-12-04T08:46:39+00:00",
+      "description": "A.P. Moller Group’s infrastructure investment arm A.P. Moller Capital announced the launch of Aften Energy, […]",
+      "trust": 2,
+      "domain": "esgtoday.com",
+      "vetted_feed": true,
+      "category": "decarbonisation",
+      "scores": {
+        "decarbonisation": 4
+      },
+      "jurisdictions": [],
+      "score": 4,
+      "impact": "low",
+      "matched": [
+        "clean energy"
+      ],
+      "summary": "A.P. Moller Group’s infrastructure investment arm A.P. Moller Capital announced the launch of Aften Energy, […]",
+      "why_it_matters": "",
+      "summarised_by": "rules",
+      "id": "099c17215ae0638a"
+    },
+    {
+      "title": "NatWest Launches Transition Loans to Fund Decarbonization Projects that Can’t Access Green Financing",
+      "link": "https://www.esgtoday.com/natwest-launches-transition-loans-to-fund-decarbonization-projects-that-cant-access-green-financing/?utm_source=rss&utm_medium=rss&utm_campaign=natwest-launches-transition-loans-to-fund-decarbonization-projects-that-cant-access-green-financing",
+      "source": "ESG Today",
+      "publisher": "ESG Today",
+      "published": "2026-12-03T10:49:56+00:00",
+      "description": "UK-based financial services company NatWest Group announced the launch of its first labeled transition loan […]",
+      "trust": 2,
+      "domain": "esgtoday.com",
+      "vetted_feed": true,
+      "category": "decarbonisation",
+      "scores": {
+        "decarbonisation": 4
+      },
+      "jurisdictions": [],
+      "score": 4,
+      "impact": "low",
+      "matched": [
+        "decarbonization"
+      ],
+      "summary": "UK-based financial services company NatWest Group announced the launch of its first labeled transition loan […]",
+      "why_it_matters": "",
+      "summarised_by": "rules",
+      "id": "0d4c3547790addca"
+    },
+    {
+      "title": "Washington will push homeowners to install heat pumps when ACs break",
+      "link": "https://www.canarymedia.com/articles/heat-pumps/washington-will-push-homeowners-to-install-heat-pumps-when-acs-break",
+      "source": "Canary Media",
+      "publisher": "Canary Media",
+      "published": "2026-12-03T09:00:00+00:00",
+      "description": "Washington just became the first state to push homeowners toward uber-efficient heat pumps when their central air conditioners conk out. On Monday, the state building council greenlit a landmark provision that will encourage homeowners to replace ACs with heat pumps under its latest building energy standards, which…",
+      "trust": 2,
+      "domain": "canarymedia.com",
+      "vetted_feed": true,
+      "category": "decarbonisation",
+      "scores": {
+        "decarbonisation": 4
+      },
+      "jurisdictions": [],
+      "score": 4,
+      "impact": "low",
+      "matched": [
+        "heat pumps"
+      ],
+      "summary": "Washington just became the first state to push homeowners toward uber-efficient heat pumps when their central air conditioners conk out. On Monday, the state building council greenlit a landmark provision that will encourage homeowners to replace ACs with heat pumps…",
+      "why_it_matters": "",
+      "summarised_by": "rules",
+      "id": "06873c86cb48e5e5"
+    },
+    {
+      "title": "After failed COP31 deal, governments seek to revive progress on oceans",
+      "link": "https://www.climatechangenews.com/2026/12/01/failed-cop31-deal-governments-antalya-oceans-what-happened/",
+      "source": "Climate Home News",
+      "publisher": "Climate Home News",
+      "published": "2026-12-01T17:41:01+00:00",
+      "description": "Negotiators tell Climate Home News they will pick up strong measures on oceans which were lost when the Antalya climate summit ended without a cover decision The post After failed COP31 deal, governments seek to revive progress on oceans appeared first on Climate Home News .",
+      "trust": 2,
+      "domain": "climatechangenews.com",
+      "vetted_feed": true,
+      "category": "national_policy",
+      "scores": {
+        "national_policy": 4
+      },
+      "jurisdictions": [
+        "Global"
+      ],
+      "score": 4,
+      "impact": "low",
+      "matched": [
+        "COP31"
+      ],
+      "summary": "Negotiators tell Climate Home News they will pick up strong measures on oceans which were lost when the Antalya climate summit ended without a cover decision The post After failed COP31 deal, governments seek to revive progress on oceans appeared…",
+      "why_it_matters": "",
+      "summarised_by": "rules",
+      "id": "575a06a04be68f70"
+    },
+    {
+      "title": "Illinois launches $104M initiative to decarbonize river and lake ports",
+      "link": "https://www.canarymedia.com/articles/sea-transport/illinois-initiative-decarbonize-ports",
+      "source": "Canary Media",
+      "publisher": "Canary Media",
+      "published": "2026-12-01T08:30:00+00:00",
+      "description": "With a new federally funded initiative, Illinois aims to join the ranks of East and West Coast states that have overhauled their ports to slash emissions from vessels, trains, trucks, and heavy equipment. Illinois lacks sprawling intermodal seaports like those in Texas, Louisiana, California, and New York, but…",
+      "trust": 2,
+      "domain": "canarymedia.com",
+      "vetted_feed": true,
+      "category": "decarbonisation",
+      "scores": {
+        "decarbonisation": 4
+      },
+      "jurisdictions": [
+        "US"
+      ],
+      "score": 4,
+      "impact": "low",
+      "matched": [
+        "decarbonize"
+      ],
+      "summary": "With a new federally funded initiative, Illinois aims to join the ranks of East and West Coast states that have overhauled their ports to slash emissions from vessels, trains, trucks, and heavy equipment. Illinois lacks sprawling intermodal seaports like those…",
+      "why_it_matters": "",
+      "summarised_by": "rules",
+      "id": "78e354720fba9ef5"
+    },
+    {
+      "title": "Big-building decarbonization laws are producing results",
+      "link": "https://www.canarymedia.com/articles/carbon-free-buildings/big-building-decarbonization-laws-results",
+      "source": "Canary Media",
+      "publisher": "Canary Media",
+      "published": "2026-12-01T08:30:00+00:00",
+      "description": "In recent years, more than a dozen U.S. cities and states have set pioneering policies that force existing buildings to ratchet down their energy use or planet-warming pollution. Now, the first enforcement periods for a handful of these building performance standards are kicking in — and the data is revealing some…",
+      "trust": 2,
+      "domain": "canarymedia.com",
+      "vetted_feed": true,
+      "category": "decarbonisation",
+      "scores": {
+        "decarbonisation": 4
+      },
+      "jurisdictions": [],
+      "score": 4,
+      "impact": "low",
+      "matched": [
+        "decarbonization"
+      ],
+      "summary": "In recent years, more than a dozen U.S. cities and states have set pioneering policies that force existing buildings to ratchet down their energy use or planet-warming pollution. Now, the first enforcement periods for a handful of these building performance…",
+      "why_it_matters": "",
+      "summarised_by": "rules",
+      "id": "8a613b7e52ebb6d4"
+    },
+    {
+      "title": "How COP31’s unusual joint presidency unravelled",
+      "link": "https://www.climatechangenews.com/2026/11/27/how-cop31s-unusual-joint-presidency-unravelled/",
+      "source": "Climate Home News",
+      "publisher": "Climate Home News",
+      "published": "2026-11-27T11:08:43+00:00",
+      "description": "Negotiators say the split partnership between Türkiye and Australia left them unsure who was in charge, adding to the chaos as COP31 ended without a deal The post How COP31’s unusual joint presidency unravelled appeared first on Climate Home News .",
+      "trust": 2,
+      "domain": "climatechangenews.com",
+      "vetted_feed": true,
+      "category": "national_policy",
+      "scores": {
+        "national_policy": 4
+      },
+      "jurisdictions": [
+        "Australia",
+        "Global"
+      ],
+      "score": 4,
+      "impact": "low",
+      "matched": [
+        "COP31"
+      ],
+      "summary": "Negotiators say the split partnership between Türkiye and Australia left them unsure who was in charge, adding to the chaos as COP31 ended without a deal The post How COP31’s unusual joint presidency unravelled appeared first on Climate Home News…",
+      "why_it_matters": "",
+      "summarised_by": "rules",
+      "id": "37945adbd6061e47"
+    },
+    {
+      "title": "CBAM: Provisional deal struck to extend EU levy to over 400 downstream products",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQMXAwVGhiWEZMRzNDekd4N0VKTk5JdlN2Y05zdThWOEdTYmVSbTBvZHhaYmVYVG02MHJiV1JfbDRSUjI5dnVlYmd1Tzhla1pSb00tZjZDNDdFMkRBdHM5NFR2Y0NwejE5RkU1VVdOdTJhWkNhMmhRVkM4NUJBcW9yX2VVczhoNXlrX1VXeVpzSzdrRjJuZk5rakFibTZJVUxnbWhyNTgtRWtCRllobDhz?oc=5",
+      "source": "News – carbon markets",
+      "publisher": "BusinessGreen",
+      "published": "2026-12-02T11:57:44+00:00",
+      "description": "",
+      "trust": 3,
+      "domain": "businessgreen.com",
+      "vetted_feed": false,
+      "category": "carbon_markets",
+      "scores": {
+        "carbon_markets": 4
+      },
+      "jurisdictions": [
+        "EU"
+      ],
+      "score": 4,
+      "impact": "low",
+      "matched": [
+        "CBAM"
       ],
       "summary": "",
       "why_it_matters": "",
       "summarised_by": "rules",
-      "id": "6c6a4a3fade6fe53"
+      "id": "30bc51d387b29d03"
+    },
+    {
+      "title": "The solution for scaling the voluntary carbon market is already here, so let’s build it",
+      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPSnNfZEYwaU9kc0pxNVA2OTMxc2c2TlQ1RlFqSDRPbldGVnd3WllYLUtNOEZ5V2R0TGtJRTlHRVNjM0ZDek5kRjJRXzEyS2pyYllZNlR1cW1DWG1kMVZRZWNLWDJSdWwydTNjbnhucTZGUTFXaGFaMi1FYjlyQXY1Ng?oc=5",
+      "source": "News – decarbonisation",
+      "publisher": "Trellis Group",
+      "published": "2026-12-01T20:59:32+00:00",
+      "description": "",
+      "trust": 3,
+      "domain": "trellis.net",
+      "vetted_feed": false,
+      "category": "carbon_markets",
+      "scores": {
+        "carbon_markets": 4
+      },
+      "jurisdictions": [],
+      "score": 4,
+      "impact": "low",
+      "matched": [
+        "carbon market"
+      ],
+      "summary": "",
+      "why_it_matters": "",
+      "summarised_by": "rules",
+      "id": "2bdaa4f9eda763fa"
     }
   ]
 }
