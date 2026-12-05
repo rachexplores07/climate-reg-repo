@@ -138,6 +138,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 a{color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
+/* site tabs: Briefing | Explainers */
+.tabs{display:flex;gap:4px 26px;padding-top:14px;border-bottom:1px solid var(--line);font-size:14px;font-weight:600}
+.tabs a{text-decoration:none;color:var(--muted);padding:8px 0 9px;min-height:40px;display:inline-flex;align-items:center;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current=page]{color:var(--ink);border-bottom-color:var(--accent)}
+
 /* masthead */
 .mast{padding:36px 0 18px;border-bottom:3px double var(--ink);display:flex;flex-wrap:wrap;gap:18px 32px;align-items:flex-end;justify-content:space-between}
 .kicker{font-size:14px;font-weight:600;color:var(--accent);margin:0 0 6px}
@@ -347,6 +353,16 @@ render();
 """
 
 
+TABS = [("index.html", "Weekly briefing"), ("explainers.html", "Explainers")]
+
+
+def site_tabs(active: str) -> str:
+    """The tab row at the top of every page; `active` is the page's file name."""
+    links = "".join(f'<a href="{href}"' + (' aria-current="page"' if href == active else "") + f">{label}</a>"
+                    for href, label in TABS)
+    return f'<nav class="tabs" aria-label="Site">{links}</nav>'
+
+
 def to_html(site: dict) -> str:
     data = json.dumps(site, ensure_ascii=False).replace("</", "<\\/")
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
@@ -356,6 +372,7 @@ def to_html(site: dict) -> str:
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Text&display=swap">
 <style>{CSS}</style></head><body><div class="wrap">
+{site_tabs("index.html")}
 <header class="mast"><div><p class="kicker">Weekly briefing on climate regulation and decarbonisation</p>
 <h1>{escape(SITE_TITLE)}</h1><div class="meta" id="meta"></div></div>
 <div class="controls">
@@ -393,6 +410,7 @@ and may move it up or down. Ratings are a guide for triage, not legal advice.</p
 <noscript><p>This page needs JavaScript. Weekly digests are also available as Markdown in the repository's <code>digests/</code> folder.</p></noscript>
 <footer><p>How it works: stories are gathered from specialist climate outlets and approved publishers, screened for marketing and opinion,
 sorted into categories, de-duplicated and summarised by Claude. Every headline links to the original publisher.</p>
+<p>New to a term? The <a href="explainers.html">Explainers</a> page covers the core ideas in plain language.</p>
 <p>Not legal advice. Always check the primary source before acting on it.</p></footer>
 </div><script type="application/json" id="radar-data">{data}</script><script>{JS}</script></body></html>"""
 
@@ -451,4 +469,5 @@ def write_outputs(root: Path, week: str, note: str, cat_notes: dict[str, str], i
 
     index = docs / "index.html"
     index.write_text(to_html(collect_site_data(data, labels)), encoding="utf-8")
-    return {"markdown": md, "json": js, "index": index}
+    from .explainers import write_explainers  # imported here: explainers reuses this module's styles
+    return {"markdown": md, "json": js, "index": index, "explainers": write_explainers(root)}
