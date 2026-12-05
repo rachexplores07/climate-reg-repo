@@ -1,0 +1,1053 @@
+{
+  "week": "2026-W49",
+  "generated": "2026-12-05T05:42:18.951232+00:00",
+  "method": "llm",
+  "editor_note": "The week's biggest policy signals are on carbon border adjustment: the EU reportedly reached a deal to roughly double CBAM's scope (about €265 billion of imports), and Council and Parliament announced a provisional agreement on stronger CBAM rules, though the descriptions give few specifics on products or timing. Separately, COP31 in Antalya ended without a cover decision as the EU, AILAC and LDCs rejected the draft Antalya Pact, and the US permitting reform bill was passed with transmission lines named as a major beneficiary. Several items have thin descriptions, so their details should be checked at source before use.",
+  "category_notes": {
+    "decarbonisation": "Coverage is mixed, with energy-shock-driven electrification (IEA, record oil prices, heat pumps) and US permitting and state-level building and clean energy moves all in view.",
+    "national_policy": "Dominated by COP31's failure to reach a cover decision, with several follow-up pieces on the causes, the unresolved issues and the fallout, plus IPCC budget and funding disputes.",
+    "reporting_regulation": "EU sustainability reporting work is moving forward, with EFRAG consulting on ISSB nature proposals and the Commission consulting on CSRD limited assurance, while EFRAG's rethink of CSRD relief for non-EU firms is covered only in thin items.",
+    "emissions_accounting": "Corporate footprint questions are surfacing, with Meta reportedly revisiting its 2030 net-zero goal and campaigners challenging Tesco's plans over Scope 3, though both items lack detail.",
+    "carbon_markets": "The EU CBAM expansion is the lead theme, supported by a carbon removal offtake announcement and several voluntary market pieces."
+  },
+  "categories": {
+    "emissions_accounting": "Emissions accounting",
+    "decarbonisation": "Decarbonisation",
+    "reporting_regulation": "Reporting & disclosure",
+    "carbon_markets": "Carbon markets & pricing",
+    "national_policy": "National policy & reports"
+  },
+  "items": [
+    {
+      "title": "EU Reaches Deal to More Than Double CBAM Carbon Tax Scope to €265 Billion in Imports",
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOWHh0UjlNT3lQN2I2OGV6LW9DQ1FGV3JDUW5YQUk0LWlhYmZNSkFGNGYzV256dHJYdDZUZTlUY3FqOVNMaExuVE5DbXRjTUMyUzdpbkNlR3E4WnJ0SElJSUZDMTM2S2dCSHJONFgxblppQ3lCSzgwQzB6X2FZTTY2cS1MbGgxRTFKdS1xMzRZTnhpVXhuc0JlZjI1NXdXdzYwdENnZ1R2cUp5d1hONk5iaQ?oc=5",
+      "source": "News – carbon markets",
+      "publisher": "ESG Today",
+      "published": "2026-12-01T10:47:26+00:00",
+      "description": "",
+      "trust": 3,
+      "domain": "esgtoday.com",
+      "vetted_feed": false,
+      "category": "carbon_markets",
+      "scores": {
+        "carbon_markets": 8
+      },
+      "jurisdictions": [
+        "EU"
+      ],
+      "score": 8,
+      "impact": "high",
+      "matched": [
+        "carbon tax",
+        "CBAM"
+      ],
+      "summary": "The EU has reached a deal to more than double the scope of the CBAM carbon tax to cover €265 billion of imports. The description is empty, so the product list and timing are not stated.",
+      "why_it_matters": "Importers of affected goods will need to expand embedded emissions data and CBAM reporting to cover the newly added import value.",
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "regulation_policy",
+      "excluded": "",
+      "id": "6510abb042473ef3"
+    },
+    {
+      "title": "Carbon border adjustment mechanism: Council and Parliament strike deal on stronger rules",
+      "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOb3dud1NSd214RzhtUDV4WjFlRk9DeDVZd0lEVnpPWVEyUWYwTjdJOWVSS25QWTBqenU2UnV1OG5oVk50Y3JLZWFUQ1lRSXU1Z09Mckw1MUdkdEowd3pVREhweHVIV2s3dlVvb1JLSEhhUFIycE1Uel9VVGN6dlNKaV9yMVFzX0FfSE1UUG90Mm00d2Z0aGJKa280aFVucXExU1M2ekFMNWJjYXdhanBfbE0tTVBxSUIwWXYwMm5jTkt1R1Q3eG1HTXpidDJjU2R1VUw4aDdpTnYwemtZUjdjVnJEX2c2bE01Z0pJ?oc=5",
+      "source": "News – carbon markets",
+      "publisher": "Council, European Union",
+      "published": "2026-12-01T05:14:53+00:00",
+      "description": "",
+      "trust": 3,
+      "domain": "consilium.europa.eu",
+      "vetted_feed": false,
+      "category": "carbon_markets",
+      "scores": {
+        "carbon_markets": 4,
+        "national_policy": 4
+      },
+      "jurisdictions": [],
+      "score": 8,
+      "impact": "high",
+      "matched": [
+        "carbon border",
+        "parliament"
+      ],
+      "summary": "The EU Council and Parliament have reached a provisional agreement on stronger carbon border adjustment mechanism rules. No details are given in the description.",
+      "why_it_matters": "Importers should expect tighter CBAM obligations; the specific rule changes and effective dates need confirming in the legal text.",
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "regulation_policy",
+      "excluded": "",
+      "id": "b1747a5754051793"
+    },
+    {
+      "title": "Washington will push homeowners to install heat pumps when ACs break",
+      "link": "https://www.canarymedia.com/articles/heat-pumps/washington-will-push-homeowners-to-install-heat-pumps-when-acs-break",
+      "source": "Canary Media",
+      "publisher": "Canary Media",
+      "published": "2026-12-03T09:00:00+00:00",
+      "description": "Washington just became the first state to push homeowners toward uber-efficient heat pumps when their central air conditioners conk out. On Monday, the state building council greenlit a landmark provision that will encourage homeowners to replace ACs with heat pumps under its latest building energy standards, which…",
+      "trust": 2,
+      "domain": "canarymedia.com",
+      "vetted_feed": true,
+      "category": "decarbonisation",
+      "scores": {
+        "decarbonisation": 4
+      },
+      "jurisdictions": [],
+      "score": 4,
+      "impact": "high",
+      "matched": [
+        "heat pumps"
+      ],
+      "summary": "Washington state's building council approved a provision encouraging homeowners to swap broken central air conditioners for heat pumps under the latest building energy standards. Reported as a first among US states.",
+      "why_it_matters": "Building-stock electrification rules may shift HVAC replacement demand, relevant to Scope 1 gas displacement and energy-efficiency planning for property portfolios.",
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "regulation_policy",
+      "excluded": "",
+      "id": "06873c86cb48e5e5"
+    },
+    {
+      "title": "Transmission lines are the big winner of new permitting reform bill",
+      "link": "https://www.canarymedia.com/articles/transmission/transmission-lines-winner-permitting-reform-bill",
+      "source": "Canary Media",
+      "publisher": "Canary Media",
+      "published": "2026-12-02T21:00:00+00:00",
+      "description": "The massive energy permitting reform bill passed by Congress on Tuesday has driven a wedge between traditional allies in the environmental and clean energy fields. But both sides agree that a lack of high-voltage power lines is the chief barrier to unleashing solar, wind, and energy storage. And the Bipartisan…",
+      "trust": 2,
+      "domain": "canarymedia.com",
+      "vetted_feed": true,
+      "category": "decarbonisation",
+      "scores": {
+        "decarbonisation": 2,
+        "national_policy": 2
+      },
+      "jurisdictions": [
+        "US"
+      ],
+      "score": 4,
+      "impact": "high",
+      "matched": [
+        "clean energy",
+        "Congress"
+      ],
+      "summary": "Congress passed a large energy permitting reform bill. Coverage says transmission lines are a major beneficiary and that environmental and clean energy groups have split over the bill, with both seeing grid capacity as a key barrier.",
+      "why_it_matters": "Faster transmission permitting could ease grid connection timelines for renewable projects that companies rely on for clean power procurement.",
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "regulation_policy",
+      "excluded": "",
+      "id": "9b89b917664e32a2"
+    },
+    {
+      "title": "COP31 Bulletin Day 13: Talks fail as many countries reject main deal",
+      "link": "https://www.climatechangenews.com/2026/11/22/cop31-bulletin-day-13-new-draft-retains-electrification-goal-but-delays-adaptation-finance-and-science-decisions/",
+      "source": "Climate Home News",
+      "publisher": "Climate Home News",
+      "published": "2026-11-22T05:59:32+00:00",
+      "description": "The EU, the AILAC group of Latin American states and the Least Developed Countries (LDCs) said they could not accept the draft \"Antalya Pact\" The post COP31 Bulletin Day 13: Talks fail as many countries reject main deal appeared first on Climate Home News .",
+      "trust": 2,
+      "domain": "climatechangenews.com",
+      "vetted_feed": true,
+      "category": "national_policy",
+      "scores": {
+        "national_policy": 4
+      },
+      "jurisdictions": [
+        "EU",
+        "US",
+        "Global"
+      ],
+      "score": 4,
+      "impact": "high",
+      "matched": [
+        "COP31"
+      ],
+      "summary": "COP31 talks ended without agreement as the EU, AILAC and LDCs said they could not accept the draft Antalya Pact, and many countries rejected the main deal.",
+      "why_it_matters": "No agreed COP31 outcome means no new international baseline for carbon markets or national targets that companies plan around.",
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "regulation_policy",
+      "excluded": "",
+      "id": "c34ab5d88bb674a6"
+    },
+    {
+      "title": "COP31 Bulletin Day 12: Divisions on fossil fuels, adaptation finance and trade set to delay deal until Sunday",
+      "link": "https://www.climatechangenews.com/2026/11/21/cop31-bulletin-day-12-dont-ignore-us-panama-warns-as-cop31-runs-into-overtime/",
+      "source": "Climate Home News",
+      "publisher": "Climate Home News",
+      "published": "2026-11-21T07:46:00+00:00",
+      "description": "A COP31 cover decision is not likely to be adopted before 9am on Sunday, with many negotiators complaining they had not yet seen the full text The post COP31 Bulletin Day 12: Divisions on fossil fuels, adaptation finance and trade set to delay deal until Sunday appeared first on Climate Home News .",
+      "trust": 2,
+      "domain": "climatechangenews.com",
+      "vetted_feed": true,
+      "category": "national_policy",
+      "scores": {
+        "national_policy": 4
+      },
+      "jurisdictions": [
+        "Global"
+      ],
+      "score": 4,
+      "impact": "high",
+      "matched": [
+        "COP31"
+      ],
+      "summary": "A COP31 cover decision is not likely to be adopted before 9am on Sunday, with many negotiators complaining they had not yet seen the full text The post COP31 Bulletin Day 12: Divisions on fossil fuels, adaptation finance and trade…",
+      "why_it_matters": "",
+      "summarised_by": "rules",
+      "story_type": "",
+      "excluded": "",
+      "id": "f4c038f13d30d090"
+    },
+    {
+      "title": "EFRAG seeks views on ISSB nature proposals",
+      "link": "https://www.xbrl.org/news/efrag-seeks-views-on-issb-nature-proposals/",
+      "source": "XBRL International – ISSB",
+      "publisher": "XBRL International – ISSB",
+      "published": "2026-11-30T14:38:36+00:00",
+      "description": "The European Financial Reporting Advisory Group (EFRAG) has opened a consultation on its draft response to the International Sustainability Standards Board’s (ISSB) proposed Practice Statement on nature-related disclosures. The draft focuses on how well the proposals fit with the European Sustainability Reporting Standards (ESRS). EFRAG wants its comment letter to outline the European perspective and […]",
+      "trust": 1,
+      "domain": "xbrl.org",
+      "vetted_feed": true,
+      "category": "reporting_regulation",
+      "scores": {
+        "reporting_regulation": 18
+      },
+      "jurisdictions": [
+        "EU",
+        "Global"
+      ],
+      "score": 18,
+      "impact": "medium",
+      "matched": [
+        "EFRAG",
+        "ESRS",
+        "ISSB",
+        "sustainability reporting"
+      ],
+      "summary": "EFRAG has opened a consultation on its draft comment letter responding to the ISSB's proposed Practice Statement on nature-related disclosures, focusing on fit with ESRS and the European perspective.",
+      "why_it_matters": "Companies reporting under ESRS and ISSB may see future alignment or divergence on nature disclosures; the draft signals the European position.",
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "regulation_policy",
+      "excluded": "",
+      "id": "cc27feae3fe31aed"
+    },
+    {
+      "title": "EFRAG Reconsiders Lighter CSRD Sustainability Reporting Rules for Non-EU Companies",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPNzV0LUFSNkV0Zm0tWVlJaE83X0xVcmdCbk5lMEM1d3poSTFwQVROdUplcURRLURwWm9BYTV3czlQd1BiaGtwSG9ia3hSaXBUM3hTWmtLMmY2UkJuS2lySkdKdFh3dGtKRnJBWkdveUl4QWpGblV2VmJQeEtTUXJhUURvRm9DR0NpVHhBcDV5V3Z0ak80b05Vel9FcnotSzhNMmJKMk14SjNWMEdq?oc=5",
+      "source": "News – reporting regulation",
+      "publisher": "ESG Today",
+      "published": "2026-12-02T14:01:23+00:00",
+      "description": "",
+      "trust": 3,
+      "domain": "esgtoday.com",
+      "vetted_feed": false,
+      "category": "reporting_regulation",
+      "scores": {
+        "reporting_regulation": 18
+      },
+      "jurisdictions": [
+        "EU"
+      ],
+      "score": 18,
+      "impact": "medium",
+      "matched": [
+        "CSRD",
+        "EFRAG",
+        "sustainability reporting"
+      ],
+      "summary": "EFRAG is reconsidering lighter CSRD reporting relief for non-EU companies. The description is empty, so the proposed changes and timing are not stated.",
+      "why_it_matters": "Non-EU groups with EU operations may face changed reporting obligations; the details need checking in the primary source.",
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "regulation_policy",
+      "excluded": "",
+      "id": "9ae4e75e65967247"
+    },
+    {
+      "title": "EFRAG to rethink CSRD reporting reliefs for non-EU firms",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPQ3BrX0lDOEtpR3c4clRpeGs0VklYWGMtYjQ4V1N3ZV8wV2YwRzNpZ3NNUFNWUlc2THlUbG01eExjR3RyVVUzTXdBSEpxMkpNTzMxRW5CYXVjazFGdHVsSjZXUU1qLWlrb3RCWDRIdW4wTjFrYVduaTlrYlRwMEtEV2d1VC1sdG9sdTZ0NkFBV2ZXV1pnMXd4RlBR?oc=5",
+      "source": "News – reporting regulation",
+      "publisher": "Responsible Investor",
+      "published": "2026-12-01T14:25:39+00:00",
+      "description": "",
+      "trust": 3,
+      "domain": "responsible-investor.com",
+      "vetted_feed": false,
+      "category": "reporting_regulation",
+      "scores": {
+        "reporting_regulation": 12
+      },
+      "jurisdictions": [
+        "EU"
+      ],
+      "score": 12,
+      "impact": "medium",
+      "matched": [
+        "CSRD",
+        "EFRAG"
+      ],
+      "summary": "EFRAG is rethinking CSRD reporting reliefs for non-EU firms. The description is empty, so the specifics of the reconsideration are unclear.",
+      "why_it_matters": "Non-EU groups may see reporting relief changes affecting their CSRD scope planning; specifics remain unconfirmed.",
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "regulation_policy",
+      "excluded": "",
+      "id": "a8728aa0ce07dcc6"
+    },
+    {
+      "title": "Commission consults on sustainability assurance standard",
+      "link": "https://www.xbrl.org/news/commission-consults-on-sustainability-assurance-standard/",
+      "source": "XBRL International – CSRD",
+      "publisher": "XBRL International – CSRD",
+      "published": "2026-11-30T14:45:42+00:00",
+      "description": "The European Commission is consulting on the limited assurance standard that auditors and other assurance providers will apply to sustainability reporting under the Corporate Sustainability Reporting Directive (CSRD). The consultation draws on technical advice from the Committee of European Auditing Oversight Bodies (CEAOB), which uses the International Standard on Sustainability Assurance (ISSA) 5000 as its […]",
+      "trust": 1,
+      "domain": "xbrl.org",
+      "vetted_feed": true,
+      "category": "reporting_regulation",
+      "scores": {
+        "reporting_regulation": 9,
+        "national_policy": 2
+      },
+      "jurisdictions": [
+        "EU"
+      ],
+      "score": 11,
+      "impact": "medium",
+      "matched": [
+        "CSRD",
+        "European Commission",
+        "limited assurance",
+        "sustainability reporting"
+      ],
+      "summary": "The European Commission is consulting on the limited assurance standard for CSRD sustainability reporting. The draft draws on CEAOB technical advice and uses ISSA 5000 as its base.",
+      "why_it_matters": "Preparers and assurance providers should track this draft, as it sets the limited assurance requirements their CSRD reports will be tested against.",
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "regulation_policy",
+      "excluded": "",
+      "id": "fe40ae35aea70bf3"
+    },
+    {
+      "title": "Meta rethinks 2030 net-zero goal as data center carbon footprint climbs",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQVDA3U0ZxRUJoSnZXelJWOWk1VFJNVmFFc2NGRV9CM19JekU5QVpKdkc1ZUFMZWJJZGRMOVQ5SU93UWVNLWJFQnlpZEZWdm9OX3JEMF9yclA2Vm81eW9zUTlEV2VGN1h2d0ZGanZBaUZDZGRpa2pabkk3UkZncVZVcnVjaHc1b0RBamp4bW5Zd3pUanEwYzV6el9JSzVyQU5UNVlpcktQZWFRRWZZ?oc=5",
+      "source": "News – decarbonisation",
+      "publisher": "ESG Dive",
+      "published": "2026-12-03T18:07:27+00:00",
+      "description": "",
+      "trust": 3,
+      "domain": "esgdive.com",
+      "vetted_feed": false,
+      "category": "emissions_accounting",
+      "scores": {
+        "emissions_accounting": 6,
+        "decarbonisation": 4
+      },
+      "jurisdictions": [],
+      "score": 10,
+      "impact": "medium",
+      "matched": [
+        "carbon footprint",
+        "net-zero"
+      ],
+      "summary": "Meta has reportedly rethought its 2030 net-zero goal as its data center carbon footprint rises. The description is empty, so the revised target and figures are not stated.",
+      "why_it_matters": "A major tech emitter revisiting its net-zero goal signals pressure on data-centre Scope 2 and 3 targets; specifics are unconfirmed.",
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "notable_corporate",
+      "excluded": "",
+      "id": "2ad5408d09c57cdf"
+    },
+    {
+      "title": "Australia and South Korea’s clean energy deal could boost low-carbon trade",
+      "link": "https://www.climatechangenews.com/2026/11/23/australia-and-south-koreas-clean-energy-deal-could-boost-low-carbon-trade/",
+      "source": "Climate Home News",
+      "publisher": "Climate Home News",
+      "published": "2026-11-23T13:58:44+00:00",
+      "description": "The deal aims to connect Australia's renewable resources with Korean industries' clean energy demand, potentially transforming a relationship built on coal and gas The post Australia and South Korea’s clean energy deal could boost low-carbon trade appeared first on Climate Home News .",
+      "trust": 2,
+      "domain": "climatechangenews.com",
+      "vetted_feed": true,
+      "category": "decarbonisation",
+      "scores": {
+        "decarbonisation": 8
+      },
+      "jurisdictions": [
+        "Australia",
+        "Asia-Pacific"
+      ],
+      "score": 8,
+      "impact": "medium",
+      "matched": [
+        "clean energy",
+        "low-carbon"
+      ],
+      "summary": "Australia and South Korea have signed a clean energy deal intended to link Australian renewable resources with Korean industrial clean energy demand. It could shift trade from coal and gas toward low-carbon supply.",
+      "why_it_matters": "Bilateral clean energy trade may open new low-carbon supply options for Korean industrial buyers sourcing renewables or hydrogen-related products.",
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "notable_corporate",
+      "excluded": "",
+      "id": "c8561417d030a1e2"
+    },
+    {
+      "title": "EU Facilitates €120 Million Carbon Removal Investments from Buyers Including Deloitte, Salesforce",
+      "link": "https://www.esgtoday.com/eu-facilitates-e120-million-carbon-removal-investments-from-buyers-including-deloitte-salesforce/?utm_source=rss&utm_medium=rss&utm_campaign=eu-facilitates-e120-million-carbon-removal-investments-from-buyers-including-deloitte-salesforce",
+      "source": "ESG Today",
+      "publisher": "ESG Today",
+      "published": "2026-12-03T15:15:07+00:00",
+      "description": "The European Commission announced the first wave of signed and planned offtake agreements by corporate […]",
+      "trust": 2,
+      "domain": "esgtoday.com",
+      "vetted_feed": true,
+      "category": "carbon_markets",
+      "scores": {
+        "carbon_markets": 4,
+        "national_policy": 2
+      },
+      "jurisdictions": [
+        "EU"
+      ],
+      "score": 6,
+      "impact": "medium",
+      "matched": [
+        "carbon removal",
+        "European Commission"
+      ],
+      "summary": "The European Commission announced the first wave of signed and planned carbon removal offtake agreements, with corporate buyers including Deloitte and Salesforce. Around €120 million in investment is mentioned.",
+      "why_it_matters": "Corporate buyers' removal offtakes signal demand and pricing for durable carbon removals that companies may use in net-zero strategies.",
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "notable_corporate",
+      "excluded": "",
+      "id": "c96089b8a12da56c"
+    },
+    {
+      "title": "In rare reversal, Idaho county overturns ban on clean energy",
+      "link": "https://www.canarymedia.com/articles/clean-energy/idaho-county-overturns-clean-energy-ban",
+      "source": "Canary Media",
+      "publisher": "Canary Media",
+      "published": "2026-12-02T22:00:00+00:00",
+      "description": "A trio of Republican commissioners voted unanimously to overturn a nearly three-year-old ban on utility-scale renewables in rural Bannock County, Idaho, marking a rare example of a community opening up to clean power after shunning it. The Tuesday vote came after a fierce debate over the county’s future that has…",
+      "trust": 2,
+      "domain": "canarymedia.com",
+      "vetted_feed": true,
+      "category": "decarbonisation",
+      "scores": {
+        "decarbonisation": 6
+      },
+      "jurisdictions": [],
+      "score": 6,
+      "impact": "medium",
+      "matched": [
+        "clean energy",
+        "renewables"
+      ],
+      "summary": "Bannock County, Idaho commissioners unanimously overturned a nearly three-year-old ban on utility-scale renewable energy. The vote followed a contentious debate over the county's future.",
+      "why_it_matters": "Lifting local bans can open rural sites for utility-scale renewables that corporate buyers may source through power purchase agreements.",
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "regulation_policy",
+      "excluded": "",
+      "id": "442761532f82541a"
+    },
+    {
+      "title": "After taking on fossil fuels at COP31, Panama fronts Trump’s attack on green shipping",
+      "link": "https://www.climatechangenews.com/2026/11/30/after-taking-on-fossil-fuels-at-cop31-panama-fronts-trumps-attack-on-green-shipping/",
+      "source": "Climate Home News",
+      "publisher": "Climate Home News",
+      "published": "2026-11-30T10:56:16+00:00",
+      "description": "Climate campaigners and a Pacific minister call on Panama to bring its COP31 leadership to crunch IMO talks on cutting emissions from the maritime sector The post After taking on fossil fuels at COP31, Panama fronts Trump’s attack on green shipping appeared first on Climate Home News .",
+      "trust": 2,
+      "domain": "climatechangenews.com",
+      "vetted_feed": true,
+      "category": "national_policy",
+      "scores": {
+        "national_policy": 6
+      },
+      "jurisdictions": [
+        "Global"
+      ],
+      "score": 6,
+      "impact": "medium",
+      "matched": [
+        "COP31",
+        "minister"
+      ],
+      "summary": "Climate campaigners and a Pacific minister urge Panama, which led COP31 negotiations on fossil fuels, to press its leadership at upcoming IMO talks on maritime emissions, amid opposition from the US administration.",
+      "why_it_matters": "Outcomes of IMO maritime emissions talks will affect shipping carbon costs and Scope 3 accounting for companies that move goods by sea.",
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "",
+      "excluded": "",
+      "id": "4c0861bcddfbc2c0"
+    },
+    {
+      "title": "What was agreed – and not agreed – on key issues at COP31 talks?",
+      "link": "https://www.climatechangenews.com/2026/11/23/what-was-agreed-and-not-agreed-on-key-issues-at-cop31-talks/",
+      "source": "Climate Home News",
+      "publisher": "Climate Home News",
+      "published": "2026-11-23T16:25:44+00:00",
+      "description": "Climate Home News walks you through the main outcomes on negotiated items, ranging from finance to adaptation and carbon markets The post What was agreed – and not agreed – on key issues at COP31 talks? appeared first on Climate Home News .",
+      "trust": 2,
+      "domain": "climatechangenews.com",
+      "vetted_feed": true,
+      "category": "national_policy",
+      "scores": {
+        "carbon_markets": 2,
+        "national_policy": 4
+      },
+      "jurisdictions": [
+        "Global"
+      ],
+      "score": 6,
+      "impact": "medium",
+      "matched": [
+        "carbon markets",
+        "COP31"
+      ],
+      "summary": "Climate Home News summarises the main COP31 outcomes on finance, adaptation and carbon markets, separating agreed items from unresolved ones. Full detail is not in the description.",
+      "why_it_matters": "Practitioners can use the agreed versus unresolved split to see which carbon market and finance rules remain open.",
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "data_research",
+      "excluded": "",
+      "id": "7cdd53f1db463426"
+    },
+    {
+      "title": "IEA: ‘Largest energy shock in history’ is ‘turbocharging’ electrification",
+      "link": "https://www.carbonbrief.org/iea-largest-energy-shock-in-history-is-turbocharging-electrification",
+      "source": "Carbon Brief",
+      "publisher": "Carbon Brief",
+      "published": "2026-12-04T15:13:18+00:00",
+      "description": "The ongoing Hormuz crisis has triggered the “largest energy shock in history”, according to the International Energy Agency (IEA). Dr… The post IEA: ‘Largest energy shock in history’ is ‘turbocharging’ electrification appeared first on Carbon Brief .",
+      "trust": 2,
+      "domain": "carbonbrief.org",
+      "vetted_feed": true,
+      "category": "decarbonisation",
+      "scores": {
+        "decarbonisation": 4
+      },
+      "jurisdictions": [
+        "Global"
+      ],
+      "score": 4,
+      "impact": "medium",
+      "matched": [
+        "electrification"
+      ],
+      "summary": "The IEA describes the ongoing Hormuz crisis as the largest energy shock in history, which it says is accelerating electrification. The description is truncated and no figures are given.",
+      "why_it_matters": "Energy price shocks may strengthen the business case for electrification and efficiency investments in corporate transition plans.",
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "data_research",
+      "excluded": "",
+      "id": "ea07bb1f83291868"
+    },
+    {
+      "title": "IPCC agrees 2027 budget but leaves key meetings hostage to report timeline row",
+      "link": "https://www.climatechangenews.com/2026/12/04/ipcc-agrees-2027-budget-but-leaves-key-meetings-hostage-to-report-timeline-row/",
+      "source": "Climate Home News",
+      "publisher": "Climate Home News",
+      "published": "2026-12-04T14:03:15+00:00",
+      "description": "After tense online talks, governments keep the UN climate science panel running but put off funding key meetings until they agree whether reports land before 2028's stocktake The post IPCC agrees 2027 budget but leaves key meetings hostage to report timeline row appeared first on Climate Home News .",
+      "trust": 2,
+      "domain": "climatechangenews.com",
+      "vetted_feed": true,
+      "category": "national_policy",
+      "scores": {
+        "national_policy": 4
+      },
+      "jurisdictions": [
+        "Global"
+      ],
+      "score": 4,
+      "impact": "medium",
+      "matched": [
+        "IPCC"
+      ],
+      "summary": "IPCC governments agreed a 2027 budget but deferred funding for key meetings until they resolve whether assessment reports will be published before the 2028 global stocktake.",
+      "why_it_matters": "Delays to IPCC report timing could affect the availability of updated science that companies use for target-setting and scenario analysis.",
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "",
+      "excluded": "",
+      "id": "5b66d2f6e49b8fe4"
+    },
+    {
+      "title": "Q&A: What does right-wing victory in Spain mean for climate and energy?",
+      "link": "https://www.carbonbrief.org/qa-what-does-right-wing-victory-in-spain-mean-for-climate-and-energy",
+      "source": "Carbon Brief",
+      "publisher": "Carbon Brief",
+      "published": "2026-11-30T16:53:56+00:00",
+      "description": "After a snap election in Spain, the centre-left government of prime minister Pedro Sánchez is set to be replaced by… The post Q&A: What does right-wing victory in Spain mean for climate and energy? appeared first on Carbon Brief .",
+      "trust": 2,
+      "domain": "carbonbrief.org",
+      "vetted_feed": true,
+      "category": "national_policy",
+      "scores": {
+        "national_policy": 4
+      },
+      "jurisdictions": [
+        "EU"
+      ],
+      "score": 4,
+      "impact": "medium",
+      "matched": [
+        "government",
+        "minister"
+      ],
+      "summary": "Carbon Brief explains the implications of a right-wing election win in Spain for climate and energy policy, following a snap election that replaces the centre-left government. Details of specific policies are not in the description.",
+      "why_it_matters": "A change in Spanish government may shift national energy and climate policy; specifics are not yet clear from the summary.",
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "data_research",
+      "excluded": "",
+      "id": "ccb62f8391829e22"
+    },
+    {
+      "title": "Who signed up to COP31’s electrification pledge? Türkiye won’t say",
+      "link": "https://www.climatechangenews.com/2026/12/02/who-signed-up-to-cop31s-electrification-pledge-turkiye-wont-say/",
+      "source": "Climate Home News",
+      "publisher": "Climate Home News",
+      "published": "2026-12-02T14:39:08+00:00",
+      "description": "Without a public list of the roughly 80 countries backing COP31's electrification pledge, analysts warn governments can't be held to account for delivering on it The post Who signed up to COP31’s electrification pledge? Türkiye won’t say appeared first on Climate Home News .",
+      "trust": 2,
+      "domain": "climatechangenews.com",
+      "vetted_feed": true,
+      "category": "decarbonisation",
+      "scores": {
+        "decarbonisation": 4,
+        "national_policy": 4
+      },
+      "jurisdictions": [
+        "Global"
+      ],
+      "score": 8,
+      "impact": "low",
+      "matched": [
+        "COP31",
+        "electrification"
+      ],
+      "summary": "Analysts say the lack of a public list of roughly 80 countries backing COP31's electrification pledge makes accountability hard. Türkiye declined to say whether it has signed up.",
+      "why_it_matters": "Without a published signatory list, companies cannot confirm the policy backing for electrification commitments in host or partner markets.",
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "notable_corporate",
+      "excluded": "",
+      "id": "a56df531a2c022cd"
+    },
+    {
+      "title": "CDP Reports 18% Increase in Companies Awarded Top Sustainability Reporting Scores in 2026",
+      "link": "https://www.esgtoday.com/cdp-reports-18-increase-in-companies-receiving-top-sustainability-reporting-scores/?utm_source=rss&utm_medium=rss&utm_campaign=cdp-reports-18-increase-in-companies-receiving-top-sustainability-reporting-scores",
+      "source": "ESG Today",
+      "publisher": "ESG Today",
+      "published": "2026-12-03T12:59:44+00:00",
+      "description": "Environmental sustainability reporting platform CDP announced the release of its “A List” of top performers […]",
+      "trust": 2,
+      "domain": "esgtoday.com",
+      "vetted_feed": true,
+      "category": "reporting_regulation",
+      "scores": {
+        "reporting_regulation": 6
+      },
+      "jurisdictions": [],
+      "score": 6,
+      "impact": "low",
+      "matched": [
+        "sustainability reporting"
+      ],
+      "summary": "CDP reports an 18% rise in companies earning top scores on its 2026 A List for environmental disclosure. The description is truncated, so the full scope of the list is not available.",
+      "why_it_matters": "Rising A List numbers suggest higher disclosure benchmarks; peers may face pressure to match improved reporting quality.",
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "data_research",
+      "excluded": "",
+      "id": "627915ca2a3fe972"
+    },
+    {
+      "title": "Campaigners challenge Tesco store plans over Scope 3 emissions",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQb0J3Smlzd3RYd1hjMUlCanRzdXRiUDZISHgwMGU4SXY3b3ZXbnlETXFLVHRjRnlzT25SaHhFblBWdFFHNFNPQ3c1ZVI2S0lCakd5Zzl2Nk5mWE54dk43RDB3Q05aV0JoYkVnRVplM0R0aHJtS1JNWjRTT2lDWkFIX09EeG9xcVlTU2l5TNIBmAFBVV95cUxOZTVUamRlYmhONmtXdS1XX3hyVkkySlJfTGJKalpNYlBrVEI0SzlKY1d1TDJQREM5MGhMamN6bVMwanJpMXZ1MnN0eUNGOWVJTDFZSm4xOGdXdXBfalVQSmY3RHhMdng3aVBvREE2STBaQlM5ZXdqaUNGdmExcFBJcVltTVk5MTdubExielI3Y2t3b0t1TDdvRA?oc=5",
+      "source": "News – emissions accounting",
+      "publisher": "edie",
+      "published": "2026-12-04T14:34:40+00:00",
+      "description": "",
+      "trust": 3,
+      "domain": "edie.net",
+      "vetted_feed": false,
+      "category": "emissions_accounting",
+      "scores": {
+        "emissions_accounting": 6
+      },
+      "jurisdictions": [],
+      "score": 6,
+      "impact": "low",
+      "matched": [
+        "Scope 3"
+      ],
+      "summary": "Campaigners have challenged Tesco's store development plans on the basis of Scope 3 emissions. The item has no further description, so the specific arguments and outcome are unclear.",
+      "why_it_matters": "Retailers may face scrutiny of Scope 3 claims in planning and expansion decisions, though details are limited.",
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "notable_corporate",
+      "excluded": "",
+      "id": "ca11701de1e913e7"
+    },
+    {
+      "title": "After failed COP31 deal, governments seek to revive progress on oceans",
+      "link": "https://www.climatechangenews.com/2026/12/01/failed-cop31-deal-governments-antalya-oceans-what-happened/",
+      "source": "Climate Home News",
+      "publisher": "Climate Home News",
+      "published": "2026-12-01T17:41:01+00:00",
+      "description": "Negotiators tell Climate Home News they will pick up strong measures on oceans which were lost when the Antalya climate summit ended without a cover decision The post After failed COP31 deal, governments seek to revive progress on oceans appeared first on Climate Home News .",
+      "trust": 2,
+      "domain": "climatechangenews.com",
+      "vetted_feed": true,
+      "category": "national_policy",
+      "scores": {
+        "national_policy": 4
+      },
+      "jurisdictions": [
+        "Global"
+      ],
+      "score": 4,
+      "impact": "low",
+      "matched": [
+        "COP31"
+      ],
+      "summary": "Negotiators tell Climate Home News they will pick up strong measures on oceans which were lost when the Antalya climate summit ended without a cover decision The post After failed COP31 deal, governments seek to revive progress on oceans appeared…",
+      "why_it_matters": "",
+      "summarised_by": "rules",
+      "story_type": "",
+      "excluded": "",
+      "id": "575a06a04be68f70"
+    },
+    {
+      "title": "Illinois launches $104M initiative to decarbonize river and lake ports",
+      "link": "https://www.canarymedia.com/articles/sea-transport/illinois-initiative-decarbonize-ports",
+      "source": "Canary Media",
+      "publisher": "Canary Media",
+      "published": "2026-12-01T08:30:00+00:00",
+      "description": "With a new federally funded initiative, Illinois aims to join the ranks of East and West Coast states that have overhauled their ports to slash emissions from vessels, trains, trucks, and heavy equipment. Illinois lacks sprawling intermodal seaports like those in Texas, Louisiana, California, and New York, but…",
+      "trust": 2,
+      "domain": "canarymedia.com",
+      "vetted_feed": true,
+      "category": "decarbonisation",
+      "scores": {
+        "decarbonisation": 4
+      },
+      "jurisdictions": [
+        "US"
+      ],
+      "score": 4,
+      "impact": "low",
+      "matched": [
+        "decarbonize"
+      ],
+      "summary": "With a new federally funded initiative, Illinois aims to join the ranks of East and West Coast states that have overhauled their ports to slash emissions from vessels, trains, trucks, and heavy equipment. Illinois lacks sprawling intermodal seaports like those…",
+      "why_it_matters": "",
+      "summarised_by": "rules",
+      "story_type": "",
+      "excluded": "",
+      "id": "78e354720fba9ef5"
+    },
+    {
+      "title": "Big-building decarbonization laws are producing results",
+      "link": "https://www.canarymedia.com/articles/carbon-free-buildings/big-building-decarbonization-laws-results",
+      "source": "Canary Media",
+      "publisher": "Canary Media",
+      "published": "2026-12-01T08:30:00+00:00",
+      "description": "In recent years, more than a dozen U.S. cities and states have set pioneering policies that force existing buildings to ratchet down their energy use or planet-warming pollution. Now, the first enforcement periods for a handful of these building performance standards are kicking in — and the data is revealing some…",
+      "trust": 2,
+      "domain": "canarymedia.com",
+      "vetted_feed": true,
+      "category": "decarbonisation",
+      "scores": {
+        "decarbonisation": 4
+      },
+      "jurisdictions": [],
+      "score": 4,
+      "impact": "low",
+      "matched": [
+        "decarbonization"
+      ],
+      "summary": "In recent years, more than a dozen U.S. cities and states have set pioneering policies that force existing buildings to ratchet down their energy use or planet-warming pollution. Now, the first enforcement periods for a handful of these building performance…",
+      "why_it_matters": "",
+      "summarised_by": "rules",
+      "story_type": "",
+      "excluded": "",
+      "id": "8a613b7e52ebb6d4"
+    },
+    {
+      "title": "Record oil prices boost heat pumps in New England",
+      "link": "https://www.canarymedia.com/articles/heat-pumps/record-oil-prices-heat-pumps-new-england",
+      "source": "Canary Media",
+      "publisher": "Canary Media",
+      "published": "2026-11-30T08:30:00+00:00",
+      "description": "Four years ago, Kevin Malone and his wife bought a 100-year-old home in Attleboro, Massachusetts. It came with an oil-burning heating system that had years of life left in it. After paying last winter’s skyrocketing heating oil prices, however, the couple decided the oil system was simply too expensive to rely on. So…",
+      "trust": 2,
+      "domain": "canarymedia.com",
+      "vetted_feed": true,
+      "category": "decarbonisation",
+      "scores": {
+        "decarbonisation": 4
+      },
+      "jurisdictions": [
+        "UK"
+      ],
+      "score": 4,
+      "impact": "low",
+      "matched": [
+        "heat pumps"
+      ],
+      "summary": "Four years ago, Kevin Malone and his wife bought a 100-year-old home in Attleboro, Massachusetts. It came with an oil-burning heating system that had years of life left in it. After paying last winter’s skyrocketing heating oil prices, however, the…",
+      "why_it_matters": "",
+      "summarised_by": "rules",
+      "story_type": "",
+      "excluded": "",
+      "id": "c57cdc47a9aac22e"
+    },
+    {
+      "title": "How COP31’s unusual joint presidency unravelled",
+      "link": "https://www.climatechangenews.com/2026/11/27/how-cop31s-unusual-joint-presidency-unravelled/",
+      "source": "Climate Home News",
+      "publisher": "Climate Home News",
+      "published": "2026-11-27T11:08:43+00:00",
+      "description": "Negotiators say the split partnership between Türkiye and Australia left them unsure who was in charge, adding to the chaos as COP31 ended without a deal The post How COP31’s unusual joint presidency unravelled appeared first on Climate Home News .",
+      "trust": 2,
+      "domain": "climatechangenews.com",
+      "vetted_feed": true,
+      "category": "national_policy",
+      "scores": {
+        "national_policy": 4
+      },
+      "jurisdictions": [
+        "Australia",
+        "Global"
+      ],
+      "score": 4,
+      "impact": "low",
+      "matched": [
+        "COP31"
+      ],
+      "summary": "Negotiators say the split partnership between Türkiye and Australia left them unsure who was in charge, adding to the chaos as COP31 ended without a deal The post How COP31’s unusual joint presidency unravelled appeared first on Climate Home News…",
+      "why_it_matters": "",
+      "summarised_by": "rules",
+      "story_type": "",
+      "excluded": "",
+      "id": "37945adbd6061e47"
+    },
+    {
+      "title": "India’s clean energy goals face new test in US trade deal",
+      "link": "https://www.climatechangenews.com/2026/11/27/indias-clean-energy-goals-face-new-test-in-us-trade-deal/",
+      "source": "Climate Home News",
+      "publisher": "Climate Home News",
+      "published": "2026-11-27T10:21:04+00:00",
+      "description": "US investment and clean-tech could aid India’s energy transition, but potential fuel trade contracts and coking coal purchases risk extending the country’s fossil fuel dependence The post India’s clean energy goals face new test in US trade deal appeared first on Climate Home News .",
+      "trust": 2,
+      "domain": "climatechangenews.com",
+      "vetted_feed": true,
+      "category": "decarbonisation",
+      "scores": {
+        "decarbonisation": 4
+      },
+      "jurisdictions": [
+        "US",
+        "India"
+      ],
+      "score": 4,
+      "impact": "low",
+      "matched": [
+        "clean energy"
+      ],
+      "summary": "US investment and clean-tech could aid India’s energy transition, but potential fuel trade contracts and coking coal purchases risk extending the country’s fossil fuel dependence The post India’s clean energy goals face new test in US trade deal appeared first…",
+      "why_it_matters": "",
+      "summarised_by": "rules",
+      "story_type": "",
+      "excluded": "",
+      "id": "61d1f03f93976d37"
+    },
+    {
+      "title": "Nine news stories you may have missed at COP31",
+      "link": "https://www.climatechangenews.com/2026/11/26/nine-news-stories-you-may-have-missed-at-cop31/",
+      "source": "Climate Home News",
+      "publisher": "Climate Home News",
+      "published": "2026-11-26T17:08:00+00:00",
+      "description": "While the breakdown of negotiations dominated headlines, there were plenty of significant announcements at COP31 in Antalya The post Nine news stories you may have missed at COP31 appeared first on Climate Home News .",
+      "trust": 2,
+      "domain": "climatechangenews.com",
+      "vetted_feed": true,
+      "category": "national_policy",
+      "scores": {
+        "national_policy": 4
+      },
+      "jurisdictions": [
+        "Global"
+      ],
+      "score": 4,
+      "impact": "low",
+      "matched": [
+        "COP31"
+      ],
+      "summary": "While the breakdown of negotiations dominated headlines, there were plenty of significant announcements at COP31 in Antalya The post Nine news stories you may have missed at COP31 appeared first on Climate Home News .",
+      "why_it_matters": "",
+      "summarised_by": "rules",
+      "story_type": "",
+      "excluded": "",
+      "id": "06a132ac9767abcf"
+    },
+    {
+      "title": "Despite political divisions, COP31 showed the real economy does not wait",
+      "link": "https://www.climatechangenews.com/2026/11/26/despite-political-divisions-cop31-showed-the-real-economy-does-not-wait/",
+      "source": "Climate Home News",
+      "publisher": "Climate Home News",
+      "published": "2026-11-26T11:40:43+00:00",
+      "description": "Governments, businesses, finance and technical expertise are coming together to accelerate solutions with the potential to reach positive tipping points The post Despite political divisions, COP31 showed the real economy does not wait appeared first on Climate Home News .",
+      "trust": 2,
+      "domain": "climatechangenews.com",
+      "vetted_feed": true,
+      "category": "national_policy",
+      "scores": {
+        "national_policy": 4
+      },
+      "jurisdictions": [
+        "Global"
+      ],
+      "score": 4,
+      "impact": "low",
+      "matched": [
+        "COP31"
+      ],
+      "summary": "Governments, businesses, finance and technical expertise are coming together to accelerate solutions with the potential to reach positive tipping points The post Despite political divisions, COP31 showed the real economy does not wait appeared first on Climate Home News .",
+      "why_it_matters": "",
+      "summarised_by": "rules",
+      "story_type": "",
+      "excluded": "",
+      "id": "833b735b6f6f89f9"
+    },
+    {
+      "title": "Carbon Credits Outlook 2026",
+      "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9wczlxZEE2RTVZamE1bk8zSlNLNHUwOXYxMHdkQzNzdDVVM0ZiQW9lUFgxVEhhU0N5Si1xdDRJamF3azNKeGUzdWhsdHZsZUpXOWhMQ05lLUM5ZE1hX1k2R3hNMm54MU9NRUhMcDJuZU9lMGxZbjBVdWNncDQ?oc=5",
+      "source": "News – carbon markets",
+      "publisher": "BloombergNEF",
+      "published": "2026-12-02T17:17:06+00:00",
+      "description": "",
+      "trust": 3,
+      "domain": "about.bnef.com",
+      "vetted_feed": false,
+      "category": "carbon_markets",
+      "scores": {
+        "carbon_markets": 4
+      },
+      "jurisdictions": [],
+      "score": 4,
+      "impact": "low",
+      "matched": [
+        "carbon credits"
+      ],
+      "summary": "",
+      "why_it_matters": "",
+      "summarised_by": "rules",
+      "story_type": "",
+      "excluded": "",
+      "id": "5825285c0a23f2ce"
+    },
+    {
+      "title": "CBAM: Provisional deal struck to extend EU levy to over 400 downstream products",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQMXAwVGhiWEZMRzNDekd4N0VKTk5JdlN2Y05zdThWOEdTYmVSbTBvZHhaYmVYVG02MHJiV1JfbDRSUjI5dnVlYmd1Tzhla1pSb00tZjZDNDdFMkRBdHM5NFR2Y0NwejE5RkU1VVdOdTJhWkNhMmhRVkM4NUJBcW9yX2VVczhoNXlrX1VXeVpzSzdrRjJuZk5rakFibTZJVUxnbWhyNTgtRWtCRllobDhz?oc=5",
+      "source": "News – carbon markets",
+      "publisher": "BusinessGreen",
+      "published": "2026-12-02T11:57:44+00:00",
+      "description": "",
+      "trust": 3,
+      "domain": "businessgreen.com",
+      "vetted_feed": false,
+      "category": "carbon_markets",
+      "scores": {
+        "carbon_markets": 4
+      },
+      "jurisdictions": [
+        "EU"
+      ],
+      "score": 4,
+      "impact": "low",
+      "matched": [
+        "CBAM"
+      ],
+      "summary": "",
+      "why_it_matters": "",
+      "summarised_by": "rules",
+      "story_type": "",
+      "excluded": "",
+      "id": "30bc51d387b29d03"
+    },
+    {
+      "title": "The solution for scaling the voluntary carbon market is already here, so let’s build it",
+      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPSnNfZEYwaU9kc0pxNVA2OTMxc2c2TlQ1RlFqSDRPbldGVnd3WllYLUtNOEZ5V2R0TGtJRTlHRVNjM0ZDek5kRjJRXzEyS2pyYllZNlR1cW1DWG1kMVZRZWNLWDJSdWwydTNjbnhucTZGUTFXaGFaMi1FYjlyQXY1Ng?oc=5",
+      "source": "News – decarbonisation",
+      "publisher": "Trellis Group",
+      "published": "2026-12-01T20:59:32+00:00",
+      "description": "",
+      "trust": 3,
+      "domain": "trellis.net",
+      "vetted_feed": false,
+      "category": "carbon_markets",
+      "scores": {
+        "carbon_markets": 4
+      },
+      "jurisdictions": [],
+      "score": 4,
+      "impact": "low",
+      "matched": [
+        "carbon market"
+      ],
+      "summary": "",
+      "why_it_matters": "",
+      "summarised_by": "rules",
+      "story_type": "",
+      "excluded": "",
+      "id": "2bdaa4f9eda763fa"
+    },
+    {
+      "title": "Big industry devours 20 million carbon credits in one year",
+      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQU2lfenVGb29kQnlORUtZelFoa1JGYW82OVFBMldXVjRmRWdHZlkyb2JXbzZpQi0wZXVtSEtfT09DbHY3R2dWM3Bsb0MwdWdxRVpVQ1hFUTZ6bFBKZWZ6d0xYMUVQSFFsZTdoRnB3ME9NUTJpMFNtTjJYZ2c5LWNCcUthQTVWekxxMF9jZ3ZZeFU4dlJkenpkMHlnazRTQVlISmx6aUoxVjFrRDRJOEhFcU5JakEybVJPS3JmMA?oc=5",
+      "source": "News – national policy & reports",
+      "publisher": "AFR",
+      "published": "2026-11-29T04:48:00+00:00",
+      "description": "",
+      "trust": 3,
+      "domain": "afr.com",
+      "vetted_feed": false,
+      "category": "carbon_markets",
+      "scores": {
+        "carbon_markets": 4
+      },
+      "jurisdictions": [],
+      "score": 4,
+      "impact": "low",
+      "matched": [
+        "carbon credits"
+      ],
+      "summary": "",
+      "why_it_matters": "",
+      "summarised_by": "rules",
+      "story_type": "",
+      "excluded": "",
+      "id": "da8744ed008ee217"
+    }
+  ],
+  "excluded": [
+    {
+      "title": "A.P. Moller Capital Launches India-Focused Clean Energy Infrastructure Platform with 5GW Target",
+      "publisher": "ESG Today",
+      "link": "https://www.esgtoday.com/a-p-moller-launches-india-focused-clean-energy-platform-with-5gw-target/?utm_source=rss&utm_medium=rss&utm_campaign=a-p-moller-launches-india-focused-clean-energy-platform-with-5gw-target",
+      "reason": "rule:vendor_marketing"
+    },
+    {
+      "title": "What’s on the climate calendar for December 2026?",
+      "publisher": "Climate Home News",
+      "link": "https://www.climatechangenews.com/2026/12/03/whats-on-the-climate-calendar-for-december-2026/",
+      "reason": "ai:opinion"
+    },
+    {
+      "title": "Flood-hit Nepal faces gap in climate solidarity after COP31 letdown",
+      "publisher": "Climate Home News",
+      "link": "https://www.climatechangenews.com/2026/11/27/flood-hit-nepal-faces-gap-in-global-climate-solidarity-after-cop31-letdown/",
+      "reason": "ai:opinion"
+    },
+    {
+      "title": "IFS Launches New Solution to Manage Sustainability Data for CSRD, ISSB Reporting",
+      "publisher": "ESG Today",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNRkRYWGUtZG41LVJYSXJSV0tmR1RTdGh1TnNVaWtncTE5b0tySnhia1psNUhYY0pLd2Y4dXFXZnVYU3AxcEM3NmpNTG5Zd3F6RmdHUlRmU1JWS3ItQUtQMl9JMVZNTThmeE1tVmVLaGZuZVJEdGdkalpuWEFXSEtCVlloYnlaeTAwS0h5bmFSR3BoaWRrMGpnWm54ZXptc24wVkU3RUpBTQ?oc=5",
+      "reason": "ai:vendor_marketing"
+    },
+    {
+      "title": "NatWest Launches Transition Loans to Fund Decarbonization Projects that Can’t Access Green Financing",
+      "publisher": "ESG Today",
+      "link": "https://www.esgtoday.com/natwest-launches-transition-loans-to-fund-decarbonization-projects-that-cant-access-green-financing/?utm_source=rss&utm_medium=rss&utm_campaign=natwest-launches-transition-loans-to-fund-decarbonization-projects-that-cant-access-green-financing",
+      "reason": "ai:routine_company"
+    }
+  ]
+}
