@@ -215,6 +215,11 @@ EXTRA_CSS = """
 .step li a{display:inline-flex;align-items:center;min-height:32px;padding:4px 10px;border-radius:6px;background:var(--paper);color:var(--accent);font-size:14px;font-weight:600;text-decoration:none}
 .step li a:hover{background:var(--line)}
 .ico{fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.play{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;margin:26px 0 4px;padding:22px 26px;background:var(--paper);border-radius:10px;border-left:4px solid var(--accent)}
+.play>div{max-width:68ch}.play .group{font-size:13px;font-weight:600;color:var(--accent);margin:0 0 4px}
+.play h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;font-size:24px;margin:0 0 6px}.play p{margin:0;font-size:15px}
+.play-go{display:inline-flex;align-items:center;min-height:44px;padding:9px 20px;border-radius:6px;background:var(--accent);color:var(--bg);font-weight:600;text-decoration:none;white-space:nowrap}
+.play-go:hover{filter:brightness(1.1)}
 .top{display:inline-block;margin-top:6px;font-size:13px;color:var(--muted)}
 @media (max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:30px}.steps:before{display:none}
 .ex-lead,.ex{grid-template-columns:1fr}
@@ -290,6 +295,13 @@ def _article(e: Explainer, titles: dict[str, str]) -> str:
             + (f'<aside class="ex-side">{"".join(side)}</aside>' if side else "") + "</article>")
 
 
+PLAY = """<aside class="play" aria-labelledby="play-h"><div><p class="group">Try it yourself</p>
+<h2 id="play-h">The Scope 1, 2 and 3 game</h2>
+<p>Play the new Head of Sustainability at a coffee company: sort its activities into scopes, work out its footprint,
+then spend a budget to cut it. About 10 minutes, with illustrative numbers.</p></div>
+<a class="play-go" href="scope-game.html">Play the game</a></aside>"""
+
+
 def page_html(explainers: list[Explainer], overview: dict | None = None) -> str:
     titles = {e.slug: e.title for e in explainers}
     body = "\n".join(_article(e, titles) for e in explainers) or \
@@ -312,6 +324,7 @@ how it works and why it matters, so the news makes sense without a policy backgr
 <p class="meta">Each guide starts with a one-line answer and a diagram, then the detail. Links at the side point to the official sources.</p></div>
 </section>
 {big}
+{PLAY}
 <main>{body}</main>
 <footer><p>These explainers are a simplified introduction. Rules, prices and dates change, so check the official sources linked with each one.</p>
 <p>Not legal advice. Always check the primary source before acting on it.</p></footer>
@@ -337,6 +350,10 @@ def main() -> int:
     root = Path(__file__).resolve().parents[2]
     out = write_explainers(root)
     log.info("wrote %s", out.relative_to(root))
+    from .game import write_game
+    game = write_game(root)
+    if game:
+        log.info("wrote %s", game.relative_to(root))
     topics = yaml.safe_load((root / "config/topics.yaml").read_text(encoding="utf-8"))
     labels = Classifier(topics).labels
     data = root / "docs" / "data"

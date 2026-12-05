@@ -138,7 +138,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 a{color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
-/* site tabs: Briefing | Explainers */
+/* site tabs: Briefing | Carbon Concepts 101 | Scope game */
 .tabs{display:flex;gap:4px 26px;padding-top:14px;border-bottom:1px solid var(--line);font-size:14px;font-weight:600}
 .tabs a{text-decoration:none;color:var(--muted);padding:8px 0 9px;min-height:40px;display:inline-flex;align-items:center;border-bottom:2px solid transparent;margin-bottom:-1px}
 .tabs a:hover{color:var(--ink)}
@@ -353,7 +353,7 @@ render();
 """
 
 
-TABS = [("index.html", "Weekly briefing"), ("explainers.html", "Carbon Concepts 101")]
+TABS = [("index.html", "Weekly briefing"), ("explainers.html", "Carbon Concepts 101"), ("scope-game.html", "Scope game")]
 
 
 def site_tabs(active: str) -> str:
@@ -469,5 +469,10 @@ def write_outputs(root: Path, week: str, note: str, cat_notes: dict[str, str], i
 
     index = docs / "index.html"
     index.write_text(to_html(collect_site_data(data, labels)), encoding="utf-8")
-    from .explainers import write_explainers  # imported here: explainers reuses this module's styles
-    return {"markdown": md, "json": js, "index": index, "explainers": write_explainers(root)}
+    from .explainers import write_explainers  # imported here: these pages reuse this module's styles
+    from .game import write_game
+    paths = {"markdown": md, "json": js, "index": index, "explainers": write_explainers(root)}
+    game = write_game(root)
+    if game:
+        paths["game"] = game
+    return paths
