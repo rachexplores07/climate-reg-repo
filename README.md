@@ -14,7 +14,7 @@ It runs on GitHub Actions every Monday. It reads specialist climate outlets, sta
 
 Each story is also tagged by country or region (EU, UK, US, China, India, …) and rated **High impact**, **Watch** or **FYI**.
 
-**On the website** the five categories appear as blocks, three to a row. Dropdowns let visitors pick a **year**, a **week** and a **country/region**, and every past week stays available, so the site builds into a searchable archive over time. A filtered view can be shared as a link (e.g. `…/#year=2026&week=all&country=EU`).
+**On the website** the week's editor's note leads beside its key figures, followed by one section per category (High impact stories first, with a "Show more" button for long sections). Dropdowns let visitors pick a **year**, a **week**, a **region**, a **country** and an **impact rating** (with a short explainer of what each rating means), and every past week stays available, so the site builds into a searchable archive over time. A filtered view can be shared as a link (e.g. `…/#year=2026&week=all&region=Europe&country=EU&impact=high`).
 
 > 🔗 **Live site:** https://rachexplores07.github.io/climate-reg-repo/
 
@@ -105,6 +105,9 @@ If the secrets aren't set, the Telegram step is skipped. If sending fails, the r
 - [ ] Track deadlines that are mentioned (e.g. "comments close 28 Feb") in a calendar file
 - [ ] Classifier evaluation: hand-label 100 items and report precision and recall of the keyword filter
 - [ ] Add official sources directly (EUR-Lex, CARB rulemaking pages) through page-change detection
+- [ ] Email newsletter version of the weekly digest
+- [ ] Live tracker of carbon tax and ETS prices, using the World Bank Carbon Pricing Dashboard
+- [ ] An explainer section on carbon policy concepts in plain language
 
 ---
 

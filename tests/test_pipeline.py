@@ -223,3 +223,12 @@ def test_rerun_in_same_week_adds_to_the_week(tmp_path):
     assert merged["category_notes"] == {"x": "1", "y": "2"}
     kept = merge_week(f, {"items": [], "method": "rules", "editor_note": "quiet", "category_notes": {}, "excluded": []})
     assert kept["editor_note"] == "first" and [i["id"] for i in kept["items"]] == ["a"]
+
+
+def test_clean_summary_strips_boilerplate_and_flags_thin_items():
+    from radar.render import clean_summary
+    s, thin = clean_summary("Talks ran late The post COP31 Bulletin appeared first on Climate Home News .")
+    assert s == "Talks ran late." and not thin
+    s, thin = clean_summary("EFRAG is rethinking reliefs. The description is empty, so the specifics are unclear.")
+    assert s == "EFRAG is rethinking reliefs." and thin
+    assert clean_summary("") == ("", False)

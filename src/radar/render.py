@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 from datetime import datetime
 from html import escape
 from pathlib import Path
@@ -17,6 +18,17 @@ log = logging.getLogger(__name__)
 
 SITE_TITLE = "Climate Regulations Radar"
 IMPACT_LABEL = {"high": "High impact", "medium": "Watch", "low": "FYI"}
+
+# Groups the country/region tags from config/topics.yaml into the page's Region dropdown.
+# A tag that isn't listed here appears under "Other". Tags that are themselves regions
+# (Asia-Pacific, Global) filter by region only and don't appear in the Country dropdown.
+REGIONS = {
+    "Europe": ["EU", "UK"],
+    "North America": ["US", "Canada"],
+    "Asia-Pacific": ["China", "India", "Japan", "Australia", "Asia-Pacific"],
+    "Latin America": ["Brazil"],
+    "Global": ["Global"],
+}
 
 
 def week_id(d: datetime) -> str:
@@ -52,15 +64,35 @@ def to_markdown(week: str, note: str, cat_notes: dict[str, str], items: list[Ite
 
 # ---------- the web page ----------
 
+# Feed boilerplate ("The post X appeared first on Y") and sentences in which the AI comments on
+# its own input ("The description is empty, so ..."). Removed from the page; the second kind
+# becomes a small "Limited detail at source" marker instead.
+_BOILERPLATE = re.compile(r"\s+The post [^\s].*$", re.S)
+_THIN = re.compile(r"\s*(?:The (?:item|description|feed)[^.]*\b(?:empty|truncated|no further description|"
+                   r"not (?:stated|given|available))|No (?:further )?details? (?:is|are) given|"
+                   r"(?:Full detail|Details?)[^.]* (?:is|are) not in the description)[^.]*\.", re.I)
+
+
+def clean_summary(text: str) -> tuple[str, bool]:
+    """Return the summary without boilerplate, and whether the source gave little detail."""
+    text, boiler = _BOILERPLATE.subn("", text or "")
+    cleaned, n = _THIN.subn("", text.strip())
+    cleaned = cleaned.strip()
+    if cleaned and cleaned[-1] not in ".!?…":
+        cleaned += "." if boiler else "…"
+    return cleaned, bool(n)
+
+
 def _page_item(it: dict, week: str) -> dict | None:
     """Slim a stored item down to what the page needs. Older files without categories are skipped."""
     if not it.get("category") or not str(it.get("link", "")).startswith("http"):
         return None
+    summary, thin = clean_summary(it.get("summary", ""))
     return {
         "week": week, "title": it.get("title", ""), "link": it["link"],
         "publisher": it.get("publisher", ""), "date": it.get("published", "")[:10],
         "category": it["category"], "impact": it.get("impact", "low"),
-        "places": it.get("jurisdictions", []), "summary": it.get("summary", ""),
+        "places": it.get("jurisdictions", []), "summary": summary, "thin": thin,
         "why": it.get("why_it_matters", ""), "ai": it.get("summarised_by", "rules") != "rules",
     }
 
@@ -81,64 +113,116 @@ def collect_site_data(data_dir: Path, labels: dict[str, str]) -> dict:
         items += [p for p in (_page_item(i, wk) for i in d.get("items", [])) if p]
     return {"title": SITE_TITLE,
             "categories": [{"key": k, "label": v} for k, v in labels.items()],
-            "weeks": weeks, "items": items}
+            "regions": REGIONS, "weeks": weeks, "items": items}
 
 
 CSS = """
-:root{--bg:#f2f1ec;--card:#fff;--ink:#16211c;--muted:#5b6862;--line:#dcd9cf;--accent:#1f6b4f;
---high:#b4441f;--med:#9a7410;--low:#6b7872;
---c0:#1f6b4f;--c1:#2f6f9f;--c2:#7a4f9a;--c3:#a5641c;--c4:#9a3b4f;--c5:#4b6b2a}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1412;--card:#18201c;--ink:#e6ebe8;--muted:#9aa8a1;
---line:#2a332e;--accent:#5fbf96;--high:#ef8a63;--med:#e0bb55;--low:#9aa8a1;
---c0:#3f9c76;--c1:#4e8fc4;--c2:#9a76bb;--c3:#c98a3f;--c4:#c0607a;--c5:#7b9c4f}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-.wrap{max-width:1320px;margin:0 auto;padding:36px 24px 80px}
-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:22px}
-.kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
-h1{font-size:38px;line-height:1.1;margin:6px 0 6px;letter-spacing:-.01em}
-.meta{color:var(--muted);font-size:13px}
+/* VOICE  calm, exact, like a policy bulletin from a research desk
+   IDEA   the printed weekly briefing: masthead, lead paragraph, ruled column of figures, sections
+   PICTURE the lead note set large beside the week's figures; stories under ruled section heads
+   COLOUR white paper, near-black ink, one deep teal; muted category marks; brick red only for High impact
+   TYPE   Libre Caslon Text for headings and the lead, Inter for everything else
+   LAYOUT masthead > lead + figures > section links > one full-width band per category */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1416);--paper:light-dark(#f6f7f6,#121b1e);--ink:light-dark(#14161a,#e7ecec);
+--muted:light-dark(#5c636b,#9aa6a9);--line:light-dark(#dfe2e4,#263236);--accent:light-dark(#0b5d63,#5fb8bd);
+--high:light-dark(#a93a2b,#f0846f);--med:light-dark(#8a6212,#e2b75a);--low:light-dark(#6b7278,#8c989b);
+--c0:light-dark(#0b5d63,#5fb8bd);--c1:light-dark(#2f5d8a,#79a6d6);--c2:light-dark(#6b4c7a,#b293c2);
+--c3:light-dark(#9a6a1c,#d7a552);--c4:light-dark(#9b3d32,#e08a7d);--c5:light-dark(#4b6b2a,#9cc06a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.serif{font-family:"Libre Caslon Text",Georgia,"Times New Roman",serif}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* masthead */
+.mast{padding:36px 0 18px;border-bottom:3px double var(--ink);display:flex;flex-wrap:wrap;gap:18px 32px;align-items:flex-end;justify-content:space-between}
+.kicker{font-size:14px;font-weight:600;color:var(--accent);margin:0 0 6px}
+h1{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;font-size:clamp(34px,4.6vw,50px);line-height:1.05;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.meta{color:var(--muted);font-size:13px;margin-top:10px}
 .controls{display:flex;flex-wrap:wrap;gap:10px}
-.controls label{display:flex;flex-direction:column;font-size:11px;font-weight:700;letter-spacing:.06em;
-text-transform:uppercase;color:var(--muted);gap:4px}
-.controls select{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:2px solid var(--ink);
-border-radius:0;padding:7px 30px 7px 10px;min-width:150px;appearance:none;cursor:pointer;
-background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);
-background-position:calc(100% - 15px) 52%,calc(100% - 10px) 52%;background-size:5px 5px;background-repeat:no-repeat}
-.controls select:focus{outline:3px solid var(--accent);outline-offset:1px}
-.top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:12px;margin-bottom:12px}
-.block{background:var(--card);border:2px solid var(--ink);padding:16px 18px}
-.note{font-size:16px;line-height:1.5}
-.note .lbl,.stat .l{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.stat .n{font-size:34px;font-weight:800;line-height:1.1;margin-top:4px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.cat{background:var(--card);border:2px solid var(--ink);display:flex;flex-direction:column;min-height:220px}
-.cat-h{color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:baseline}
-.cat-h h2{margin:0;font-size:18px;letter-spacing:-.005em}.cat-h .count{font-weight:800;font-size:22px}
-.cat-note{padding:10px 16px;font-size:13px;color:var(--muted);border-bottom:2px solid var(--line)}
-.list{padding:4px 16px 8px;overflow:auto;max-height:620px}
-.empty{padding:16px;color:var(--muted);font-size:14px}.cat.is-empty{min-height:0}
-.item{padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border-bottom:0}
-.item a{color:var(--ink);font-weight:650;text-decoration:none;font-size:15px}.item a:hover{text-decoration:underline}
-.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px}
-.imp{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border:1.5px solid currentColor}
-.imp.high{color:var(--high)}.imp.medium{color:var(--med)}.imp.low{color:var(--low)}
-.place{font-size:11px;color:var(--muted);background:var(--bg);padding:1px 6px}
-.src{font-size:12px;color:var(--muted);margin-top:2px}
-.sum{margin:6px 0 0;font-size:13.5px}.why{margin:4px 0 0;font-size:13px;color:var(--muted)}
-.why b{color:var(--ink)}
-.ai{font-size:9.5px;font-weight:800;letter-spacing:.06em;color:var(--accent);border:1.5px solid var(--accent);padding:0 4px;margin-right:5px;vertical-align:1px}
-footer{margin-top:40px;font-size:12px;color:var(--muted);border-top:2px solid var(--line);padding-top:14px}
-@media (max-width:1050px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.top{grid-template-columns:1fr 1fr}.note{grid-column:1/-1}}
-@media (max-width:680px){.grid{grid-template-columns:1fr}h1{font-size:30px}.controls select{min-width:0;width:100%}.controls label{flex:1 1 140px}}
+.controls label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500;color:var(--muted)}
+.controls select{font:inherit;font-size:15px;color:var(--ink);background-color:var(--bg);border:1px solid var(--line);border-radius:6px;
+min-height:44px;padding:8px 34px 8px 12px;min-width:140px;appearance:none;cursor:pointer;
+background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+background-position:calc(100% - 17px) 52%,calc(100% - 12px) 52%;background-size:5px 5px;background-repeat:no-repeat}
+.controls select:hover{border-color:var(--muted)}
+
+/* lead + figures */
+.lead{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:40px;padding:28px 0 26px;border-bottom:1px solid var(--line)}
+.lead h2{font-size:14px;font-weight:600;color:var(--muted);margin:0 0 8px}
+#note{font-family:"Libre Caslon Text",Georgia,serif;font-size:19px;line-height:1.6;margin:0;max-width:68ch}
+.figs{list-style:none;margin:0;padding:0;border-left:1px solid var(--line);padding-left:24px;align-self:start}
+.figs li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+.figs li:last-child{border-bottom:0}
+.figs b{font-size:22px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.figs .hi b{color:var(--high)}
+
+/* section links */
+.jump{display:flex;gap:6px 22px;overflow-x:auto;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px;white-space:nowrap}
+.jump a{flex:none;text-decoration:none;color:var(--muted);display:inline-flex;align-items:center;gap:7px;min-height:32px}
+.jump a:hover{color:var(--ink)}.jump a i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.jump a span{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
+
+/* category sections */
+.cat{padding:34px 0 10px;border-bottom:1px solid var(--line)}
+.cat-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.cat-h h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;font-size:28px;line-height:1.15;margin:0}
+.cat-h .dot{width:12px;height:12px;border-radius:50%;align-self:center;flex:none}
+.cat-h .count{font-size:14px;color:var(--muted)}
+.cat-note{margin:8px 0 0;font-size:15px;color:var(--muted);max-width:80ch}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 32px;margin-top:14px}
+.item{padding:18px 0 20px;border-top:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px;font-size:12px}
+.imp{font-weight:600;padding:2px 8px;border-radius:4px;line-height:1.5}
+.imp.high{background:var(--high);color:var(--bg)}
+.imp.medium{color:var(--med);box-shadow:inset 0 0 0 1px currentColor}
+.imp.low{color:var(--low);padding-inline:0}
+.place{color:var(--muted);background:var(--paper);padding:2px 7px;border-radius:4px}
+.item h3{margin:0;font-size:17px;line-height:1.35;font-weight:600;text-wrap:pretty}
+.item h3 a{text-decoration:none}.item h3 a:hover{text-decoration:underline;text-underline-offset:3px}
+.src{font-size:13px;color:var(--muted);margin-top:4px}
+.sum{margin:10px 0 0;font-size:15px;line-height:1.55}
+.thin{display:inline-block;margin-left:6px;font-size:12px;color:var(--muted);border-bottom:1px dotted var(--muted)}
+.why{margin:8px 0 0;font-size:14px;color:var(--muted);line-height:1.5}
+.why b{color:var(--ink);font-weight:600}
+.item.fyi h3{font-size:16px;font-weight:500}
+.item.fyi .sum{font-size:14px;color:var(--muted)}
+.more{font:inherit;font-size:14px;font-weight:600;color:var(--accent);background:none;border:1px solid var(--line);border-radius:6px;min-height:44px;padding:8px 16px;margin:6px 0 20px;cursor:pointer}
+.more:hover{border-color:var(--accent)}
+.empty{color:var(--muted);font-size:15px;padding:18px 0;border-top:1px solid var(--line);margin-top:14px}
+.key{grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px;font-size:14px}
+.key summary{cursor:pointer;font-weight:600;color:var(--accent);min-height:32px;display:inline-flex;align-items:center}
+.key dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 18px;margin:12px 0 4px;max-width:90ch}
+.key dt{padding-top:1px}.key dd{margin:0;color:var(--ink)}.key dd span{color:var(--muted)}
+.key p{margin:10px 0 0;color:var(--muted);max-width:90ch}
+footer{padding:28px 0 60px;font-size:13px;color:var(--muted);max-width:90ch}
+footer p{margin:0 0 6px}
+
+@media (max-width:860px){.lead{grid-template-columns:1fr;gap:20px}
+.figs{border-left:0;padding-left:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;border-top:1px solid var(--line);padding-top:12px}
+.figs li{flex-direction:column-reverse;align-items:flex-start;gap:0;border:0;padding:0}
+.key dl{grid-template-columns:1fr;gap:4px}.key dd{margin-bottom:8px}}
+@media (max-width:600px){.mast{padding-top:24px}.controls{width:100%}.controls label{flex:1 1 140px}.controls select{width:100%;min-width:0}
+#note{font-size:17px}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.cat-h h2{font-size:24px}.list{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 """
 
 JS = r"""
+{
 const D = JSON.parse(document.getElementById('radar-data').textContent);
 const $ = s => document.querySelector(s);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const IMPACT = {high: 'High impact', medium: 'Watch', low: 'FYI'};
 const RANK = {high: 0, medium: 1, low: 2};
+const SHOW = 6;
+const MEANS = {high: 'A binding rule, law or policy was adopted, changed, delayed or struck down',
+  medium: 'A consultation, draft, proposal, guidance or major report that may become binding',
+  low: 'Background: commentary, analysis, events or company news'};
+const opened = new Set();
 const weeks = Object.keys(D.weeks).sort().reverse();
 const yearOf = w => w.slice(0, 4);
 const years = [...new Set(weeks.map(yearOf))];
@@ -148,6 +232,7 @@ const isoMonday = w => { const y = +w.slice(0, 4), n = +w.slice(6);
 const short = d => d.toLocaleDateString('en-GB', {day: 'numeric', month: 'short', timeZone: 'UTC'});
 const fmtWeek = w => { const m = isoMonday(w), s = new Date(m.getTime() + 6 * 864e5);
   return `Week ${+w.slice(6)} · ${short(m)} – ${short(s)}`; };
+const fmtDate = d => d ? short(new Date(d + 'T00:00:00Z')) : '';
 
 function opt(sel, value, text) { const o = el('option', null, text); o.value = value; sel.append(o); }
 function fillWeeks() {
@@ -156,74 +241,109 @@ function fillWeeks() {
   weeks.filter(w => y === 'all' || yearOf(w) === y).forEach(w => opt(s, w, (y === 'all' ? w.slice(0,4) + ' · ' : '') + fmtWeek(w)));
   s.value = [...s.options].some(o => o.value === keep) ? keep : (s.options[1] ? s.options[1].value : 'all');
 }
-function fillPlaces() {
-  const s = $('#place'), keep = s.value; s.innerHTML = '';
-  opt(s, 'all', 'All countries & regions');
-  const counts = {}; D.items.forEach(i => i.places.forEach(p => counts[p] = (counts[p] || 0) + 1));
-  Object.keys(counts).sort().forEach(p => opt(s, p, p));
-  if ([...s.options].some(o => o.value === keep)) s.value = keep;
+const REG = D.regions || {};
+const tags = [...new Set(D.items.flatMap(i => i.places))];
+const regionOf = t => Object.keys(REG).find(r => REG[r].includes(t)) || 'Other';
+function fillRegions() {
+  const s = $('#region'); s.innerHTML = '';
+  opt(s, 'all', 'All regions');
+  [...Object.keys(REG), 'Other'].filter(r => tags.some(t => regionOf(t) === r)).forEach(r => opt(s, r, r));
+}
+function fillCountries() {
+  const r = $('#region').value, s = $('#place'), keep = s.value; s.innerHTML = '';
+  opt(s, 'all', r === 'all' || r === 'Global' || r === 'Other' ? 'All countries' : `All of ${r}`);
+  tags.filter(t => !(t in REG) && (r === 'all' || regionOf(t) === r)).sort()
+      .forEach(t => opt(s, t, t === 'EU' ? 'EU (bloc)' : t));
+  s.value = [...s.options].some(o => o.value === keep) ? keep : 'all';
+  s.disabled = s.options.length < 2;
+}
+const inPlace = (i, r, p) => p !== 'all' ? i.places.includes(p)
+  : r === 'all' || i.places.some(t => regionOf(t) === r);
+
+function story(i, w) {
+  const it = el('article', 'item' + (i.impact === 'low' ? ' fyi' : '')), row = el('div', 'row');
+  const tag = el('span', 'imp ' + i.impact, IMPACT[i.impact]); tag.title = MEANS[i.impact]; row.append(tag);
+  i.places.forEach(pl => row.append(el('span', 'place', pl)));
+  const h = el('h3');
+  if (i.link) { const a = el('a', null, i.title); a.href = i.link; a.target = '_blank'; a.rel = 'noopener'; h.append(a); }
+  else h.textContent = i.title;
+  const src = [i.publisher, fmtDate(i.date)];
+  if (w === 'all') src.push(i.week);
+  if (i.ai) src.push('AI summary');
+  it.append(row, h, el('div', 'src', src.filter(Boolean).join(' · ')));
+  if (i.summary) { const s = el('p', 'sum', i.summary);
+    if (i.thin) { const t = el('span', 'thin', 'Limited detail at source'); t.title = 'The feed gave little detail. Check the original article.'; s.append(t); }
+    it.append(s); }
+  if (i.why) { const q = el('p', 'why'); q.append(el('b', null, 'Why it matters: '), i.why); it.append(q); }
+  return it;
 }
 
 function render() {
-  const y = $('#year').value, w = $('#week').value, p = $('#place').value;
+  const y = $('#year').value, w = $('#week').value, r = $('#region').value, p = $('#place').value, im = $('#impact').value;
   const items = D.items.filter(i => (y === 'all' || yearOf(i.week) === y) && (w === 'all' || i.week === w)
-                                && (p === 'all' || i.places.includes(p)));
+                                && inPlace(i, r, p) && (im === 'all' || i.impact === im));
   const one = w !== 'all' ? D.weeks[w] : null;
+  const filtered = r !== 'all' || p !== 'all' || im !== 'all';
+  const where = p !== 'all' ? p : r !== 'all' ? r : '';
 
-  // summary blocks
-  $('#note').textContent = one && one.note && p === 'all' ? one.note
-    : `${items.length} update${items.length === 1 ? '' : 's'}` + (p !== 'all' ? ` tagged ${p}` : '')
-      + (w === 'all' ? ` across ${new Set(items.map(i => i.week)).size} week(s)` + (y !== 'all' ? ` of ${y}` : '') : ` in ${w}`) + '.';
+  $('#note-h').textContent = one && !filtered ? `This week · ${fmtWeek(w)}` : 'This view';
+  $('#note').textContent = one && one.note && !filtered ? one.note
+    : `${items.length} update${items.length === 1 ? '' : 's'}` + (im !== 'all' ? ` rated ${IMPACT[im]}` : '') + (where ? ` tagged ${where}` : '')
+      + (w === 'all' ? ` across ${new Set(items.map(i => i.week)).size} week(s)` + (y !== 'all' ? ` of ${y}` : '') : ` in ${fmtWeek(w)}`) + '.';
   $('#n-items').textContent = items.length;
   $('#n-high').textContent = items.filter(i => i.impact === 'high').length;
-  $('#n-pubs').textContent = new Set(items.map(i => i.publisher)).size;
+  $('#n-watch').textContent = items.filter(i => i.impact === 'medium').length;
   $('#n-places').textContent = new Set(items.flatMap(i => i.places)).size;
+  $('#n-pubs').textContent = new Set(items.map(i => i.publisher)).size;
   const m = one ? one.method : null;
-  $('#meta').textContent = (one ? `${w} · generated ${one.generated.slice(0, 10)} · ` : '')
-    + (m === 'llm' ? 'AI summaries by Claude' : m === 'llm_failed' ? 'AI summaries unavailable this run · showing feed text'
-       : m === 'rules' ? 'summaries from feed text (no AI key set)' : 'archive view')
-    + ' · approved publishers only' + (one && one.excluded ? ` · ${one.excluded} marketing/opinion items screened out` : '');
+  $('#meta').textContent = (one ? `Published ${fmtDate(one.generated.slice(0, 10))} · ` : '')
+    + (m === 'llm' ? 'Summaries written by Claude' : m === 'llm_failed' ? 'AI summaries unavailable this run, showing feed text'
+       : m === 'rules' ? 'Summaries from feed text' : 'Archive view')
+    + ' · Approved publishers only' + (one && one.excluded ? ` · ${one.excluded} marketing or opinion items screened out` : '');
 
-  // category blocks
-  const grid = $('#grid'); grid.innerHTML = '';
+  const jump = $('#jump'), main = $('#cats'); jump.innerHTML = ''; main.innerHTML = '';
   D.categories.forEach((c, idx) => {
     const list = items.filter(i => i.category === c.key)
       .sort((a, b) => RANK[a.impact] - RANK[b.impact] || b.date.localeCompare(a.date));
-    const card = el('section', 'cat' + (list.length ? '' : ' is-empty'));
-    const h = el('div', 'cat-h'); h.style.background = `var(--c${idx % 6})`;
-    h.append(el('h2', null, c.label), el('span', 'count', list.length));
-    card.append(h);
-    const cn = one && p === 'all' && one.cat_notes[c.key];
-    if (cn) { const d = el('div', 'cat-note'); d.append(el('span', 'ai', 'AI'), cn); card.append(d); }
-    const body = el('div', 'list');
-    if (!list.length) body.append(el('div', 'empty', 'No stories for this selection.'));
-    list.forEach(i => {
-      const a = el('a', null, i.title); a.href = i.link; a.target = '_blank'; a.rel = 'noopener';
-      const it = el('article', 'item'), row = el('div', 'row');
-      row.append(el('span', 'imp ' + i.impact, IMPACT[i.impact]));
-      i.places.forEach(pl => row.append(el('span', 'place', pl)));
-      it.append(row, a, el('div', 'src', `${i.publisher} · ${i.date}` + (w === 'all' ? ` · ${i.week}` : '')));
-      if (i.summary) { const s = el('p', 'sum'); if (i.ai) s.append(el('span', 'ai', 'AI')); s.append(i.summary); it.append(s); }
-      if (i.why) { const q = el('p', 'why'); q.append(el('b', null, 'Why it matters: '), i.why); it.append(q); }
-      body.append(it);
-    });
-    card.append(body); grid.append(card);
+    const colour = `var(--c${idx % 6})`, id = 'cat-' + c.key.replace(/[^a-z0-9]/gi, '-');
+    const ja = el('a'); ja.href = '#' + id; const dot = el('i'); dot.style.background = colour;
+    ja.append(dot, c.label + ' ', el('span', null, list.length)); jump.append(ja);
+    ja.addEventListener('click', e => { e.preventDefault(); document.getElementById(id).scrollIntoView(); });
+
+    const sec = el('section', 'cat'); sec.id = id;
+    const h = el('div', 'cat-h'), d = el('span', 'dot'); d.style.background = colour;
+    h.append(d, el('h2', null, c.label), el('span', 'count', list.length === 1 ? '1 story' : `${list.length} stories`));
+    sec.append(h);
+    const cn = one && !filtered && one.cat_notes[c.key];
+    if (cn) sec.append(el('p', 'cat-note', cn));
+    if (!list.length) { sec.append(el('div', 'empty', 'No stories for this selection.')); main.append(sec); return; }
+    const body = el('div', 'list'), all = opened.has(c.key);
+    (all ? list : list.slice(0, SHOW)).forEach(i => body.append(story(i, w)));
+    sec.append(body);
+    if (!all && list.length > SHOW) {
+      const b = el('button', 'more', `Show ${list.length - SHOW} more in ${c.label}`); b.type = 'button';
+      b.addEventListener('click', () => { opened.add(c.key); render(); });
+      sec.append(b);
+    }
+    main.append(sec);
   });
-  const params = new URLSearchParams({year: y, week: w, country: p});
-  history.replaceState(null, '', '#' + params.toString());
+  try { history.replaceState(null, '', '#' + new URLSearchParams({year: y, week: w, region: r, country: p, impact: im}).toString()); } catch (e) {}
 }
 
-// set up dropdowns, honouring a shared link like #year=2026&week=2026-W49&country=EU
 const s = new URLSearchParams(location.hash.slice(1));
 opt($('#year'), 'all', 'All years'); years.forEach(y => opt($('#year'), y, y));
 $('#year').value = years.includes(s.get('year')) || s.get('year') === 'all' ? s.get('year') : (years[0] || 'all');
 fillWeeks(); if (s.get('week') && [...$('#week').options].some(o => o.value === s.get('week'))) $('#week').value = s.get('week');
-fillPlaces(); if (s.get('country')) $('#place').value = s.get('country');
-if (!$('#place').value) $('#place').value = 'all';
+fillRegions();
+const sc = s.get('country'), sr = s.get('region') || (sc && sc !== 'all' && tags.includes(sc) ? (sc in REG ? sc : regionOf(sc)) : 'all');
+if ([...$('#region').options].some(o => o.value === sr)) $('#region').value = sr;
+fillCountries(); if (sc && [...$('#place').options].some(o => o.value === sc)) $('#place').value = sc;
+if (['high', 'medium', 'low'].includes(s.get('impact'))) $('#impact').value = s.get('impact');
 $('#year').addEventListener('change', () => { fillWeeks(); render(); });
-$('#week').addEventListener('change', render);
-$('#place').addEventListener('change', render);
+$('#region').addEventListener('change', () => { fillCountries(); opened.clear(); render(); });
+['#week', '#place', '#impact'].forEach(q => $(q).addEventListener('change', () => { opened.clear(); render(); }));
 render();
+}
 """
 
 
@@ -233,25 +353,47 @@ def to_html(site: dict) -> str:
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(SITE_TITLE)}</title>
 <meta name="description" content="Weekly AI-summarised briefing on emissions accounting, decarbonisation and climate policy from reputable sources.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Text&display=swap">
 <style>{CSS}</style></head><body><div class="wrap">
-<header><div><div class="kicker">Weekly briefing</div><h1>{escape(SITE_TITLE)}</h1>
-<div class="meta" id="meta"></div></div>
+<header class="mast"><div><p class="kicker">Weekly briefing on climate regulation and decarbonisation</p>
+<h1>{escape(SITE_TITLE)}</h1><div class="meta" id="meta"></div></div>
 <div class="controls">
-<label>Year<select id="year" aria-label="Year"></select></label>
-<label>Week<select id="week" aria-label="Week"></select></label>
-<label>Country / region<select id="place" aria-label="Country or region"></select></label>
+<label>Year<select id="year"></select></label>
+<label>Week<select id="week"></select></label>
+<label>Region<select id="region"></select></label>
+<label>Country<select id="place"></select></label>
+<label>Impact<select id="impact"><option value="all">All ratings</option><option value="high">High impact</option>
+<option value="medium">Watch</option><option value="low">FYI</option></select></label>
 </div></header>
-<div class="top">
-<div class="block note"><div class="lbl">This view</div><div id="note"></div></div>
-<div class="block stat"><div class="l">Updates</div><div class="n" id="n-items">0</div></div>
-<div class="block stat"><div class="l">High impact</div><div class="n" id="n-high">0</div></div>
-<div class="block stat"><div class="l">Countries / regions</div><div class="n" id="n-places">0</div></div>
-<div class="block stat"><div class="l">Publishers</div><div class="n" id="n-pubs">0</div></div>
-</div>
-<main class="grid" id="grid"></main>
+<section class="lead" aria-labelledby="note-h">
+<div><h2 id="note-h">This week</h2><p id="note"></p></div>
+<ul class="figs" aria-label="Figures for this view">
+<li><span>Updates</span><b id="n-items">0</b></li>
+<li class="hi"><span>High impact</span><b id="n-high">0</b></li>
+<li><span>Watch</span><b id="n-watch">0</b></li>
+<li><span>Countries and regions</span><b id="n-places">0</b></li>
+<li><span>Publishers</span><b id="n-pubs">0</b></li>
+</ul>
+<details class="key"><summary>What the impact ratings mean</summary>
+<dl>
+<dt><span class="imp high">High impact</span></dt><dd>A binding rule, law or policy was adopted, changed, delayed or struck down: a final rule, a law passed,
+a court ruling, a deadline moved. <span>It is likely to change what companies must do, or by when.</span></dd>
+<dt><span class="imp medium">Watch</span></dt><dd>Something that may become binding or shape practice: a consultation, exposure draft, proposal,
+official guidance or a significant report. <span>Worth tracking, and sometimes responding to before a comment deadline.</span></dd>
+<dt><span class="imp low">FYI</span></dt><dd>Background: commentary, analysis, events and company news.
+<span>Useful context, with no direct change to obligations.</span></dd>
+</dl>
+<p>How a rating is set: words in the headline give a first rating (for example "adopted" or "court ruling" for High impact,
+"consultation" or "draft" for Watch). When AI summaries are on, Claude then checks each story against the definitions above
+and may move it up or down. Ratings are a guide for triage, not legal advice.</p>
+</details></section>
+<nav class="jump" id="jump" aria-label="Categories"></nav>
+<main id="cats"></main>
 <noscript><p>This page needs JavaScript. Weekly digests are also available as Markdown in the repository's <code>digests/</code> folder.</p></noscript>
-<footer>Automated pipeline: RSS ingestion → approved-publisher filter → marketing &amp; opinion screen → category scoring →
-de-duplication → AI summaries (Claude). Headlines link to the original publishers. Not legal advice.</footer>
+<footer><p>How it works: stories are gathered from specialist climate outlets and approved publishers, screened for marketing and opinion,
+sorted into categories, de-duplicated and summarised by Claude. Every headline links to the original publisher.</p>
+<p>Not legal advice. Always check the primary source before acting on it.</p></footer>
 </div><script type="application/json" id="radar-data">{data}</script><script>{JS}</script></body></html>"""
 
 
