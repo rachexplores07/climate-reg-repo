@@ -1,191 +1,162 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Climate Reg Radar — 2026-W49</title><style>
-:root{--bg:#f7f6f2;--card:#fff;--ink:#1d2a24;--muted:#5d6b64;--line:#e3e1d9;
---accent:#1f6b4f;--soft:#e8f1ec;--high:#b4441f;--med:#a07a12;--low:#5d6b64}
-@media (prefers-color-scheme:dark){:root{--bg:#121714;--card:#1a211d;--ink:#e6ebe8;
---muted:#9aa8a1;--line:#2b342f;--accent:#5fbf96;--soft:#1f2c25;--high:#ef8a63;--med:#e0bb55;--low:#9aa8a1}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
-font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
-.wrap{max-width:880px;margin:0 auto;padding:40px 20px 80px}
-header .kicker{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600}
-h1{font-size:34px;line-height:1.15;margin:6px 0 4px}
-h2{font-size:22px;margin:44px 0 6px;display:flex;align-items:baseline;gap:10px}
-h2 .count{font-size:14px;font-weight:500;color:var(--muted)}
-h3{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:44px 0 12px;
-border-bottom:1px solid var(--line);padding-bottom:6px}
-.note{font-size:18px;margin:18px 0 8px;padding:16px 18px;background:var(--card);border-left:4px solid var(--accent);border-radius:6px}
-.catnote{color:var(--muted);margin:0 0 12px;font-size:15px}
-.meta{color:var(--muted);font-size:14px}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;align-items:center}
-.filters .lbl{font-size:13px;color:var(--muted);width:72px}
-.filters button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;
-padding:5px 12px;font-size:13px;cursor:pointer}.filters button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-.item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:10px 0}
-.item a.t{color:var(--ink);font-weight:600;font-size:17px;text-decoration:none}.item a.t:hover{text-decoration:underline}
-.item p{margin:8px 0 4px}.why{font-size:15px}.why b{color:var(--accent)}
-.ai{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--accent);
-background:var(--soft);border-radius:4px;padding:1px 6px;margin-right:6px;vertical-align:1px}
-.tags{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}.tag{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--bg);color:var(--muted)}
-.imp{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+<title>Climate Regulations Radar</title>
+<meta name="description" content="Weekly AI-summarised briefing on emissions accounting, decarbonisation and climate policy from reputable sources.">
+<style>
+:root{--bg:#f2f1ec;--card:#fff;--ink:#16211c;--muted:#5b6862;--line:#dcd9cf;--accent:#1f6b4f;
+--high:#b4441f;--med:#9a7410;--low:#6b7872;
+--c0:#1f6b4f;--c1:#2f6f9f;--c2:#7a4f9a;--c3:#a5641c;--c4:#9a3b4f;--c5:#4b6b2a}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1412;--card:#18201c;--ink:#e6ebe8;--muted:#9aa8a1;
+--line:#2a332e;--accent:#5fbf96;--high:#ef8a63;--med:#e0bb55;--low:#9aa8a1;
+--c0:#3f9c76;--c1:#4e8fc4;--c2:#9a76bb;--c3:#c98a3f;--c4:#c0607a;--c5:#7b9c4f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1320px;margin:0 auto;padding:36px 24px 80px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:22px}
+.kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:38px;line-height:1.1;margin:6px 0 6px;letter-spacing:-.01em}
+.meta{color:var(--muted);font-size:13px}
+.controls{display:flex;flex-wrap:wrap;gap:10px}
+.controls label{display:flex;flex-direction:column;font-size:11px;font-weight:700;letter-spacing:.06em;
+text-transform:uppercase;color:var(--muted);gap:4px}
+.controls select{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:2px solid var(--ink);
+border-radius:0;padding:7px 30px 7px 10px;min-width:150px;appearance:none;cursor:pointer;
+background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);
+background-position:calc(100% - 15px) 52%,calc(100% - 10px) 52%;background-size:5px 5px;background-repeat:no-repeat}
+.controls select:focus{outline:3px solid var(--accent);outline-offset:1px}
+.top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:12px;margin-bottom:12px}
+.block{background:var(--card);border:2px solid var(--ink);padding:16px 18px}
+.note{font-size:16px;line-height:1.5}
+.note .lbl,.stat .l{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.stat .n{font-size:34px;font-weight:800;line-height:1.1;margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cat{background:var(--card);border:2px solid var(--ink);display:flex;flex-direction:column;min-height:220px}
+.cat-h{color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:baseline}
+.cat-h h2{margin:0;font-size:18px;letter-spacing:-.005em}.cat-h .count{font-weight:800;font-size:22px}
+.cat-note{padding:10px 16px;font-size:13px;color:var(--muted);border-bottom:2px solid var(--line)}
+.list{padding:4px 16px 8px;overflow:auto;max-height:620px}
+.empty{padding:16px;color:var(--muted);font-size:14px}.cat.is-empty{min-height:0}
+.item{padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border-bottom:0}
+.item a{color:var(--ink);font-weight:650;text-decoration:none;font-size:15px}.item a:hover{text-decoration:underline}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px}
+.imp{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border:1.5px solid currentColor}
 .imp.high{color:var(--high)}.imp.medium{color:var(--med)}.imp.low{color:var(--low)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:20px 0}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
-.stat .n{font-size:26px;font-weight:700}.stat .l{font-size:13px;color:var(--muted)}
-.archive a{color:var(--accent)}footer{margin-top:50px;font-size:13px;color:var(--muted)}
+.place{font-size:11px;color:var(--muted);background:var(--bg);padding:1px 6px}
+.src{font-size:12px;color:var(--muted);margin-top:2px}
+.sum{margin:6px 0 0;font-size:13.5px}.why{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.why b{color:var(--ink)}
+.ai{font-size:9.5px;font-weight:800;letter-spacing:.06em;color:var(--accent);border:1.5px solid var(--accent);padding:0 4px;margin-right:5px;vertical-align:1px}
+footer{margin-top:40px;font-size:12px;color:var(--muted);border-top:2px solid var(--line);padding-top:14px}
+@media (max-width:1050px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.top{grid-template-columns:1fr 1fr}.note{grid-column:1/-1}}
+@media (max-width:680px){.grid{grid-template-columns:1fr}h1{font-size:30px}.controls select{min-width:0;width:100%}.controls label{flex:1 1 140px}}
 </style></head><body><div class="wrap">
-<header><div class="kicker">Climate Reg Radar · weekly</div><h1>Emissions, decarbonisation &amp; climate policy — 2026-W49</h1>
-<div class="meta">Generated 05 Dec 2026 05:09 UTC · summaries from feed text (no AI key set) · approved publishers only</div></header>
-<div class="note">33 relevant updates this week, mostly on Decarbonisation and National policy &amp; reports. 2 flagged as potentially high impact.</div>
-<div class="stats"><div class="stat"><div class="n">33</div><div class="l">relevant updates</div></div>
-<div class="stat"><div class="n">2</div><div class="l">high impact</div></div>
-<div class="stat"><div class="n">5</div><div class="l">categories</div></div>
-<div class="stat"><div class="n">12</div><div class="l">publishers</div></div></div>
-<div class="filters"><span class="lbl">Category</span><button class="on" data-k="cat" data-v="all">All</button><button data-k="cat" data-v="emissions_accounting">Emissions accounting</button><button data-k="cat" data-v="decarbonisation">Decarbonisation</button><button data-k="cat" data-v="reporting_regulation">Reporting &amp; disclosure</button><button data-k="cat" data-v="carbon_markets">Carbon markets &amp; pricing</button><button data-k="cat" data-v="national_policy">National policy &amp; reports</button></div><div class="filters"><span class="lbl">Region</span><button class="on" data-k="jur" data-v="all">All</button><button data-k="jur" data-v="Asia-Pacific">Asia-Pacific</button><button data-k="jur" data-v="Australia">Australia</button><button data-k="jur" data-v="EU">EU</button><button data-k="jur" data-v="Global">Global</button><button data-k="jur" data-v="US">US</button></div><section class="cat"><h2>Emissions accounting<span class="count">2</span></h2><article class="item" data-cat="emissions_accounting" data-jur="">
-<span class="imp medium">Watch</span>
-<div><a class="t" href="https://news.google.com/rss/articles/CBMijAFBVV95cUxQb0J3Smlzd3RYd1hjMUlCanRzdXRiUDZISHgwMGU4SXY3b3ZXbnlETXFLVHRjRnlzT25SaHhFblBWdFFHNFNPQ3c1ZVI2S0lCakd5Zzl2Nk5mWE54dk43RDB3Q05aV0JoYkVnRVplM0R0aHJtS1JNWjRTT2lDWkFIX09EeG9xcVlTU2l5TNIBmAFBVV95cUxOZTVUamRlYmhONmtXdS1XX3hyVkkySlJfTGJKalpNYlBrVEI0SzlKY1d1TDJQREM5MGhMamN6bVMwanJpMXZ1MnN0eUNGOWVJTDFZSm4xOGdXdXBfalVQSmY3RHhMdng3aVBvREE2STBaQlM5ZXdqaUNGdmExcFBJcVltTVk5MTdubExielI3Y2t3b0t1TDdvRA?oc=5" target="_blank" rel="noopener">Campaigners challenge Tesco store plans over Scope 3 emissions</a></div>
-<div class="meta">edie · 04 Dec 2026</div>
-</article><article class="item" data-cat="emissions_accounting" data-jur="">
-<span class="imp low">FYI</span>
-<div><a class="t" href="https://news.google.com/rss/articles/CBMirAFBVV95cUxQVDA3U0ZxRUJoSnZXelJWOWk1VFJNVmFFc2NGRV9CM19JekU5QVpKdkc1ZUFMZWJJZGRMOVQ5SU93UWVNLWJFQnlpZEZWdm9OX3JEMF9yclA2Vm81eW9zUTlEV2VGN1h2d0ZGanZBaUZDZGRpa2pabkk3UkZncVZVcnVjaHc1b0RBamp4bW5Zd3pUanEwYzV6el9JSzVyQU5UNVlpcktQZWFRRWZZ?oc=5" target="_blank" rel="noopener">Meta rethinks 2030 net-zero goal as data center carbon footprint climbs</a></div>
-<div class="meta">ESG Dive · 03 Dec 2026</div>
-</article></section><section class="cat"><h2>Decarbonisation<span class="count">10</span></h2><article class="item" data-cat="decarbonisation" data-jur="US">
-<span class="imp high">High impact</span>
-<div><a class="t" href="https://www.canarymedia.com/articles/transmission/transmission-lines-winner-permitting-reform-bill" target="_blank" rel="noopener">Transmission lines are the big winner of new permitting reform bill</a></div>
-<div class="meta">Canary Media · 02 Dec 2026</div>
-<p>The massive energy permitting reform bill passed by Congress on Tuesday has driven a wedge between traditional allies in the environmental and clean energy fields. But both sides agree that a lack of high-voltage power lines is the chief barrier…</p><div class="tags"><span class="tag">US</span></div></article><article class="item" data-cat="decarbonisation" data-jur="Global">
-<span class="imp low">FYI</span>
-<div><a class="t" href="https://www.climatechangenews.com/2026/12/02/who-signed-up-to-cop31s-electrification-pledge-turkiye-wont-say/" target="_blank" rel="noopener">Who signed up to COP31’s electrification pledge? Türkiye won’t say</a></div>
-<div class="meta">Climate Home News · climatechangenews.com · 02 Dec 2026</div>
-<p>Without a public list of the roughly 80 countries backing COP31&#x27;s electrification pledge, analysts warn governments can&#x27;t be held to account for delivering on it The post Who signed up to COP31’s electrification pledge? Türkiye won’t say appeared first on…</p><div class="tags"><span class="tag">Global</span></div></article><article class="item" data-cat="decarbonisation" data-jur="Australia|Asia-Pacific">
-<span class="imp low">FYI</span>
-<div><a class="t" href="https://www.climatechangenews.com/2026/11/23/australia-and-south-koreas-clean-energy-deal-could-boost-low-carbon-trade/" target="_blank" rel="noopener">Australia and South Korea’s clean energy deal could boost low-carbon trade</a></div>
-<div class="meta">Climate Home News · climatechangenews.com · 23 Nov 2026</div>
-<p>The deal aims to connect Australia&#x27;s renewable resources with Korean industries&#x27; clean energy demand, potentially transforming a relationship built on coal and gas The post Australia and South Korea’s clean energy deal could boost low-carbon trade appeared first on Climate…</p><div class="tags"><span class="tag">Australia</span><span class="tag">Asia-Pacific</span></div></article><article class="item" data-cat="decarbonisation" data-jur="">
-<span class="imp low">FYI</span>
-<div><a class="t" href="https://www.canarymedia.com/articles/clean-energy/idaho-county-overturns-clean-energy-ban" target="_blank" rel="noopener">In rare reversal, Idaho county overturns ban on clean energy</a></div>
-<div class="meta">Canary Media · 02 Dec 2026</div>
-<p>A trio of Republican commissioners voted unanimously to overturn a nearly three-year-old ban on utility-scale renewables in rural Bannock County, Idaho, marking a rare example of a community opening up to clean power after shunning it. The Tuesday vote came…</p></article><article class="item" data-cat="decarbonisation" data-jur="Global">
-<span class="imp low">FYI</span>
-<div><a class="t" href="https://www.carbonbrief.org/iea-largest-energy-shock-in-history-is-turbocharging-electrification" target="_blank" rel="noopener">IEA: ‘Largest energy shock in history’ is ‘turbocharging’ electrification</a></div>
-<div class="meta">Carbon Brief · 04 Dec 2026</div>
-<p>The ongoing Hormuz crisis has triggered the “largest energy shock in history”, according to the International Energy Agency (IEA). Dr… The post IEA: ‘Largest energy shock in history’ is ‘turbocharging’ electrification appeared first on Carbon Brief .</p><div class="tags"><span class="tag">Global</span></div></article><article class="item" data-cat="decarbonisation" data-jur="">
-<span class="imp low">FYI</span>
-<div><a class="t" href="https://www.esgtoday.com/a-p-moller-launches-india-focused-clean-energy-platform-with-5gw-target/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=a-p-moller-launches-india-focused-clean-energy-platform-with-5gw-target" target="_blank" rel="noopener">A.P. Moller Capital Launches India-Focused Clean Energy Infrastructure Platform with 5GW Target</a></div>
-<div class="meta">ESG Today · 04 Dec 2026</div>
-<p>A.P. Moller Group’s infrastructure investment arm A.P. Moller Capital announced the launch of Aften Energy, […]</p></article><article class="item" data-cat="decarbonisation" data-jur="">
-<span class="imp low">FYI</span>
-<div><a class="t" href="https://www.esgtoday.com/natwest-launches-transition-loans-to-fund-decarbonization-projects-that-cant-access-green-financing/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=natwest-launches-transition-loans-to-fund-decarbonization-projects-that-cant-access-green-financing" target="_blank" rel="noopener">NatWest Launches Transition Loans to Fund Decarbonization Projects that Can’t Access Green Financing</a></div>
-<div class="meta">ESG Today · 03 Dec 2026</div>
-<p>UK-based financial services company NatWest Group announced the launch of its first labeled transition loan […]</p></article><article class="item" data-cat="decarbonisation" data-jur="">
-<span class="imp low">FYI</span>
-<div><a class="t" href="https://www.canarymedia.com/articles/heat-pumps/washington-will-push-homeowners-to-install-heat-pumps-when-acs-break" target="_blank" rel="noopener">Washington will push homeowners to install heat pumps when ACs break</a></div>
-<div class="meta">Canary Media · 03 Dec 2026</div>
-<p>Washington just became the first state to push homeowners toward uber-efficient heat pumps when their central air conditioners conk out. On Monday, the state building council greenlit a landmark provision that will encourage homeowners to replace ACs with heat pumps…</p></article><article class="item" data-cat="decarbonisation" data-jur="US">
-<span class="imp low">FYI</span>
-<div><a class="t" href="https://www.canarymedia.com/articles/sea-transport/illinois-initiative-decarbonize-ports" target="_blank" rel="noopener">Illinois launches $104M initiative to decarbonize river and lake ports</a></div>
-<div class="meta">Canary Media · 01 Dec 2026</div>
-<p>With a new federally funded initiative, Illinois aims to join the ranks of East and West Coast states that have overhauled their ports to slash emissions from vessels, trains, trucks, and heavy equipment. Illinois lacks sprawling intermodal seaports like those…</p><div class="tags"><span class="tag">US</span></div></article><article class="item" data-cat="decarbonisation" data-jur="">
-<span class="imp low">FYI</span>
-<div><a class="t" href="https://www.canarymedia.com/articles/carbon-free-buildings/big-building-decarbonization-laws-results" target="_blank" rel="noopener">Big-building decarbonization laws are producing results</a></div>
-<div class="meta">Canary Media · 01 Dec 2026</div>
-<p>In recent years, more than a dozen U.S. cities and states have set pioneering policies that force existing buildings to ratchet down their energy use or planet-warming pollution. Now, the first enforcement periods for a handful of these building performance…</p></article></section><section class="cat"><h2>Reporting &amp; disclosure<span class="count">6</span></h2><article class="item" data-cat="reporting_regulation" data-jur="EU|Global">
-<span class="imp medium">Watch</span>
-<div><a class="t" href="https://www.xbrl.org/news/efrag-seeks-views-on-issb-nature-proposals/" target="_blank" rel="noopener">EFRAG seeks views on ISSB nature proposals</a></div>
-<div class="meta">XBRL International – ISSB · 30 Nov 2026</div>
-<p>The European Financial Reporting Advisory Group (EFRAG) has opened a consultation on its draft response to the International Sustainability Standards Board’s (ISSB) proposed Practice Statement on nature-related disclosures. The draft focuses on how well the proposals fit with the European…</p><div class="tags"><span class="tag">EU</span><span class="tag">Global</span></div></article><article class="item" data-cat="reporting_regulation" data-jur="EU">
-<span class="imp medium">Watch</span>
-<div><a class="t" href="https://www.xbrl.org/news/commission-consults-on-sustainability-assurance-standard/" target="_blank" rel="noopener">Commission consults on sustainability assurance standard</a></div>
-<div class="meta">XBRL International – CSRD · 30 Nov 2026</div>
-<p>The European Commission is consulting on the limited assurance standard that auditors and other assurance providers will apply to sustainability reporting under the Corporate Sustainability Reporting Directive (CSRD). The consultation draws on technical advice from the Committee of European Auditing…</p><div class="tags"><span class="tag">EU</span></div></article><article class="item" data-cat="reporting_regulation" data-jur="EU">
-<span class="imp low">FYI</span>
-<div><a class="t" href="https://news.google.com/rss/articles/CBMirAFBVV95cUxPNzV0LUFSNkV0Zm0tWVlJaE83X0xVcmdCbk5lMEM1d3poSTFwQVROdUplcURRLURwWm9BYTV3czlQd1BiaGtwSG9ia3hSaXBUM3hTWmtLMmY2UkJuS2lySkdKdFh3dGtKRnJBWkdveUl4QWpGblV2VmJQeEtTUXJhUURvRm9DR0NpVHhBcDV5V3Z0ak80b05Vel9FcnotSzhNMmJKMk14SjNWMEdq?oc=5" target="_blank" rel="noopener">EFRAG Reconsiders Lighter CSRD Sustainability Reporting Rules for Non-EU Companies</a></div>
-<div class="meta">ESG Today · 02 Dec 2026</div>
-<div class="tags"><span class="tag">EU</span></div></article><article class="item" data-cat="reporting_regulation" data-jur="EU">
-<span class="imp low">FYI</span>
-<div><a class="t" href="https://news.google.com/rss/articles/CBMimgFBVV95cUxPQ3BrX0lDOEtpR3c4clRpeGs0VklYWGMtYjQ4V1N3ZV8wV2YwRzNpZ3NNUFNWUlc2THlUbG01eExjR3RyVVUzTXdBSEpxMkpNTzMxRW5CYXVjazFGdHVsSjZXUU1qLWlrb3RCWDRIdW4wTjFrYVduaTlrYlRwMEtEV2d1VC1sdG9sdTZ0NkFBV2ZXV1pnMXd4RlBR?oc=5" target="_blank" rel="noopener">EFRAG to rethink CSRD reporting reliefs for non-EU firms</a></div>
-<div class="meta">Responsible Investor · 01 Dec 2026</div>
-<div class="tags"><span class="tag">EU</span></div></article><article class="item" data-cat="reporting_regulation" data-jur="EU|Global">
-<span class="imp low">FYI</span>
-<div><a class="t" href="https://news.google.com/rss/articles/CBMipwFBVV95cUxNRkRYWGUtZG41LVJYSXJSV0tmR1RTdGh1TnNVaWtncTE5b0tySnhia1psNUhYY0pLd2Y4dXFXZnVYU3AxcEM3NmpNTG5Zd3F6RmdHUlRmU1JWS3ItQUtQMl9JMVZNTThmeE1tVmVLaGZuZVJEdGdkalpuWEFXSEtCVlloYnlaeTAwS0h5bmFSR3BoaWRrMGpnWm54ZXptc24wVkU3RUpBTQ?oc=5" target="_blank" rel="noopener">IFS Launches New Solution to Manage Sustainability Data for CSRD, ISSB Reporting</a></div>
-<div class="meta">ESG Today · 01 Dec 2026</div>
-<div class="tags"><span class="tag">EU</span><span class="tag">Global</span></div></article><article class="item" data-cat="reporting_regulation" data-jur="">
-<span class="imp low">FYI</span>
-<div><a class="t" href="https://www.esgtoday.com/cdp-reports-18-increase-in-companies-receiving-top-sustainability-reporting-scores/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=cdp-reports-18-increase-in-companies-receiving-top-sustainability-reporting-scores" target="_blank" rel="noopener">CDP Reports 18% Increase in Companies Awarded Top Sustainability Reporting Scores in 2026</a></div>
-<div class="meta">ESG Today · 03 Dec 2026</div>
-<p>Environmental sustainability reporting platform CDP announced the release of its “A List” of top performers […]</p></article></section><section class="cat"><h2>Carbon markets &amp; pricing<span class="count">5</span></h2><article class="item" data-cat="carbon_markets" data-jur="EU">
-<span class="imp low">FYI</span>
-<div><a class="t" href="https://news.google.com/rss/articles/CBMisAFBVV95cUxOWHh0UjlNT3lQN2I2OGV6LW9DQ1FGV3JDUW5YQUk0LWlhYmZNSkFGNGYzV256dHJYdDZUZTlUY3FqOVNMaExuVE5DbXRjTUMyUzdpbkNlR3E4WnJ0SElJSUZDMTM2S2dCSHJONFgxblppQ3lCSzgwQzB6X2FZTTY2cS1MbGgxRTFKdS1xMzRZTnhpVXhuc0JlZjI1NXdXdzYwdENnZ1R2cUp5d1hONk5iaQ?oc=5" target="_blank" rel="noopener">EU Reaches Deal to More Than Double CBAM Carbon Tax Scope to €265 Billion in Imports</a></div>
-<div class="meta">ESG Today · 01 Dec 2026</div>
-<div class="tags"><span class="tag">EU</span></div></article><article class="item" data-cat="carbon_markets" data-jur="">
-<span class="imp low">FYI</span>
-<div><a class="t" href="https://news.google.com/rss/articles/CBMi6wFBVV95cUxOb3dud1NSd214RzhtUDV4WjFlRk9DeDVZd0lEVnpPWVEyUWYwTjdJOWVSS25QWTBqenU2UnV1OG5oVk50Y3JLZWFUQ1lRSXU1Z09Mckw1MUdkdEowd3pVREhweHVIV2s3dlVvb1JLSEhhUFIycE1Uel9VVGN6dlNKaV9yMVFzX0FfSE1UUG90Mm00d2Z0aGJKa280aFVucXExU1M2ekFMNWJjYXdhanBfbE0tTVBxSUIwWXYwMm5jTkt1R1Q3eG1HTXpidDJjU2R1VUw4aDdpTnYwemtZUjdjVnJEX2c2bE01Z0pJ?oc=5" target="_blank" rel="noopener">Carbon border adjustment mechanism: Council and Parliament strike deal on stronger rules</a></div>
-<div class="meta">Council, European Union · consilium.europa.eu · 01 Dec 2026</div>
-</article><article class="item" data-cat="carbon_markets" data-jur="EU">
-<span class="imp low">FYI</span>
-<div><a class="t" href="https://www.esgtoday.com/eu-facilitates-e120-million-carbon-removal-investments-from-buyers-including-deloitte-salesforce/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=eu-facilitates-e120-million-carbon-removal-investments-from-buyers-including-deloitte-salesforce" target="_blank" rel="noopener">EU Facilitates €120 Million Carbon Removal Investments from Buyers Including Deloitte, Salesforce</a></div>
-<div class="meta">ESG Today · 03 Dec 2026</div>
-<p>The European Commission announced the first wave of signed and planned offtake agreements by corporate […]</p><div class="tags"><span class="tag">EU</span></div></article><article class="item" data-cat="carbon_markets" data-jur="EU">
-<span class="imp low">FYI</span>
-<div><a class="t" href="https://news.google.com/rss/articles/CBMirwFBVV95cUxQMXAwVGhiWEZMRzNDekd4N0VKTk5JdlN2Y05zdThWOEdTYmVSbTBvZHhaYmVYVG02MHJiV1JfbDRSUjI5dnVlYmd1Tzhla1pSb00tZjZDNDdFMkRBdHM5NFR2Y0NwejE5RkU1VVdOdTJhWkNhMmhRVkM4NUJBcW9yX2VVczhoNXlrX1VXeVpzSzdrRjJuZk5rakFibTZJVUxnbWhyNTgtRWtCRllobDhz?oc=5" target="_blank" rel="noopener">CBAM: Provisional deal struck to extend EU levy to over 400 downstream products</a></div>
-<div class="meta">BusinessGreen · 02 Dec 2026</div>
-<div class="tags"><span class="tag">EU</span></div></article><article class="item" data-cat="carbon_markets" data-jur="">
-<span class="imp low">FYI</span>
-<div><a class="t" href="https://news.google.com/rss/articles/CBMigAFBVV95cUxPSnNfZEYwaU9kc0pxNVA2OTMxc2c2TlQ1RlFqSDRPbldGVnd3WllYLUtNOEZ5V2R0TGtJRTlHRVNjM0ZDek5kRjJRXzEyS2pyYllZNlR1cW1DWG1kMVZRZWNLWDJSdWwydTNjbnhucTZGUTFXaGFaMi1FYjlyQXY1Ng?oc=5" target="_blank" rel="noopener">The solution for scaling the voluntary carbon market is already here, so let’s build it</a></div>
-<div class="meta">Trellis Group · 01 Dec 2026</div>
-</article></section><section class="cat"><h2>National policy &amp; reports<span class="count">10</span></h2><article class="item" data-cat="national_policy" data-jur="Global">
-<span class="imp high">High impact</span>
-<div><a class="t" href="https://www.climatechangenews.com/2026/11/21/cop31-bulletin-day-12-dont-ignore-us-panama-warns-as-cop31-runs-into-overtime/" target="_blank" rel="noopener">COP31 Bulletin Day 12: Divisions on fossil fuels, adaptation finance and trade set to delay deal until Sunday</a></div>
-<div class="meta">Climate Home News · climatechangenews.com · 21 Nov 2026</div>
-<p>A COP31 cover decision is not likely to be adopted before 9am on Sunday, with many negotiators complaining they had not yet seen the full text The post COP31 Bulletin Day 12: Divisions on fossil fuels, adaptation finance and trade…</p><div class="tags"><span class="tag">Global</span></div></article><article class="item" data-cat="national_policy" data-jur="Global">
-<span class="imp medium">Watch</span>
-<div><a class="t" href="https://www.climatechangenews.com/2026/12/04/ipcc-agrees-2027-budget-but-leaves-key-meetings-hostage-to-report-timeline-row/" target="_blank" rel="noopener">IPCC agrees 2027 budget but leaves key meetings hostage to report timeline row</a></div>
-<div class="meta">Climate Home News · climatechangenews.com · 04 Dec 2026</div>
-<p>After tense online talks, governments keep the UN climate science panel running but put off funding key meetings until they agree whether reports land before 2028&#x27;s stocktake The post IPCC agrees 2027 budget but leaves key meetings hostage to report…</p><div class="tags"><span class="tag">Global</span></div></article><article class="item" data-cat="national_policy" data-jur="Global">
-<span class="imp medium">Watch</span>
-<div><a class="t" href="https://www.climatechangenews.com/2026/12/03/whats-on-the-climate-calendar-for-december-2026/" target="_blank" rel="noopener">What’s on the climate calendar for December 2026?</a></div>
-<div class="meta">Climate Home News · climatechangenews.com · 03 Dec 2026</div>
-<p>In the wake of a disappointing COP31, key talks on green shipping and the IPCC&#x27;s next set of science reports may not make much progress, while the G20 summit is set to focus on &quot;energy abundance&quot; The post What’s on…</p><div class="tags"><span class="tag">Global</span></div></article><article class="item" data-cat="national_policy" data-jur="EU">
-<span class="imp medium">Watch</span>
-<div><a class="t" href="https://www.carbonbrief.org/qa-what-does-right-wing-victory-in-spain-mean-for-climate-and-energy" target="_blank" rel="noopener">Q&amp;A: What does right-wing victory in Spain mean for climate and energy?</a></div>
-<div class="meta">Carbon Brief · 30 Nov 2026</div>
-<p>After a snap election in Spain, the centre-left government of prime minister Pedro Sánchez is set to be replaced by… The post Q&amp;A: What does right-wing victory in Spain mean for climate and energy? appeared first on Carbon Brief .</p><div class="tags"><span class="tag">EU</span></div></article><article class="item" data-cat="national_policy" data-jur="Global">
-<span class="imp medium">Watch</span>
-<div><a class="t" href="https://www.climatechangenews.com/2026/11/27/flood-hit-nepal-faces-gap-in-global-climate-solidarity-after-cop31-letdown/" target="_blank" rel="noopener">Flood-hit Nepal faces gap in climate solidarity after COP31 letdown</a></div>
-<div class="meta">Climate Home News · climatechangenews.com · 27 Nov 2026</div>
-<p>A draft deal at the UN summit included a work programme on mountains and climate change, but that is now in limbo after the pact was abandoned The post Flood-hit Nepal faces gap in climate solidarity after COP31 letdown appeared…</p><div class="tags"><span class="tag">Global</span></div></article><article class="item" data-cat="national_policy" data-jur="EU|US|Global">
-<span class="imp medium">Watch</span>
-<div><a class="t" href="https://www.climatechangenews.com/2026/11/22/cop31-bulletin-day-13-new-draft-retains-electrification-goal-but-delays-adaptation-finance-and-science-decisions/" target="_blank" rel="noopener">COP31 Bulletin Day 13: Talks fail as many countries reject main deal</a></div>
-<div class="meta">Climate Home News · climatechangenews.com · 22 Nov 2026</div>
-<p>The EU, the AILAC group of Latin American states and the Least Developed Countries (LDCs) said they could not accept the draft &quot;Antalya Pact&quot; The post COP31 Bulletin Day 13: Talks fail as many countries reject main deal appeared first…</p><div class="tags"><span class="tag">EU</span><span class="tag">US</span><span class="tag">Global</span></div></article><article class="item" data-cat="national_policy" data-jur="Global">
-<span class="imp low">FYI</span>
-<div><a class="t" href="https://www.climatechangenews.com/2026/11/30/after-taking-on-fossil-fuels-at-cop31-panama-fronts-trumps-attack-on-green-shipping/" target="_blank" rel="noopener">After taking on fossil fuels at COP31, Panama fronts Trump’s attack on green shipping</a></div>
-<div class="meta">Climate Home News · climatechangenews.com · 30 Nov 2026</div>
-<p>Climate campaigners and a Pacific minister call on Panama to bring its COP31 leadership to crunch IMO talks on cutting emissions from the maritime sector The post After taking on fossil fuels at COP31, Panama fronts Trump’s attack on green…</p><div class="tags"><span class="tag">Global</span></div></article><article class="item" data-cat="national_policy" data-jur="Global">
-<span class="imp low">FYI</span>
-<div><a class="t" href="https://www.climatechangenews.com/2026/11/23/what-was-agreed-and-not-agreed-on-key-issues-at-cop31-talks/" target="_blank" rel="noopener">What was agreed – and not agreed – on key issues at COP31 talks?</a></div>
-<div class="meta">Climate Home News · climatechangenews.com · 23 Nov 2026</div>
-<p>Climate Home News walks you through the main outcomes on negotiated items, ranging from finance to adaptation and carbon markets The post What was agreed – and not agreed – on key issues at COP31 talks? appeared first on Climate…</p><div class="tags"><span class="tag">Global</span></div></article><article class="item" data-cat="national_policy" data-jur="Global">
-<span class="imp low">FYI</span>
-<div><a class="t" href="https://www.climatechangenews.com/2026/12/01/failed-cop31-deal-governments-antalya-oceans-what-happened/" target="_blank" rel="noopener">After failed COP31 deal, governments seek to revive progress on oceans</a></div>
-<div class="meta">Climate Home News · climatechangenews.com · 01 Dec 2026</div>
-<p>Negotiators tell Climate Home News they will pick up strong measures on oceans which were lost when the Antalya climate summit ended without a cover decision The post After failed COP31 deal, governments seek to revive progress on oceans appeared…</p><div class="tags"><span class="tag">Global</span></div></article><article class="item" data-cat="national_policy" data-jur="Australia|Global">
-<span class="imp low">FYI</span>
-<div><a class="t" href="https://www.climatechangenews.com/2026/11/27/how-cop31s-unusual-joint-presidency-unravelled/" target="_blank" rel="noopener">How COP31’s unusual joint presidency unravelled</a></div>
-<div class="meta">Climate Home News · climatechangenews.com · 27 Nov 2026</div>
-<p>Negotiators say the split partnership between Türkiye and Australia left them unsure who was in charge, adding to the chaos as COP31 ended without a deal The post How COP31’s unusual joint presidency unravelled appeared first on Climate Home News…</p><div class="tags"><span class="tag">Australia</span><span class="tag">Global</span></div></article></section>
-<h3>Archive</h3><p class="archive"><a href="weeks/2026-W49.html">2026-W49</a></p>
-<footer>Automated monitor: RSS ingestion → approved-publisher filter → category scoring → de-duplication →
-AI summarisation. Headlines link to the original publishers. Not legal advice.</footer>
-</div><script>
-const sel={cat:'all',jur:'all'};
-function apply(){document.querySelectorAll('.item').forEach(el=>{
- const okC=sel.cat==='all'||el.dataset.cat===sel.cat;
- const okJ=sel.jur==='all'||el.dataset.jur.split('|').includes(sel.jur);
- el.style.display=okC&&okJ?'':'none'});
- document.querySelectorAll('section.cat').forEach(s=>{
-  s.style.display=[...s.querySelectorAll('.item')].some(i=>i.style.display!=='none')?'':'none'})}
-document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
- const k=b.dataset.k;b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('on'));
- b.classList.add('on');sel[k]=b.dataset.v;apply()}));
+<header><div><div class="kicker">Weekly briefing</div><h1>Climate Regulations Radar</h1>
+<div class="meta" id="meta"></div></div>
+<div class="controls">
+<label>Year<select id="year" aria-label="Year"></select></label>
+<label>Week<select id="week" aria-label="Week"></select></label>
+<label>Country / region<select id="place" aria-label="Country or region"></select></label>
+</div></header>
+<div class="top">
+<div class="block note"><div class="lbl">This view</div><div id="note"></div></div>
+<div class="block stat"><div class="l">Updates</div><div class="n" id="n-items">0</div></div>
+<div class="block stat"><div class="l">High impact</div><div class="n" id="n-high">0</div></div>
+<div class="block stat"><div class="l">Countries / regions</div><div class="n" id="n-places">0</div></div>
+<div class="block stat"><div class="l">Publishers</div><div class="n" id="n-pubs">0</div></div>
+</div>
+<main class="grid" id="grid"></main>
+<noscript><p>This page needs JavaScript. Weekly digests are also available as Markdown in the repository's <code>digests/</code> folder.</p></noscript>
+<footer>Automated pipeline: RSS ingestion → approved-publisher filter → marketing &amp; opinion screen → category scoring →
+de-duplication → AI summaries (Claude). Headlines link to the original publishers. Not legal advice.</footer>
+</div><script type="application/json" id="radar-data">{"title": "Climate Regulations Radar", "categories": [{"key": "emissions_accounting", "label": "Emissions accounting"}, {"key": "decarbonisation", "label": "Decarbonisation"}, {"key": "reporting_regulation", "label": "Reporting & disclosure"}, {"key": "carbon_markets", "label": "Carbon markets & pricing"}, {"key": "national_policy", "label": "National policy & reports"}], "weeks": {"2026-W49": {"note": "The week's most material thread is COP31 in Antalya, which ended without agreement on a 'pact' and left access-to-finance for vulnerable nations unresolved, with negotiators setting up an improvised committee to continue talks. Several COP31 items are thin on detail, so the nature and food outcomes cannot be confirmed from the summaries alone. In decarbonisation, the most practitioner-relevant item is a question about whether proposed new SBTi standards could force companies to revise their clean power claims, though the description gives no specifics.", "cat_notes": {"national_policy": "COP31 in Antalya ended without a agreed pact, with finance access for vulnerable nations unresolved and several outcome summaries lacking specifics.", "decarbonisation": "Coverage spans EV uptake among ride-hailing drivers amid high fuel prices, an Austrian push on a new investor decarbonisation metric, and a possible SBTi standards change affecting clean power claims, with the last two described too thinly to confirm details.", "carbon_markets": "Items point to a BloombergNEF 2026 carbon credit outlook and reports of heavy industrial carbon credit use, but both descriptions are empty so their findings and scope cannot be verified."}, "method": "llm", "generated": "2026-12-05T05:25:38.628509+00:00", "excluded": 10}}, "items": [{"week": "2026-W49", "title": "How COP31 fell short on easing access to finance for vulnerable nations", "link": "https://www.climatechangenews.com/2026/11/25/how-cop31-fell-short-on-easing-access-to-finance-for-vulnerable-nations/", "publisher": "Climate Home News", "date": "2026-11-25", "category": "national_policy", "impact": "medium", "places": ["Australia", "Global"], "summary": "Australia's proposed action plan on access to climate finance for vulnerable nations did not gain support from small island states and least-developed countries. Negotiators instead set up an improvised committee to continue discussions.", "why": "Unresolved climate finance arrangements may affect future adaptation and transition funding flows that companies track in policy scenarios.", "ai": true}, {"week": "2026-W49", "title": "COP31: Key outcomes for food, forests, oceans and nature at the UN climate talks in Antalya", "link": "https://www.carbonbrief.org/cop31-key-outcomes-for-food-forests-oceans-and-nature-at-the-un-climate-talks-in-antalya", "publisher": "Carbon Brief", "date": "2026-11-24", "category": "national_policy", "impact": "medium", "places": ["Global"], "summary": "COP31 talks in Antalya ended without agreement on a 'pact', with outcomes for food, forests, oceans and nature summarised. The description does not specify the nature-related outcomes.", "why": "Lack of agreed nature outcomes may affect land-use and forest-related Scope 3 and nature targets companies rely on.", "ai": true}, {"week": "2026-W49", "title": "COP31: Key outcomes agreed at the UN climate talks in Antalya", "link": "https://www.carbonbrief.org/cop31-key-outcomes-agreed-at-the-un-climate-talks-in-antalya", "publisher": "Carbon Brief", "date": "2026-11-23", "category": "national_policy", "impact": "medium", "places": ["Global"], "summary": "COP31 talks in Antalya, Turkey, failed to reach agreement on a 'pact' that lacked clear references to certain issues. The description is truncated and does not list the specific outcomes.", "why": "Failure to agree a pact may slow policy signals that companies use to set transition timelines.", "ai": true}, {"week": "2026-W49", "title": "Carbon Credits Outlook 2026", "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9wczlxZEE2RTVZamE1bk8zSlNLNHUwOXYxMHdkQzNzdDVVM0ZiQW9lUFgxVEhhU0N5Si1xdDRJamF3azNKeGUzdWhsdHZsZUpXOWhMQ05lLUM5ZE1hX1k2R3hNMm54MU9NRUhMcDJuZU9lMGxZbjBVdWNncDQ?oc=5", "publisher": "BloombergNEF", "date": "2026-12-02", "category": "carbon_markets", "impact": "medium", "places": [], "summary": "BloombergNEF has published a Carbon Credits Outlook for 2026. The description is empty, so the forecasts and findings cannot be confirmed from the available information.", "why": "A market outlook may inform voluntary credit price and demand expectations, but specific figures are not available here.", "ai": true}, {"week": "2026-W49", "title": "Austria engaging national regulators on new decarbonisation metric", "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNeW53bGFpdWZPbzNtVWMxRE1qeERyWFROMFhpN19LTG9XZzBFbE9IcUg5VnJ5SnB6VlNfVjhLTUZVeTVrUUd1TWtjTXZtZlA0UUYtVmlJQm1zZ0RxREE1QkV5a1JGY29qMDVrTURuMjFOeHZnOUNFX1lGcjMtVm9yNWxIS1NSa2pLUURjYUxtYWpLdVNqTXFNcHg3ZDRpU0ZyVldtVWhRdw?oc=5", "publisher": "Responsible Investor", "date": "2026-11-30", "category": "decarbonisation", "impact": "medium", "places": [], "summary": "Austria is reportedly engaging national regulators on a new decarbonisation metric for investors. The description is empty, so the metric's definition and scope are unknown.", "why": "A new national decarbonisation metric could affect how portfolio and company decarbonisation is measured, but details are needed before action.", "ai": true}, {"week": "2026-W49", "title": "Could new SBTi standards force corporates to overhaul their clean power claims?", "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQbUw2RjFxdXZhcHc2QzJ0UGQtd3ZfYkRldlpqTTNiNlFCMU5ia1NVYVc1WURCWlRFSUVqSGpHck54QUoyalQyc2EyNExWN0FEc3BzRS1FSVFkYkxMWk5wNXFyS05FT1NtYjNhNnhwbmstaDZEa2g5RHJneUlZWi1OSGlvY2JVMlVBZVJWUlZnZXdiaGhRVU5sNWg4NURoVkE4Q1pTVTVuWHV5dw?oc=5", "publisher": "BusinessGreen", "date": "2026-11-26", "category": "decarbonisation", "impact": "medium", "places": ["Global"], "summary": "BusinessGreen asks whether proposed new SBTi standards could require companies to revise their clean power claims. The description is empty, so the proposed requirements are not described.", "why": "If SBTi changes clean power rules, companies may need to revisit renewable electricity claims and procurement reporting.", "ai": true}, {"week": "2026-W49", "title": "Nine news stories you may have missed at COP31", "link": "https://www.climatechangenews.com/2026/11/26/nine-news-stories-you-may-have-missed-at-cop31/", "publisher": "Climate Home News", "date": "2026-11-26", "category": "national_policy", "impact": "low", "places": ["Global"], "summary": "A roundup of lesser-covered announcements from the COP31 climate talks in Antalya, Turkey. The description is brief and does not list the specific announcements.", "why": "Several COP31 announcements may affect corporate transition planning, but the description is too thin to identify which ones are relevant.", "ai": true}, {"week": "2026-W49", "title": "Uber drivers are flocking to EVs amid high gas prices", "link": "https://www.canarymedia.com/articles/electric-vehicles/uber-drivers-flocking-to-evs", "publisher": "Canary Media", "date": "2026-11-25", "category": "decarbonisation", "impact": "low", "places": [], "summary": "Reports that US EV sales fell last year after the federal EV tax credit was removed, while high gasoline prices are driving EV adoption among Uber drivers. Uber tracks EV uptake on its platform.", "why": "Fuel price shifts can accelerate fleet electrification, relevant to Scope 1 transport reduction and ride-hail or delivery fleet Scope 3 estimates.", "ai": true}, {"week": "2026-W49", "title": "Big industry devours 20 million carbon credits in one year", "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQU2lfenVGb29kQnlORUtZelFoa1JGYW82OVFBMldXVjRmRWdHZlkyb2JXbzZpQi0wZXVtSEtfT09DbHY3R2dWM3Bsb0MwdWdxRVpVQ1hFUTZ6bFBKZWZ6d0xYMUVQSFFsZTdoRnB3ME9NUTJpMFNtTjJYZ2c5LWNCcUthQTVWekxxMF9jZ3ZZeFU4dlJkenpkMHlnazRTQVlISmx6aUoxVjFrRDRJOEhFcU5JakEybVJPS3JmMA?oc=5", "publisher": "AFR", "date": "2026-11-29", "category": "carbon_markets", "impact": "low", "places": [], "summary": "An AFR report says large industrial companies used about 20 million carbon credits in one year. The description is empty, so the scheme, purpose and baseline are not specified.", "why": "Indicates scale of credit use by large emitters, relevant to offset strategy and credit demand benchmarking.", "ai": true}]}</script><script>
+const D = JSON.parse(document.getElementById('radar-data').textContent);
+const $ = s => document.querySelector(s);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const IMPACT = {high: 'High impact', medium: 'Watch', low: 'FYI'};
+const RANK = {high: 0, medium: 1, low: 2};
+const weeks = Object.keys(D.weeks).sort().reverse();
+const yearOf = w => w.slice(0, 4);
+const years = [...new Set(weeks.map(yearOf))];
+const isoMonday = w => { const y = +w.slice(0, 4), n = +w.slice(6);
+  const jan4 = new Date(Date.UTC(y, 0, 4)), day = jan4.getUTCDay() || 7;
+  return new Date(jan4.getTime() + ((n - 1) * 7 - (day - 1)) * 864e5); };
+const short = d => d.toLocaleDateString('en-GB', {day: 'numeric', month: 'short', timeZone: 'UTC'});
+const fmtWeek = w => { const m = isoMonday(w), s = new Date(m.getTime() + 6 * 864e5);
+  return `Week ${+w.slice(6)} · ${short(m)} – ${short(s)}`; };
+
+function opt(sel, value, text) { const o = el('option', null, text); o.value = value; sel.append(o); }
+function fillWeeks() {
+  const y = $('#year').value, s = $('#week'), keep = s.value; s.innerHTML = '';
+  opt(s, 'all', 'All weeks');
+  weeks.filter(w => y === 'all' || yearOf(w) === y).forEach(w => opt(s, w, (y === 'all' ? w.slice(0,4) + ' · ' : '') + fmtWeek(w)));
+  s.value = [...s.options].some(o => o.value === keep) ? keep : (s.options[1] ? s.options[1].value : 'all');
+}
+function fillPlaces() {
+  const s = $('#place'), keep = s.value; s.innerHTML = '';
+  opt(s, 'all', 'All countries & regions');
+  const counts = {}; D.items.forEach(i => i.places.forEach(p => counts[p] = (counts[p] || 0) + 1));
+  Object.keys(counts).sort().forEach(p => opt(s, p, p));
+  if ([...s.options].some(o => o.value === keep)) s.value = keep;
+}
+
+function render() {
+  const y = $('#year').value, w = $('#week').value, p = $('#place').value;
+  const items = D.items.filter(i => (y === 'all' || yearOf(i.week) === y) && (w === 'all' || i.week === w)
+                                && (p === 'all' || i.places.includes(p)));
+  const one = w !== 'all' ? D.weeks[w] : null;
+
+  // summary blocks
+  $('#note').textContent = one && one.note && p === 'all' ? one.note
+    : `${items.length} update${items.length === 1 ? '' : 's'}` + (p !== 'all' ? ` tagged ${p}` : '')
+      + (w === 'all' ? ` across ${new Set(items.map(i => i.week)).size} week(s)` + (y !== 'all' ? ` of ${y}` : '') : ` in ${w}`) + '.';
+  $('#n-items').textContent = items.length;
+  $('#n-high').textContent = items.filter(i => i.impact === 'high').length;
+  $('#n-pubs').textContent = new Set(items.map(i => i.publisher)).size;
+  $('#n-places').textContent = new Set(items.flatMap(i => i.places)).size;
+  const m = one ? one.method : null;
+  $('#meta').textContent = (one ? `${w} · generated ${one.generated.slice(0, 10)} · ` : '')
+    + (m === 'llm' ? 'AI summaries by Claude' : m === 'llm_failed' ? 'AI summaries unavailable this run · showing feed text'
+       : m === 'rules' ? 'summaries from feed text (no AI key set)' : 'archive view')
+    + ' · approved publishers only' + (one && one.excluded ? ` · ${one.excluded} marketing/opinion items screened out` : '');
+
+  // category blocks
+  const grid = $('#grid'); grid.innerHTML = '';
+  D.categories.forEach((c, idx) => {
+    const list = items.filter(i => i.category === c.key)
+      .sort((a, b) => RANK[a.impact] - RANK[b.impact] || b.date.localeCompare(a.date));
+    const card = el('section', 'cat' + (list.length ? '' : ' is-empty'));
+    const h = el('div', 'cat-h'); h.style.background = `var(--c${idx % 6})`;
+    h.append(el('h2', null, c.label), el('span', 'count', list.length));
+    card.append(h);
+    const cn = one && p === 'all' && one.cat_notes[c.key];
+    if (cn) { const d = el('div', 'cat-note'); d.append(el('span', 'ai', 'AI'), cn); card.append(d); }
+    const body = el('div', 'list');
+    if (!list.length) body.append(el('div', 'empty', 'No stories for this selection.'));
+    list.forEach(i => {
+      const a = el('a', null, i.title); a.href = i.link; a.target = '_blank'; a.rel = 'noopener';
+      const it = el('article', 'item'), row = el('div', 'row');
+      row.append(el('span', 'imp ' + i.impact, IMPACT[i.impact]));
+      i.places.forEach(pl => row.append(el('span', 'place', pl)));
+      it.append(row, a, el('div', 'src', `${i.publisher} · ${i.date}` + (w === 'all' ? ` · ${i.week}` : '')));
+      if (i.summary) { const s = el('p', 'sum'); if (i.ai) s.append(el('span', 'ai', 'AI')); s.append(i.summary); it.append(s); }
+      if (i.why) { const q = el('p', 'why'); q.append(el('b', null, 'Why it matters: '), i.why); it.append(q); }
+      body.append(it);
+    });
+    card.append(body); grid.append(card);
+  });
+  const params = new URLSearchParams({year: y, week: w, country: p});
+  history.replaceState(null, '', '#' + params.toString());
+}
+
+// set up dropdowns, honouring a shared link like #year=2026&week=2026-W49&country=EU
+const s = new URLSearchParams(location.hash.slice(1));
+opt($('#year'), 'all', 'All years'); years.forEach(y => opt($('#year'), y, y));
+$('#year').value = years.includes(s.get('year')) || s.get('year') === 'all' ? s.get('year') : (years[0] || 'all');
+fillWeeks(); if (s.get('week') && [...$('#week').options].some(o => o.value === s.get('week'))) $('#week').value = s.get('week');
+fillPlaces(); if (s.get('country')) $('#place').value = s.get('country');
+if (!$('#place').value) $('#place').value = 'all';
+$('#year').addEventListener('change', () => { fillWeeks(); render(); });
+$('#week').addEventListener('change', render);
+$('#place').addEventListener('change', render);
+render();
 </script></body></html>
