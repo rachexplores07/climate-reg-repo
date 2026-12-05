@@ -13,6 +13,7 @@ import os
 import urllib.request
 from html import escape
 
+from .classify import rank
 from .models import Item
 
 log = logging.getLogger(__name__)
@@ -33,22 +34,27 @@ def site_url() -> str | None:
 
 
 def build_messages(week: str, note: str, items: list[Item], url: str | None,
-                   include_fyi: bool = False) -> list[str]:
-    """Telegram-flavoured HTML, split into messages that fit the size limit."""
+                   labels: dict[str, str] | None = None, include_fyi: bool = False) -> list[str]:
+    """Telegram-flavoured HTML grouped by category, split into messages that fit the size limit."""
+    labels = labels or {}
     head = f"<b>🌍 Climate Reg Radar · {escape(week)}</b>\n\n<i>{escape(note)}</i>\n"
     blocks: list[str] = []
-    for impact in ("high", "medium", "low"):
-        group = [i for i in items if i.impact == impact]
-        if not group or (impact == "low" and not include_fyi):
+    order = list(labels) + sorted({i.category for i in items} - set(labels))
+    for cat in order:
+        group = rank([i for i in items if i.category == cat and (include_fyi or i.impact != "low")])
+        if not group:
             continue
-        blocks.append(f"\n<b>{ICON[impact]} {HEADING[impact]}</b>")
+        blocks.append(f"\n<b>▸ {escape(labels.get(cat, cat or 'Other'))}</b>")
         for it in group:
-            line = f'• <a href="{escape(it.link, quote=True)}">{escape(it.title)}</a> — {escape(it.publisher)}'
-            if it.why_it_matters:
-                line += f"\n   <i>{escape(it.why_it_matters)}</i>"
-            elif it.summary:
+            line = (f'{ICON[it.impact]} <a href="{escape(it.link, quote=True)}">{escape(it.title)}</a>'
+                    f" — {escape(it.publisher)}")
+            if it.summary:
                 line += f"\n   {escape(it.summary)}"
+            if it.why_it_matters:
+                line += f"\n   <i>Why it matters: {escape(it.why_it_matters)}</i>"
             blocks.append(line)
+    if blocks:
+        blocks.append("\n🔴 High impact · 🟡 Watch")
     n_fyi = sum(i.impact == "low" for i in items)
     tail = ""
     if n_fyi and not include_fyi:
@@ -80,7 +86,7 @@ def _send(token: str, chat_id: str, text: str) -> None:
             raise RuntimeError(data.get("description", "Telegram error"))
 
 
-def send_telegram(week: str, note: str, items: list[Item]) -> bool:
+def send_telegram(week: str, note: str, items: list[Item], labels: dict[str, str] | None = None) -> bool:
     token, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
     if not (token and chat):
         log.info("Telegram not configured; skipping")
@@ -90,7 +96,7 @@ def send_telegram(week: str, note: str, items: list[Item]) -> bool:
         return False
     include_fyi = os.environ.get("TELEGRAM_INCLUDE_FYI", "").lower() in ("1", "true", "yes")
     try:
-        for msg in build_messages(week, note, items, site_url(), include_fyi):
+        for msg in build_messages(week, note, items, site_url(), labels, include_fyi):
             _send(token, chat, msg)
         log.info("Sent digest to Telegram")
         return True

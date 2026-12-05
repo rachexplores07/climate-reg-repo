@@ -1,0 +1,75 @@
+# Approved publishers for stories found through Google News.
+# A story is kept only if its website domain ends with one of these
+# (so "uk.reuters.com" matches "reuters.com").
+# Edit this list to tighten or widen what counts as reputable.
+
+domains:
+  # Wire services & major international news
+  - reuters.com
+  - apnews.com
+  - bloomberg.com
+  - ft.com
+  - wsj.com
+  - nytimes.com
+  - washingtonpost.com
+  - economist.com
+  - theguardian.com
+  - bbc.co.uk
+  - bbc.com
+  - cnbc.com
+  - axios.com
+  - politico.com
+  - politico.eu
+  - nikkei.com
+  - asia.nikkei.com
+  - scmp.com
+  - abc.net.au
+  - cbc.ca
+  - theglobeandmail.com
+  - straitstimes.com
+  - euronews.com
+  - dw.com
+  - france24.com
+  - lemonde.fr
+
+  # Specialist climate, energy & ESG press
+  - carbonbrief.org
+  - climatechangenews.com
+  - canarymedia.com
+  - esgtoday.com
+  - esgdive.com
+  - responsible-investor.com
+  - trellis.net
+  - greenbiz.com
+  - edie.net
+  - businessgreen.com
+  - insideclimatenews.org
+  - eenews.net
+  - heatmap.news
+  - utilitydive.com
+  - carbon-pulse.com
+  - euractiv.com
+  - spglobal.com
+  - ieefa.org
+  - grist.org
+  - climatewire.com
+
+  # Standard setters, regulators & intergovernmental bodies
+  - ghgprotocol.org
+  - ifrs.org
+  - efrag.org
+  - sciencebasedtargets.org
+  - europa.eu
+  - unfccc.int
+  - ipcc.ch
+  - iea.org
+  - unep.org
+  - oecd.org
+  - worldbank.org
+  - epa.gov
+  - arb.ca.gov
+  - sec.gov
+  - gov.uk
+  - xbrl.org
+  - icvcm.org
+  - cdp.net

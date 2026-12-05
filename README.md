@@ -1,14 +1,23 @@
 # Climate Reg Radar
 
-**A weekly, automated digest of sustainability-reporting and GHG-accounting regulation**:
-CSRD/ESRS, ISSB (IFRS S1/S2), California SB 253/261, SBTi, the GHG Protocol, CBAM and carbon markets.
+**A weekly, automated briefing on emissions accounting, decarbonisation and climate policy, drawn only from reputable sources and summarised by AI.**
 
-It runs on GitHub Actions every Monday. It reads trade-press and standards feeds, keeps only what matters to an emissions accounting or decarbonisation team, removes duplicate stories, rates each item's impact and publishes a filterable web page.
+It runs on GitHub Actions every Monday. It reads specialist climate outlets, standard setters and major news organisations, discards anything from unapproved publishers, sorts stories into five practitioner categories, removes duplicates, and has Claude write a summary and a "why it matters" note for each one. The result is a filterable web page (and an optional Telegram post).
 
-> 🔗 **Live digest:** `https://rachexplores07.github.io/climate-reg-repo/`
+| Category | Covers |
+|---|---|
+| **Emissions accounting** | GHG Protocol, Scope 1/2/3 methods, emission factors, product footprints, financed emissions |
+| **Decarbonisation** | Targets and SBTi, transition plans, clean power procurement, electrification, low-carbon technology |
+| **Reporting & disclosure** | CSRD/ESRS, ISSB (IFRS S1/S2), California SB 253/261, assurance |
+| **Carbon markets & pricing** | EU ETS, CBAM, carbon taxes, voluntary carbon credits |
+| **National policy & reports** | NDCs, national GHG inventories, climate laws, COP negotiations, government and agency reports |
+
+Each story is also tagged by region (EU, UK, US, China, India, …) and rated **High impact**, **Watch** or **FYI**.
+
+> 🔗 **Live digest:** `https://<your-username>.github.io/climate-reg-radar/`
 
 ![Screenshot of the digest page (sample data)](assets/screenshot.png)
-<sub>Screenshot rendered from the test fixtures, so the headlines are placeholders.</sub>
+<sub>Screenshot rendered from the test fixtures: the headlines and summaries are illustrative placeholders, not real news.</sub>
 
 ---
 
@@ -19,8 +28,8 @@ In sustainability consulting, a lot of time goes into keeping up with fast-movin
 ## How it works
 
 ```
- RSS / Google News feeds ──► fetch ──► classify & score ──► de-duplicate ──► drop already-reported
-                                         (topic taxonomy)     (fuzzy titles)     (seen.json)
+ RSS / Google News ──► fetch ──► approved-publisher ──► categorise & score ──► de-duplicate ──► drop already-reported
+                                  filter                (topics.yaml)          (fuzzy titles)    (seen.json)
                                                                      │
                      GitHub Pages ◄── render (HTML/MD/JSON) ◄── summarise (Claude, optional)
                                               │
@@ -30,15 +39,17 @@ In sustainability consulting, a lot of time goes into keeping up with fast-movin
 | Stage | What it does | Where |
 |---|---|---|
 | **Fetch** | Pulls each source in `config/sources.yaml` over the last *N* days. A source that fails is logged and skipped, so one broken feed never stops the digest. | `src/radar/fetch.py` |
-| **Classify** | Scores each item against a practitioner taxonomy (`config/topics.yaml`). Keywords are matched as whole words, so "CARB" doesn't match "carbonate". A keyword in the headline counts double. Items below `min_score` are dropped. | `src/radar/classify.py` |
+| **Source check** | Direct feeds are hand-picked outlets (Carbon Brief, Climate Home News, Canary Media, ESG Today, XBRL International). Stories found through Google News are kept only if the publisher's domain is in `config/publishers.yaml` (wire services, major newspapers, specialist climate press, standard setters and governments). Every rejected domain is logged. | `fetch.is_reputable` |
+| **Categorise** | Scores each story against the five categories in `config/topics.yaml` and assigns the highest-scoring one. Keywords match whole words only (so "CARB" isn't found in "carbonate"), and capitalised keywords match only in capitals (so "us" isn't read as the US). Broad political words only count when the story is also about climate. Each category is capped so none crowds out the others. | `src/radar/classify.py` |
 | **Impact rating** | Flags **High** (adopted, delayed, final rule, court ruling), **Watch** (consultation, exposure draft, guidance) or **FYI**. | `config/topics.yaml → impact_signals` |
 | **De-duplicate** | Collapses the same story reported by several outlets and keeps the most authoritative source. | `classify.dedupe` |
-| **Summarise** | If an `ANTHROPIC_API_KEY` is set, Claude writes a short summary, a *"why it matters for an emissions/disclosure team"* note, an impact check and an editor's note. Without a key, it falls back to the feed text, so it runs for free. | `src/radar/summarise.py` |
+| **AI summaries** | With an `ANTHROPIC_API_KEY`, Claude writes for every story a 25–45 word summary and a *"why it matters for an emissions/decarbonisation/disclosure team"* note, double-checks the category and impact rating (it may only pick a category that exists), adds a one-line theme for each category, and writes an editor's note for the week. It's told to use only the headline and description it's given and not to add outside facts. Without a key, the feed's own text is used, so it still runs for free. | `src/radar/summarise.py` |
 | **Publish** | Writes `docs/index.html` (GitHub Pages), a page per week, a Markdown digest and a machine-readable JSON file. | `src/radar/render.py` |
-| **Notify** | Posts the High-impact and Watch items to a Telegram chat or channel, split to fit Telegram's message-size limit. | `src/radar/notify.py` |
+| **Notify** | Posts High-impact and Watch items to Telegram, grouped by category, split to fit Telegram's message-size limit. | `src/radar/notify.py` |
 
 ### Design choices
 
+- **Reputable sources only.** An allowlist, not a blocklist: an unknown publisher is excluded until someone decides to add it.
 - **Rules first, then the LLM.** Relevance filtering is deterministic and traceable: every item stores the keywords that matched (`matched` in the JSON). The LLM only writes the summaries and refines the impact rating, which keeps costs low and makes the output easier to audit.
 - **Configuration, not code.** Adding a jurisdiction or a new standard means editing YAML, not Python.
 - **Fails gracefully.** No API key, a dead feed or an LLM error each still produce a digest.
@@ -79,8 +90,9 @@ If the secrets aren't set, the Telegram step is skipped. If sending fails, the r
 
 ## Customise
 
-- **Sources:** add any RSS feed or Google News query to `config/sources.yaml`.
-- **Topics:** add keywords or a new topic block to `config/topics.yaml`.
+- **Sources:** add an RSS feed or Google News query to `config/sources.yaml`.
+- **Approved publishers:** add or remove domains in `config/publishers.yaml`.
+- **Categories:** edit keywords, or add a new category block, in `config/topics.yaml`. The AI picks up new categories automatically from their `label` and `description`.
 - **Schedule:** edit the `cron` line in `.github/workflows/weekly-digest.yml`.
 
 ## Roadmap

@@ -5,14 +5,23 @@ from radar import notify
 from radar.models import Item
 
 
-def _item(title, impact="high", why="Affects Scope 3 reporting."):
+LABELS = {"emissions_accounting": "Emissions accounting", "decarbonisation": "Decarbonisation"}
+
+
+def _item(title, impact="high", why="Affects Scope 3 reporting.", category="emissions_accounting"):
     return Item(title=title, link=f"https://x.org/{abs(hash(title))}?a=1&b=2", source="s",
                 publisher="Pub & Co", published=datetime.now(timezone.utc), description="",
-                impact=impact, why_it_matters=why)
+                impact=impact, why_it_matters=why, category=category)
+
+
+def test_grouped_by_category_in_config_order():
+    items = [_item("Heat pumps", category="decarbonisation"), _item("Scope 3 factors")]
+    m = notify.build_messages("W", "n", items, None, LABELS)[0]
+    assert m.index("Emissions accounting") < m.index("Scope 3 factors") < m.index("Decarbonisation") < m.index("Heat pumps")
 
 
 def test_message_has_escaped_html_and_link():
-    msgs = notify.build_messages("2026-W49", "Busy week <3", [_item("CARB & SB 253")], "https://me.github.io/r/")
+    msgs = notify.build_messages("2026-W49", "Busy week <3", [_item("CARB & SB 253")], "https://me.github.io/r/", LABELS)
     assert len(msgs) == 1
     m = msgs[0]
     assert "CARB &amp; SB 253" in m and "Busy week &lt;3" in m and "Pub &amp; Co" in m
@@ -24,7 +33,7 @@ def test_fyi_items_are_counted_not_listed_by_default():
     items = [_item("Big rule"), _item("Side story", impact="low")]
     m = notify.build_messages("W", "n", items, None)[0]
     assert "Side story" not in m and "+ 1 FYI item on the full page" in m
-    m2 = notify.build_messages("W", "n", items, None, include_fyi=True)[0]
+    m2 = notify.build_messages("W", "n", items, None, LABELS, include_fyi=True)[0]
     assert "Side story" in m2
 
 

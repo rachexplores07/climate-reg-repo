@@ -1,55 +1,88 @@
-# Topic taxonomy used to classify and score each item.
-# Every keyword match adds its topic's weight to the item's score.
+# How stories are sorted into categories.
+#
+# Each keyword that matches adds the category's weight to that category's score
+# (a keyword in the headline counts double). A story goes into its highest-scoring
+# category and is dropped if its total score across all categories is below `min_score`.
+# When an AI key is set, Claude double-checks the category and may move a story.
 # Matching is case-insensitive and on whole words or phrases.
-# Items whose total score is below `min_score` are dropped as off-topic.
 
 min_score: 3
 
-topics:
-  eu_reporting:
-    label: EU reporting (CSRD / ESRS)
-    jurisdiction: EU
+categories:
+  emissions_accounting:
+    label: Emissions accounting
+    description: How emissions are measured and calculated (GHG Protocol, Scope 1/2/3 methods, emission factors, product footprints, financed emissions).
     weight: 3
-    keywords: [CSRD, ESRS, EFRAG, VSME, "sustainability omnibus", "omnibus", "double materiality", CSDDD, "EU taxonomy", SFDR]
+    keywords: ["GHG Protocol", "Scope 1", "Scope 2", "Scope 3", "emission factor", "emission factors",
+               "emissions factor", "market-based", "location-based", "PCAF", "financed emissions",
+               "ISO 14064", "ISO 14067", "carbon accounting", "emissions accounting", "GHG inventory",
+               "carbon footprint", "product carbon footprint", "life cycle assessment", "LCA",
+               "emissions data", "measurement", "MRV", "carbon intensity"]
 
-  issb:
-    label: ISSB / IFRS S1 & S2
-    jurisdiction: Global
-    weight: 3
-    keywords: [ISSB, "IFRS S1", "IFRS S2", "IFRS Sustainability", SASB, TCFD, TNFD]
-
-  us_disclosure:
-    label: US climate disclosure
-    jurisdiction: US
-    weight: 3
-    keywords: ["SB 253", "SB 261", CARB, "California Air Resources Board", "climate disclosure rule", "SEC climate"]
-
-  ghg_methodology:
-    label: GHG accounting methodology
-    jurisdiction: Global
-    weight: 3
-    keywords: ["GHG Protocol", "Scope 1", "Scope 2", "Scope 3", "emission factor", "emission factors", "market-based", "location-based", "PCAF", "ISO 14064", "carbon accounting", "emissions accounting"]
-
-  targets:
-    label: Targets & transition plans
-    jurisdiction: Global
+  decarbonisation:
+    label: Decarbonisation
+    description: How companies and sectors cut emissions (targets, transition plans, clean energy procurement, electrification, efficiency, low-carbon technology).
     weight: 2
-    keywords: [SBTi, "Science Based Targets", "net-zero standard", "transition plan", "transition plans", "net zero", "net-zero"]
+    keywords: [decarbonisation, decarbonization, decarbonise, decarbonize, "net zero", "net-zero", SBTi,
+               "Science Based Targets", "transition plan", "transition plans", "emissions reduction",
+               "emissions cuts", "renewable energy", renewables, PPA, "power purchase agreement",
+               electrification, "heat pump", "heat pumps", "energy efficiency", "green steel",
+               "green hydrogen", hydrogen, "carbon capture", CCS, CCUS, "electric vehicle",
+               "electric vehicles", EV, "clean energy", "low-carbon", "supplier engagement", "supply chain emissions"]
+
+  reporting_regulation:
+    label: Reporting & disclosure
+    description: Corporate sustainability reporting rules and standards (CSRD/ESRS, ISSB, California SB 253/261, SEC, assurance).
+    weight: 3
+    keywords: [CSRD, ESRS, EFRAG, VSME, "sustainability omnibus", omnibus, "double materiality", CSDDD,
+               "EU taxonomy", SFDR, ISSB, "IFRS S1", "IFRS S2", "IFRS Sustainability", SASB, TCFD, TNFD,
+               "SB 253", "SB 261", "California Air Resources Board", "climate disclosure",
+               "SEC climate", "sustainability reporting", "ISSA 5000", "limited assurance",
+               "reasonable assurance", "greenwashing"]
 
   carbon_markets:
-    label: Carbon pricing & markets
-    jurisdiction: Global
+    label: Carbon markets & pricing
+    description: Carbon prices, emissions trading, border adjustments and voluntary credits.
     weight: 2
-    keywords: [CBAM, "EU ETS", "carbon border", "carbon credit", "carbon credits", "carbon removal", ICVCM, VCMI, "Article 6", "carbon price"]
+    keywords: [CBAM, "EU ETS", "ETS2", "emissions trading", "carbon border", "carbon credit",
+               "carbon credits", "carbon offset", "carbon offsets", "carbon removal", ICVCM, VCMI,
+               "Article 6", "carbon price", "carbon pricing", "carbon tax", "carbon market", "carbon markets"]
 
-  assurance:
-    label: Assurance & audit
-    jurisdiction: Global
+  national_policy:
+    label: National policy & reports
+    description: Government climate policy and official national reports (NDCs, national GHG inventories, climate laws, COP negotiations, agency reports).
     weight: 2
-    keywords: [assurance, ISSA, "ISSA 5000", "limited assurance", "reasonable assurance", auditor]
+    # Words like "government" are too broad alone: only count them when the story is about climate.
+    needs_climate_context: true
+    keywords: [NDC, NDCs, "nationally determined contribution", "national emissions", "national inventory",
+               "greenhouse gas inventory", "climate law", "climate bill", "climate policy", "climate target",
+               "emissions target", government, ministry, minister, parliament, Congress, "White House",
+               "European Commission", COP31, COP30, UNFCCC, IPCC, "climate change act", "net zero strategy",
+               "Climate Change Committee", "emissions data shows", "official figures", EPA]
 
-# Words that suggest a real regulatory change rather than commentary.
-# They raise an item's "impact" rating, not its relevance score.
+# Used by categories marked needs_climate_context.
+climate_terms: [climate, emissions, carbon, greenhouse, GHG, "net zero", "net-zero", decarbonisation,
+                decarbonization, warming, CO2, renewable, renewables, "clean energy", sustainability, NDC, COP31, COP30]
+
+# Countries and regions, used to tag each story. A story can have several.
+# Keywords written in capitals (US, UK, EU) only match in capitals, so "us" in a sentence isn't the US.
+jurisdictions:
+  EU: [EU, "European Union", "European Commission", Brussels, CSRD, ESRS, EFRAG, "EU ETS", CBAM, Germany, France, Italy, Spain, Netherlands, Poland]
+  UK: [UK, "United Kingdom", Britain, British, England, Scotland, "Climate Change Committee"]
+  US: [US, "United States", American, California, CARB, "SB 253", "SB 261", SEC, EPA, Congress, "White House", Texas, "New York"]
+  China: [China, Chinese, Beijing]
+  India: [India, Indian]
+  Japan: [Japan, Japanese]
+  Australia: [Australia, Australian]
+  Canada: [Canada, Canadian]
+  Brazil: [Brazil, Brazilian]
+  Asia-Pacific: [Singapore, Indonesia, Korea, Thailand, Vietnam, Malaysia, Philippines, "Hong Kong", "New Zealand"]
+  Global: [ISSB, "IFRS S2", "GHG Protocol", SBTi, UNFCCC, IPCC, COP31, COP30, "Article 6", IEA]
+
+# Words that suggest a real change rather than commentary.
 impact_signals:
-  high: [adopts, adopted, finalises, finalizes, final rule, mandatory, enters into force, "effective date", delays, delay, postpones, withdraws, approves, approved, "comes into force", court, injunction, ruling]
-  medium: [consultation, "exposure draft", proposes, proposal, draft, "comment period", "call for input", guidance, consults]
+  high: [adopts, adopted, finalises, finalizes, "final rule", mandatory, "enters into force", "effective date",
+         delays, delay, postpones, withdraws, approves, approved, "comes into force", court, injunction, ruling,
+         "signed into law", passes, passed, bans, scraps]
+  medium: [consultation, "exposure draft", proposes, proposal, draft, "comment period", "call for input",
+           guidance, consults, plans, "set to", considers, report, study]

@@ -1,13 +1,33 @@
 # Feeds the monitor reads each run.
-# type: rss          -> any RSS/Atom URL
-# type: google_news  -> a Google News search; `query` uses Google News syntax
 #
-# `trust` is used when ranking: primary/standard-setter sources outrank general news.
+# type: rss          -> a publisher's own RSS/Atom feed. List only outlets you trust;
+#                       their items are accepted without a publisher check.
+# type: google_news  -> a Google News search used to *find* stories. Every result is then
+#                       checked against config/publishers.yaml and dropped unless the
+#                       publisher is on that list.
+#
+# `trust` ranks duplicates: when two outlets cover the same story, the lower number wins.
 #   1 = official body or specialist standards coverage
-#   2 = specialist trade press
-#   3 = general news aggregation
+#   2 = specialist climate / ESG press
+#   3 = reputable general news found through Google News
 
 sources:
+  # --- Specialist climate & ESG outlets (direct feeds) ---
+  - name: Carbon Brief
+    type: rss
+    url: https://www.carbonbrief.org/feed/
+    trust: 2
+
+  - name: Climate Home News
+    type: rss
+    url: https://www.climatechangenews.com/feed/
+    trust: 2
+
+  - name: Canary Media
+    type: rss
+    url: https://www.canarymedia.com/rss.rss
+    trust: 2
+
   - name: ESG Today
     type: rss
     url: https://www.esgtoday.com/feed/
@@ -28,27 +48,28 @@ sources:
     url: https://www.xbrl.org/tag/csrd/feed/
     trust: 1
 
-  - name: News – EU reporting (CSRD/ESRS/Omnibus)
+  # --- Google News searches (results filtered to approved publishers) ---
+  - name: News – emissions accounting
     type: google_news
-    query: '(CSRD OR ESRS OR "sustainability omnibus" OR EFRAG)'
+    query: '("GHG Protocol" OR "Scope 3" OR "emissions accounting" OR "carbon accounting" OR "emission factors")'
     trust: 3
 
-  - name: News – ISSB adoption
+  - name: News – decarbonisation
     type: google_news
-    query: '(ISSB OR "IFRS S2" OR "IFRS S1") sustainability'
+    query: '(decarbonisation OR decarbonization OR "net zero" OR "transition plan" OR SBTi) companies'
     trust: 3
 
-  - name: News – US climate disclosure
+  - name: News – reporting regulation
     type: google_news
-    query: '("SB 253" OR "SB 261" OR CARB) climate disclosure'
+    query: '(CSRD OR ESRS OR ISSB OR "SB 253" OR "SB 261" OR "climate disclosure")'
     trust: 3
 
-  - name: News – SBTi & GHG Protocol
+  - name: News – carbon markets
     type: google_news
-    query: '("Science Based Targets" OR SBTi OR "GHG Protocol")'
+    query: '(CBAM OR "EU ETS" OR "carbon credits" OR "carbon price" OR "Article 6")'
     trust: 3
 
-  - name: News – Carbon pricing & CBAM
+  - name: News – national policy & reports
     type: google_news
-    query: '(CBAM OR "EU ETS" OR "carbon border")'
+    query: '(NDC OR "national emissions" OR "greenhouse gas inventory" OR "climate law" OR "climate policy") government'
     trust: 3

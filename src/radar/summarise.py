@@ -1,4 +1,4 @@
-"""Summaries and 'why it matters' notes.
+"""AI summaries: one per story, one per category, and an editor's note for the week.
 
 Uses Claude when ANTHROPIC_API_KEY is set; otherwise falls back to the feed's
 own description so the pipeline always produces a digest, for free.
@@ -15,27 +15,40 @@ from .models import Item
 log = logging.getLogger(__name__)
 
 DEFAULT_MODEL = "claude-haiku-5-5"
+BATCH = 25  # stories per request, to keep each reply well within the output limit
 
-SYSTEM = """You are an analyst writing a weekly regulatory digest for corporate \
-greenhouse-gas accounting and decarbonisation practitioners (Scope 1/2/3 inventories, \
-target setting, disclosure under CSRD/ESRS, ISSB, California SB 253/261).
+SYSTEM = """You are an analyst writing a weekly briefing for corporate greenhouse-gas \
+accounting and decarbonisation practitioners (Scope 1/2/3 inventories, emission factors, \
+target setting, transition plans, disclosure under CSRD/ESRS, ISSB and California SB 253/261).
 Write in your own words; never copy sentences from the input. Be factual and neutral. \
-If the headline alone is too thin to say what changed, say so briefly rather than guessing."""
+Base every statement only on the headline and description you are given. If they are too \
+thin to say what changed, say so briefly rather than guessing or adding outside facts."""
 
-PROMPT = """For each item below return:
-- "summary": what happened, max 35 words
-- "why_it_matters": the practical consequence for a company's emissions accounting or \
-disclosure team, max 30 words
-- "impact": "high" (binding rule adopted, changed, delayed or struck down), "medium" \
-(consultation, draft, guidance), or "low" (commentary, events, company news)
+ITEMS_PROMPT = """Categories:
+{categories}
 
-Then write "editor_note": 2-3 sentences naming the week's most important development(s).
+For each story return:
+- "id": copied from the input
+- "category": the single best category key from the list above
+- "summary": what happened, 25-45 words
+- "why_it_matters": the practical consequence for a company's emissions accounting, \
+decarbonisation or disclosure team, max 30 words
+- "impact": "high" (binding rule or policy adopted, changed, delayed or struck down), \
+"medium" (consultation, draft, guidance, significant report), or "low" (commentary, events, company news)
 
-Reply with JSON only, shaped as:
-{{"items": [{{"id": "...", "summary": "...", "why_it_matters": "...", "impact": "..."}}], "editor_note": "..."}}
+Reply with JSON only: {{"items": [ ... ]}}
 
-Items:
+Stories:
 {items}"""
+
+NOTES_PROMPT = """Here are this week's summarised stories, grouped by category:
+{groups}
+
+Write:
+- "editor_note": 2-3 sentences naming the week's most important development(s) across all categories
+- "category_notes": for each category key that has stories, one sentence on the main theme
+
+Reply with JSON only: {{"editor_note": "...", "category_notes": {{"<category key>": "..."}}}}"""
 
 
 def _truncate_words(text: str, n: int) -> str:
@@ -43,60 +56,82 @@ def _truncate_words(text: str, n: int) -> str:
     return text if len(words) <= n else " ".join(words[:n]) + "…"
 
 
-def rules_summary(items: list[Item], topic_labels: dict[str, str]) -> str:
+def _json(text: str) -> dict:
+    text = text.strip().removeprefix("```json").removeprefix("```").removesuffix("```").strip()
+    return json.loads(text)
+
+
+# ---------- without AI ----------
+
+def rules_summary(items: list[Item], labels: dict[str, str]) -> tuple[str, dict[str, str]]:
     for it in items:
         it.summary = _truncate_words(it.description, 40) if it.description else ""
         it.why_it_matters = ""
         it.summarised_by = "rules"
     if not items:
-        return "A quiet week: nothing new passed the relevance filter."
-    counts = Counter(t for it in items for t in it.topics)
-    top = ", ".join(topic_labels[k] for k, _ in counts.most_common(2))
+        return "A quiet week: nothing new passed the relevance filter.", {}
+    counts = Counter(it.category for it in items)
+    top = " and ".join(labels[k] for k, _ in counts.most_common(2))
     highs = sum(1 for it in items if it.impact == "high")
-    return (f"{len(items)} relevant updates this week, most of them on {top}. "
+    note = (f"{len(items)} relevant updates this week, mostly on {top}. "
             f"{highs} flagged as potentially high impact.")
+    return note, {}
 
 
-def llm_summary(items: list[Item], topic_labels: dict[str, str], model: str | None = None) -> str:
+# ---------- with AI ----------
+
+def _ask(client, model: str, prompt: str, max_tokens: int) -> dict:
+    msg = client.messages.create(model=model, max_tokens=max_tokens, system=SYSTEM,
+                                 messages=[{"role": "user", "content": prompt}])
+    return _json("".join(b.text for b in msg.content if getattr(b, "type", "") == "text"))
+
+
+def llm_summary(items: list[Item], labels: dict[str, str], descriptions: dict[str, str],
+                model: str | None = None) -> tuple[str, dict[str, str]]:
     import anthropic  # imported here so the no-key path needs no SDK
 
-    model = model or os.environ.get("RADAR_MODEL", DEFAULT_MODEL)
+    model = model or os.environ.get("RADAR_MODEL") or DEFAULT_MODEL
     client = anthropic.Anthropic()
-    payload = [
-        {"id": it.id, "title": it.title, "publisher": it.publisher,
-         "description": _truncate_words(it.description, 80),
-         "topics": [topic_labels[t] for t in it.topics]}
-        for it in items
-    ]
-    msg = client.messages.create(
-        model=model,
-        max_tokens=4000,
-        system=SYSTEM,
-        messages=[{"role": "user", "content": PROMPT.format(items=json.dumps(payload, indent=1))}],
-    )
-    text = "".join(b.text for b in msg.content if getattr(b, "type", "") == "text").strip()
-    text = text.removeprefix("```json").removeprefix("```").removesuffix("```").strip()
-    data = json.loads(text)
+    cats = "\n".join(f"- {k}: {labels[k]} — {descriptions.get(k, '')}" for k in labels)
 
-    by_id = {d["id"]: d for d in data.get("items", [])}
+    # 1) one summary per story
+    for start in range(0, len(items), BATCH):
+        chunk = items[start:start + BATCH]
+        payload = [{"id": it.id, "title": it.title, "publisher": it.publisher,
+                    "description": _truncate_words(it.description, 80),
+                    "suggested_category": it.category} for it in chunk]
+        data = _ask(client, model, ITEMS_PROMPT.format(categories=cats, items=json.dumps(payload, indent=1)), 6000)
+        by_id = {d.get("id"): d for d in data.get("items", [])}
+        for it in chunk:
+            d = by_id.get(it.id)
+            if not d:
+                it.summary = _truncate_words(it.description, 40)
+                continue
+            it.summary = d.get("summary", "")
+            it.why_it_matters = d.get("why_it_matters", "")
+            if d.get("impact") in ("high", "medium", "low"):
+                it.impact = d["impact"]
+            if d.get("category") in labels:  # only accept a category that exists
+                it.category = d["category"]
+            it.summarised_by = model
+
+    # 2) editor's note + one line per category
+    groups = {}
     for it in items:
-        d = by_id.get(it.id)
-        if not d:
-            it.summary = _truncate_words(it.description, 40)
-            continue
-        it.summary = d.get("summary", "")
-        it.why_it_matters = d.get("why_it_matters", "")
-        if d.get("impact") in ("high", "medium", "low"):
-            it.impact = d["impact"]  # the model reads context the keyword rules can't
-        it.summarised_by = model
-    return data.get("editor_note", "")
+        groups.setdefault(it.category, []).append(f"[{it.impact}] {it.title}: {it.summary}")
+    data = _ask(client, model, NOTES_PROMPT.format(groups=json.dumps(groups, indent=1)), 1500)
+    notes = {k: v for k, v in (data.get("category_notes") or {}).items() if k in labels and k in groups}
+    return data.get("editor_note", ""), notes
 
 
-def summarise(items: list[Item], topic_labels: dict[str, str], use_llm: bool) -> tuple[str, str]:
-    """Returns (editor_note, method)."""
+def summarise(items: list[Item], labels: dict[str, str], descriptions: dict[str, str],
+              use_llm: bool) -> tuple[str, dict[str, str], str]:
+    """Returns (editor_note, category_notes, method)."""
     if use_llm and items and os.environ.get("ANTHROPIC_API_KEY"):
         try:
-            return llm_summary(items, topic_labels), "llm"
+            note, notes = llm_summary(items, labels, descriptions)
+            return note, notes, "llm"
         except Exception as exc:
-            log.warning("LLM summary failed, using rules instead: %s", exc)
-    return rules_summary(items, topic_labels), "rules"
+            log.warning("AI summary failed, using feed text instead: %s", exc)
+    note, notes = rules_summary(items, labels)
+    return note, notes, "rules"

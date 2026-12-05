@@ -6,7 +6,7 @@ import logging
 import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import quote_plus
+from urllib.parse import quote_plus, urlparse
 
 import feedparser
 
@@ -46,10 +46,14 @@ def parse_feed(parsed, source: dict, since: datetime) -> list[Item]:
             continue
         title = clean_text(e.get("title", ""))
         publisher = source["name"]
+        domain = host(e.get("link", ""))
         if is_gnews:
-            # Google News titles look like "Headline - Publisher"
+            # Google News titles look like "Headline - Publisher", and each entry carries
+            # <source url="https://publisher-site">Publisher</source>.
             src = e.get("source", {})
-            publisher = src.get("title") if isinstance(src, dict) and src.get("title") else publisher
+            if isinstance(src, dict):
+                publisher = src.get("title") or publisher
+                domain = host(src.get("href", ""))
             if " - " in title:
                 title, tail = title.rsplit(" - ", 1)
                 publisher = publisher if publisher != source["name"] else tail
@@ -64,8 +68,23 @@ def parse_feed(parsed, source: dict, since: datetime) -> list[Item]:
             published=when,
             description=desc,
             trust=int(source.get("trust", 3)),
+            domain=domain,
+            vetted_feed=not is_gnews,
         ))
     return items
+
+
+def host(url: str) -> str:
+    h = urlparse(url or "").hostname or ""
+    return h.lower().removeprefix("www.")
+
+
+def is_reputable(item: Item, approved_domains: list[str]) -> bool:
+    """Direct feeds are hand-picked in sources.yaml; search results must come from an approved domain."""
+    if item.vetted_feed:
+        return True
+    d = item.domain
+    return bool(d) and any(d == a or d.endswith("." + a) for a in approved_domains)
 
 
 def fetch_all(sources: list[dict], days: int, fixtures: Path | None = None) -> list[Item]:

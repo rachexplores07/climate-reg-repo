@@ -8,8 +8,8 @@ from pathlib import Path
 
 import yaml
 
-from .classify import Classifier, dedupe, rank
-from .fetch import fetch_all
+from .classify import Classifier, balance, dedupe, rank
+from .fetch import fetch_all, is_reputable
 from .notify import send_telegram
 from .render import week_id, write_outputs
 from .state import SeenStore
@@ -21,7 +21,8 @@ ROOT = Path(__file__).resolve().parents[2]
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Build the weekly Climate Reg Radar digest.")
     ap.add_argument("--days", type=int, default=7, help="look-back window in days (default 7)")
-    ap.add_argument("--max-items", type=int, default=30, help="cap on items in the digest")
+    ap.add_argument("--max-items", type=int, default=40, help="cap on items in the digest")
+    ap.add_argument("--per-category", type=int, default=10, help="cap on items per category")
     ap.add_argument("--no-llm", action="store_true", help="skip Claude even if a key is set")
     ap.add_argument("--fixtures", type=Path, help="read feeds from this folder instead of the web")
     ap.add_argument("--root", type=Path, default=ROOT, help="project folder (config/, docs/, data/)")
@@ -33,26 +34,34 @@ def main(argv: list[str] | None = None) -> int:
     log = logging.getLogger("radar")
     now = datetime.now(timezone.utc)
 
-    sources = yaml.safe_load((args.root / "config/sources.yaml").read_text())["sources"]
-    topic_cfg = yaml.safe_load((args.root / "config/topics.yaml").read_text())
-    labels = {k: v["label"] for k, v in topic_cfg["topics"].items()}
+    cfg = args.root / "config"
+    sources = yaml.safe_load((cfg / "sources.yaml").read_text(encoding="utf-8"))["sources"]
+    topic_cfg = yaml.safe_load((cfg / "topics.yaml").read_text(encoding="utf-8"))
+    approved = yaml.safe_load((cfg / "publishers.yaml").read_text(encoding="utf-8"))["domains"]
+    clf = Classifier(topic_cfg)
+    labels = clf.labels
+    descriptions = {k: c.get("description", "") for k, c in topic_cfg["categories"].items()}
 
     raw = fetch_all(sources, args.days, args.fixtures)
-    clf = Classifier(topic_cfg)
-    relevant = [i for i in map(clf.classify, raw) if clf.is_relevant(i)]
+    reputable = [i for i in raw if is_reputable(i, approved)]
+    rejected = sorted({i.domain or i.publisher for i in raw if not is_reputable(i, approved)})
+    if rejected:
+        log.info("Dropped %d items from publishers not on the approved list: %s",
+                 len(raw) - len(reputable), ", ".join(rejected[:25]))
+    relevant = [i for i in map(clf.classify, reputable) if clf.is_relevant(i)]
     unique = dedupe(relevant)
 
     store = SeenStore(args.root / "data/seen.json")
     fresh = unique if args.ignore_seen else [i for i in unique if i.id not in store]
-    items = rank(fresh)[: args.max_items]
-    log.info("fetched %d → relevant %d → unique %d → new %d → kept %d",
-             len(raw), len(relevant), len(unique), len(fresh), len(items))
+    items = balance(fresh, list(labels), args.max_items, args.per_category)
+    log.info("fetched %d → approved publishers %d → relevant %d → unique %d → new %d → kept %d",
+             len(raw), len(reputable), len(relevant), len(unique), len(fresh), len(items))
 
-    note, method = summarise(items, labels, use_llm=not args.no_llm)
-    items = rank(items)  # impact may have been refined by the LLM
+    note, cat_notes, method = summarise(items, labels, descriptions, use_llm=not args.no_llm)
+    items = rank(items)  # impact may have been refined by the AI
 
     week = week_id(now)
-    paths = write_outputs(args.root, week, note, items, labels, method, now)
+    paths = write_outputs(args.root, week, note, cat_notes, items, labels, method, now)
     for it in items:
         store.add(it.id, now)
     store.save(now)
@@ -60,7 +69,7 @@ def main(argv: list[str] | None = None) -> int:
         log.info("wrote %-10s %s", k, p.relative_to(args.root))
 
     if not args.no_notify:
-        send_telegram(week, note, items)
+        send_telegram(week, note, items, labels)
     return 0
 
 
