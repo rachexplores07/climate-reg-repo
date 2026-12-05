@@ -14,7 +14,7 @@ It runs on GitHub Actions every Monday. It reads specialist climate outlets, sta
 
 Each story is also tagged by region (EU, UK, US, China, India, …) and rated **High impact**, **Watch** or **FYI**.
 
-> 🔗 **Live digest:** `https://<your-username>.github.io/climate-reg-radar/`
+> 🔗 **Live digest:** `https://rachexplores07.github.io/climate-reg-repo/`
 
 ![Screenshot of the digest page (sample data)](assets/screenshot.png)
 <sub>Screenshot rendered from the test fixtures: the headlines and summaries are illustrative placeholders, not real news.</sub>
