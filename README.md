@@ -1,4 +1,4 @@
-# Climate Reg Radar
+# Climate Regulations Radar
 
 **A weekly, automated briefing on emissions accounting, decarbonisation and climate policy, drawn only from reputable sources and summarised by AI.**
 
@@ -12,9 +12,11 @@ It runs on GitHub Actions every Monday. It reads specialist climate outlets, sta
 | **Carbon markets & pricing** | EU ETS, CBAM, carbon taxes, voluntary carbon credits |
 | **National policy & reports** | NDCs, national GHG inventories, climate laws, COP negotiations, government and agency reports |
 
-Each story is also tagged by region (EU, UK, US, China, India, …) and rated **High impact**, **Watch** or **FYI**.
+Each story is also tagged by country or region (EU, UK, US, China, India, …) and rated **High impact**, **Watch** or **FYI**.
 
-> 🔗 **Live digest:** `https://rachexplores07.github.io/climate-reg-repo/`
+**On the website** the five categories appear as blocks, three to a row. Dropdowns let visitors pick a **year**, a **week** and a **country/region**, and every past week stays available, so the site builds into a searchable archive over time. A filtered view can be shared as a link (e.g. `…/#year=2026&week=all&country=EU`).
+
+> 🔗 **Live site:** https://rachexplores07.github.io/climate-reg-repo/
 
 ![Screenshot of the digest page (sample data)](assets/screenshot.png)
 <sub>Screenshot rendered from the test fixtures: the headlines and summaries are illustrative placeholders, not real news.</sub>
@@ -40,11 +42,12 @@ In sustainability consulting, a lot of time goes into keeping up with fast-movin
 |---|---|---|
 | **Fetch** | Pulls each source in `config/sources.yaml` over the last *N* days. A source that fails is logged and skipped, so one broken feed never stops the digest. | `src/radar/fetch.py` |
 | **Source check** | Direct feeds are hand-picked outlets (Carbon Brief, Climate Home News, Canary Media, ESG Today, XBRL International). Stories found through Google News are kept only if the publisher's domain is in `config/publishers.yaml` (wire services, major newspapers, specialist climate press, standard setters and governments). Every rejected domain is logged. | `fetch.is_reputable` |
+| **Quality screen** | Removes vendor marketing (product launches, webinars, hires, awards) and opinion pieces using headline and URL patterns in `config/topics.yaml → exclude`. Announcements by regulators and standard setters are never caught by these patterns. With an AI key, Claude also labels every story's type and drops **opinion**, **vendor marketing** and **routine company announcements** (individual loans, funds or deals with no wider significance). Everything removed is listed, with the reason, in that week's JSON file. | `classify.exclusion`, `summarise.py` |
 | **Categorise** | Scores each story against the five categories in `config/topics.yaml` and assigns the highest-scoring one. Keywords match whole words only (so "CARB" isn't found in "carbonate"), and capitalised keywords match only in capitals (so "us" isn't read as the US). Broad political words only count when the story is also about climate. Each category is capped so none crowds out the others. | `src/radar/classify.py` |
 | **Impact rating** | Flags **High** (adopted, delayed, final rule, court ruling), **Watch** (consultation, exposure draft, guidance) or **FYI**. | `config/topics.yaml → impact_signals` |
 | **De-duplicate** | Collapses the same story reported by several outlets and keeps the most authoritative source. | `classify.dedupe` |
 | **AI summaries** | With an `ANTHROPIC_API_KEY`, Claude writes for every story a 25–45 word summary and a *"why it matters for an emissions/decarbonisation/disclosure team"* note, double-checks the category and impact rating (it may only pick a category that exists), adds a one-line theme for each category, and writes an editor's note for the week. It's told to use only the headline and description it's given and not to add outside facts. Without a key, the feed's own text is used, so it still runs for free. | `src/radar/summarise.py` |
-| **Publish** | Writes `docs/index.html` (GitHub Pages), a page per week, a Markdown digest and a machine-readable JSON file. | `src/radar/render.py` |
+| **Publish** | Writes a Markdown digest and a JSON file per week, then rebuilds `docs/index.html` (GitHub Pages) from every week's data, so the year/week/country dropdowns cover the full archive. A second run in the same week adds to that week instead of replacing it. | `src/radar/render.py` |
 | **Notify** | Posts High-impact and Watch items to Telegram, grouped by category, split to fit Telegram's message-size limit. | `src/radar/notify.py` |
 
 ### Design choices
@@ -72,7 +75,7 @@ Tests: `python -m pytest -q tests`
 
 ## Deploy on GitHub (about 5 minutes)
 
-1. Push this folder to a new **public** repo called `climate-reg-radar`.
+1. Push this folder to a new **public** GitHub repo.
 2. **Settings → Pages:** set Source to *Deploy from a branch*, branch `main`, folder `/docs`.
 3. *(Optional)* **Settings → Secrets and variables → Actions:** add the secret `ANTHROPIC_API_KEY` for AI summaries.
 4. **Actions → Weekly digest → Run workflow** to build the first issue now. After that it runs every Monday.

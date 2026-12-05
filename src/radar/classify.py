@@ -32,6 +32,22 @@ class Classifier:
         sig = config.get("impact_signals", {})
         self.high = [_pattern(w) for w in sig.get("high", [])]
         self.medium = [_pattern(w) for w in sig.get("medium", [])]
+        ex = config.get("exclude", {}) or {}
+        self.exclude = {reason: [re.compile(p, re.IGNORECASE) for p in ex.get(reason, [])]
+                        for reason in ("vendor_marketing", "opinion")}
+        self.exclude_links = [re.compile(p, re.IGNORECASE) for p in ex.get("link_patterns", [])]
+        self.exclude_unless = [_pattern(w) for w in ex.get("unless", [])]
+
+    def exclusion(self, item: Item) -> str | None:
+        """Why this story should be left out (vendor marketing, opinion), or None to keep it."""
+        if any(p.search(item.title) for p in self.exclude_unless):
+            return None
+        for reason, pats in self.exclude.items():
+            if any(p.search(item.title) for p in pats):
+                return reason
+        if any(p.search(item.link) for p in self.exclude_links):
+            return "opinion"
+        return None
 
     @property
     def labels(self) -> dict[str, str]:

@@ -31,6 +31,8 @@ domains:
   - dw.com
   - france24.com
   - lemonde.fr
+  - afp.com
+  - afr.com
 
   # Specialist climate, energy & ESG press
   - carbonbrief.org
@@ -50,6 +52,7 @@ domains:
   - carbon-pulse.com
   - euractiv.com
   - spglobal.com
+  - bnef.com
   - ieefa.org
   - grist.org
   - climatewire.com

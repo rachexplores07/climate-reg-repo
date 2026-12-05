@@ -98,32 +98,128 @@ def test_balance_caps_each_category():
     assert cats.count("reporting_regulation") == 3 and "emissions_accounting" in cats
 
 
+# ---------- quality screen ----------
+
+def test_vendor_marketing_is_excluded():
+    assert clf().exclusion(make("IFS Launches New Solution to Manage Sustainability Data")) == "vendor_marketing"
+    assert clf().exclusion(make("Firm appoints new Chief Sustainability Officer")) == "vendor_marketing"
+    assert clf().exclusion(make("Join our webinar on Scope 3")) == "vendor_marketing"
+
+
+def test_opinion_is_excluded_by_headline_or_link():
+    assert clf().exclusion(make("Opinion: Why carbon markets need scale")) == "opinion"
+    assert clf().exclusion(make("How to scale carbon markets", link="https://x.com/opinion/carbon")) == "opinion"
+
+
+def test_regulator_launches_are_kept():
+    assert clf().exclusion(make("European Commission launches new reporting platform for CSRD")) is None
+    assert clf().exclusion(make("ISSB launches new tool for IFRS S2 preparers")) is None
+
+
+def test_analysis_pieces_are_kept():
+    assert clf().exclusion(make("Analysis: China's emissions fall for sixth quarter")) is None
+
+
 # ---------- end to end ----------
+
+def _site(tmp_path):
+    html = (tmp_path / "docs/index.html").read_text(encoding="utf-8")
+    raw = html.split('id="radar-data">', 1)[1].split("</script>", 1)[0]
+    return html, json.loads(raw)
+
 
 def test_end_to_end_offline(tmp_path):
     shutil.copytree(ROOT / "config", tmp_path / "config")
     fixtures = sample_feeds.write(tmp_path / "fixtures")
     assert main(["--root", str(tmp_path), "--fixtures", str(fixtures), "--no-llm", "--no-notify"]) == 0
 
-    html = (tmp_path / "docs/index.html").read_text(encoding="utf-8")
-    for label in ("Emissions accounting", "Decarbonisation", "Reporting &amp; disclosure",
-                  "Carbon markets &amp; pricing", "National policy &amp; reports"):
-        assert label in html
-    assert "CBAM default values" in html            # Reuters: approved
-    assert "anonymous blog" not in html             # unapproved publisher
-    assert "minister resigns" not in html           # politics without climate
-    assert "recycled packaging" not in html         # off-topic
-    assert "Old story" not in html                  # outside date window
-    assert html.count("ESRS reporting timeline") == 1  # duplicate collapsed
+    html, site = _site(tmp_path)
+    assert "<title>Climate Regulations Radar</title>" in html
+    assert 'id="year"' in html and 'id="week"' in html and 'id="place"' in html
+    assert [c["label"] for c in site["categories"]] == [
+        "Emissions accounting", "Decarbonisation", "Reporting & disclosure",
+        "Carbon markets & pricing", "National policy & reports"]
+    titles = [i["title"] for i in site["items"]]
+    assert any("CBAM default values" in t for t in titles)       # Reuters: approved
+    assert not any("anonymous blog" in t for t in titles)        # unapproved publisher
+    assert not any("minister resigns" in t for t in titles)      # politics without climate
+    assert not any("recycled packaging" in t for t in titles)    # off-topic
+    assert not any("Launches New Solution" in t for t in titles) # vendor marketing
+    assert not any("Old story" in t for t in titles)             # outside date window
+    assert sum("ESRS reporting timeline" in t for t in titles) == 1  # duplicate collapsed
 
-    data = json.loads(next((tmp_path / "docs/data").glob("*.json")).read_text(encoding="utf-8"))
     def cat_of(start):
-        return next(i["category"] for i in data["items"] if i["title"].startswith(start))
+        return next(i["category"] for i in site["items"] if i["title"].startswith(start))
     assert cat_of("Example standard-setter") == "emissions_accounting"
     assert cat_of("Example steelmaker") == "decarbonisation"
     assert cat_of("Example government submits") == "national_policy"
     assert cat_of("EU approves CBAM") == "carbon_markets"
+    assert "EU" in next(i for i in site["items"] if i["title"].startswith("EU approves CBAM"))["places"]
 
-    # second run in the same week: everything already seen
+    week = next(iter(site["weeks"]))
+    data = json.loads((tmp_path / f"docs/data/{week}.json").read_text(encoding="utf-8"))
+    assert any(e["reason"] == "rule:vendor_marketing" for e in data["excluded"])
+
+    # second run in the same week: nothing new, and the week's stories stay (no duplicates)
     assert main(["--root", str(tmp_path), "--fixtures", str(fixtures), "--no-llm", "--no-notify"]) == 0
-    assert "Nothing passed the relevance filter" in (tmp_path / "docs/index.html").read_text(encoding="utf-8")
+    _, site2 = _site(tmp_path)
+    assert sorted(i["title"] for i in site2["items"]) == sorted(titles)
+
+
+def test_page_combines_weeks_for_year_filter(tmp_path):
+    from radar.render import collect_site_data
+    d = tmp_path / "data"; d.mkdir()
+    item = {"title": "t", "link": "https://a", "category": "carbon_markets", "published": "2025-12-01T00:00:00",
+            "jurisdictions": ["EU"], "impact": "high", "summarised_by": "rules"}
+    (d / "2025-W49.json").write_text(json.dumps({"week": "2025-W49", "items": [item]}))
+    (d / "2026-W49.json").write_text(json.dumps({"week": "2026-W49", "items": [item, {"title": "old format"}]}))
+    site = collect_site_data(d, {"carbon_markets": "Carbon markets"})
+    assert sorted(site["weeks"]) == ["2025-W49", "2026-W49"]
+    assert [i["week"] for i in site["items"]] == ["2025-W49", "2026-W49"]  # old-format item skipped
+
+
+def test_ai_screen_removes_opinion_and_routine_company_news(tmp_path, monkeypatch):
+    import sys, types
+
+    class FakeMessages:
+        def create(self, **kw):
+            if kw["tool_choice"]["name"] == "record_summaries":
+                stories = json.loads(kw["messages"][0]["content"].split("Stories:\n", 1)[1])
+                out = [{"id": s["id"], "category": s["suggested_category"], "summary": "AI " + s["title"][:20],
+                        "why_it_matters": "W", "impact": "medium",
+                        "story_type": "opinion" if "CBAM" in s["title"] else
+                                      "routine_company" if "steelmaker" in s["title"] else "regulation_policy"}
+                       for s in stories]
+                data = {"items": out}
+            else:
+                data = {"editor_note": "Note", "category_notes": {}}
+            return types.SimpleNamespace(content=[types.SimpleNamespace(type="tool_use", input=data)])
+
+    monkeypatch.setitem(sys.modules, "anthropic",
+                        types.SimpleNamespace(Anthropic=lambda: types.SimpleNamespace(messages=FakeMessages())))
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test")
+    shutil.copytree(ROOT / "config", tmp_path / "config")
+    fixtures = sample_feeds.write(tmp_path / "fixtures")
+    assert main(["--root", str(tmp_path), "--fixtures", str(fixtures), "--no-notify"]) == 0
+
+    _, site = _site(tmp_path)
+    titles = [i["title"] for i in site["items"]]
+    assert not any("CBAM" in t for t in titles) and not any("steelmaker" in t for t in titles)
+    assert site["items"] and all(i["ai"] for i in site["items"])
+    week = next(iter(site["weeks"]))
+    assert site["weeks"][week]["method"] == "llm"
+    reasons = {e["reason"] for e in json.loads((tmp_path / f"docs/data/{week}.json").read_text())["excluded"]}
+    assert {"ai:opinion", "ai:routine_company", "rule:vendor_marketing"} <= reasons
+
+
+def test_rerun_in_same_week_adds_to_the_week(tmp_path):
+    from radar.render import merge_week
+    f = tmp_path / "w.json"
+    f.write_text(json.dumps({"items": [{"id": "a"}], "method": "llm", "editor_note": "first",
+                             "category_notes": {"x": "1"}, "excluded": []}))
+    merged = merge_week(f, {"items": [{"id": "b"}], "method": "llm", "editor_note": "second",
+                            "category_notes": {"y": "2"}, "excluded": []})
+    assert [i["id"] for i in merged["items"]] == ["b", "a"]
+    assert merged["category_notes"] == {"x": "1", "y": "2"}
+    kept = merge_week(f, {"items": [], "method": "rules", "editor_note": "quiet", "category_notes": {}, "excluded": []})
+    assert kept["editor_note"] == "first" and [i["id"] for i in kept["items"]] == ["a"]

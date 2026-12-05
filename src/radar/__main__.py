@@ -8,18 +8,18 @@ from pathlib import Path
 
 import yaml
 
-from .classify import Classifier, balance, dedupe, rank
+from .classify import Classifier, balance, dedupe
 from .fetch import fetch_all, is_reputable
 from .notify import send_telegram
 from .render import week_id, write_outputs
 from .state import SeenStore
-from .summarise import summarise
+from .summarise import DROP_TYPES, summarise
 
 ROOT = Path(__file__).resolve().parents[2]
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="Build the weekly Climate Reg Radar digest.")
+    ap = argparse.ArgumentParser(description="Build the weekly Climate Regulations Radar digest.")
     ap.add_argument("--days", type=int, default=7, help="look-back window in days (default 7)")
     ap.add_argument("--max-items", type=int, default=40, help="cap on items in the digest")
     ap.add_argument("--per-category", type=int, default=10, help="cap on items per category")
@@ -48,21 +48,38 @@ def main(argv: list[str] | None = None) -> int:
     if rejected:
         log.info("Dropped %d items from publishers not on the approved list: %s",
                  len(raw) - len(reputable), ", ".join(rejected[:25]))
-    relevant = [i for i in map(clf.classify, reputable) if clf.is_relevant(i)]
+    excluded: list = []
+    screened = []
+    for it in reputable:
+        reason = clf.exclusion(it)
+        if reason:
+            it.excluded = f"rule:{reason}"
+            excluded.append(it)
+        else:
+            screened.append(it)
+    relevant = [i for i in map(clf.classify, screened) if clf.is_relevant(i)]
+    excluded = [i for i in excluded if clf.is_relevant(clf.classify(i))]  # only report ones that mattered
     unique = dedupe(relevant)
 
     store = SeenStore(args.root / "data/seen.json")
     fresh = unique if args.ignore_seen else [i for i in unique if i.id not in store]
-    items = balance(fresh, list(labels), args.max_items, args.per_category)
-    log.info("fetched %d → approved publishers %d → relevant %d → unique %d → new %d → kept %d",
-             len(raw), len(reputable), len(relevant), len(unique), len(fresh), len(items))
+    # Send a few extra stories to the AI screen, since some will be removed.
+    candidates = balance(fresh, list(labels), int(args.max_items * 1.5), args.per_category + 4)
 
-    note, cat_notes, method = summarise(items, labels, descriptions, use_llm=not args.no_llm)
-    items = rank(items)  # impact may have been refined by the AI
+    note, cat_notes, method = summarise(candidates, labels, descriptions, use_llm=not args.no_llm)
+    for it in candidates:
+        if it.story_type in DROP_TYPES:
+            it.excluded = f"ai:{it.story_type}"
+            excluded.append(it)
+    items = balance([i for i in candidates if not i.excluded], list(labels), args.max_items, args.per_category)
+    log.info("fetched %d → approved publishers %d → relevant %d → unique %d → new %d → screened %d → kept %d",
+             len(raw), len(reputable), len(relevant), len(unique), len(fresh), len(candidates), len(items))
+    for it in excluded:
+        log.info("Excluded (%s): %s — %s", it.excluded, it.title, it.publisher)
 
     week = week_id(now)
-    paths = write_outputs(args.root, week, note, cat_notes, items, labels, method, now)
-    for it in items:
+    paths = write_outputs(args.root, week, note, cat_notes, items, labels, method, now, excluded)
+    for it in items + [i for i in candidates if i.excluded]:
         store.add(it.id, now)
     store.save(now)
     for k, p in paths.items():

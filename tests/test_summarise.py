@@ -1,7 +1,8 @@
-import json
 import sys
 import types
 from datetime import datetime, timezone
+
+import pytest
 
 from radar import summarise
 from radar.models import Item
@@ -15,60 +16,99 @@ def _item(title, category="emissions_accounting"):
                 published=datetime.now(timezone.utc), description="desc text", category=category)
 
 
-def _fake_client(replies, seen_prompts):
+def tool_reply(data):
+    return types.SimpleNamespace(content=[types.SimpleNamespace(type="tool_use", name="t", input=data)])
+
+
+def text_reply(text):
+    return types.SimpleNamespace(content=[types.SimpleNamespace(type="text", text=text)])
+
+
+def install_fake(monkeypatch, replies, calls=None):
     class FakeMessages:
         def create(self, **kw):
-            seen_prompts.append(kw["messages"][0]["content"])
-            block = types.SimpleNamespace(type="text", text="```json\n" + json.dumps(replies.pop(0)) + "\n```")
-            return types.SimpleNamespace(content=[block])
-    return types.SimpleNamespace(Anthropic=lambda: types.SimpleNamespace(messages=FakeMessages()))
-
-
-def test_ai_summaries_categories_and_notes(monkeypatch):
-    a, b = _item("Scope 3 factors"), _item("Steel PPA")
-    replies = [
-        {"items": [
-            {"id": a.id, "category": "emissions_accounting", "summary": "S1", "why_it_matters": "W1", "impact": "medium"},
-            {"id": b.id, "category": "decarbonisation", "summary": "S2", "why_it_matters": "W2", "impact": "low"},
-        ]},
-        {"editor_note": "Big week.", "category_notes": {"emissions_accounting": "Factors.",
-                                                        "decarbonisation": "Steel.", "made_up": "x"}},
-    ]
-    prompts = []
-    monkeypatch.setitem(sys.modules, "anthropic", _fake_client(replies, prompts))
+            if calls is not None:
+                calls.append(kw)
+            r = replies.pop(0)
+            if isinstance(r, Exception):
+                raise r
+            return r
+    fake = types.SimpleNamespace(Anthropic=lambda: types.SimpleNamespace(messages=FakeMessages()))
+    monkeypatch.setitem(sys.modules, "anthropic", fake)
     monkeypatch.setenv("ANTHROPIC_API_KEY", "test")
+
+
+def test_ai_summaries_via_tool(monkeypatch):
+    a, b = _item("Scope 3 factors"), _item("Steel PPA")
+    calls = []
+    install_fake(monkeypatch, [
+        tool_reply({"items": [
+            {"id": a.id, "category": "emissions_accounting", "summary": "S1", "why_it_matters": "W1", "impact": "medium"},
+            {"id": b.id, "category": "decarbonisation", "summary": "S2", "why_it_matters": "W2", "impact": "low"}]}),
+        tool_reply({"editor_note": "Big week.", "category_notes": {
+            "emissions_accounting": "Factors.", "decarbonisation": "Steel.", "made_up": "x"}}),
+    ], calls)
 
     note, notes, method = summarise.summarise([a, b], LABELS, DESCS, use_llm=True)
     assert (note, method) == ("Big week.", "llm")
     assert notes == {"emissions_accounting": "Factors.", "decarbonisation": "Steel."}  # unknown key dropped
     assert (a.summary, a.why_it_matters, a.impact) == ("S1", "W1", "medium")
     assert b.category == "decarbonisation" and b.ai_summary  # model moved it
-    assert "how emissions are measured" in prompts[0]  # category definitions sent to the model
+    assert calls[0]["tool_choice"] == {"type": "tool", "name": "record_summaries"}  # structured output forced
+    assert "how emissions are measured" in calls[0]["messages"][0]["content"]
+
+
+def test_text_reply_with_preamble_still_parses(monkeypatch):
+    # what happened on the first live run: prose before the JSON
+    a = _item("x")
+    install_fake(monkeypatch, [
+        text_reply('Here are the summaries:\n{"items": [{"id": "%s", "category": "emissions_accounting", '
+                   '"summary": "S", "why_it_matters": "W", "impact": "low"}]}\nHope this helps!' % a.id),
+        text_reply('```json\n{"editor_note": "N", "category_notes": {}}\n```'),
+    ])
+    note, _, method = summarise.summarise([a], LABELS, DESCS, use_llm=True)
+    assert method == "llm" and a.summary == "S" and note == "N"
+
+
+def test_one_failed_batch_keeps_the_rest(monkeypatch):
+    monkeypatch.setattr(summarise, "BATCH", 1)
+    a, b = _item("a"), _item("b")
+    install_fake(monkeypatch, [
+        RuntimeError("timeout"),
+        tool_reply({"items": [{"id": b.id, "category": "emissions_accounting", "summary": "S",
+                               "why_it_matters": "W", "impact": "low"}]}),
+        RuntimeError("notes failed too"),
+    ])
+    note, notes, method = summarise.summarise([a, b], LABELS, DESCS, use_llm=True)
+    assert method == "llm"
+    assert not a.ai_summary and a.summary == "desc text"
+    assert b.ai_summary and b.summary == "S"
+    assert "relevant updates" in note and notes == {}  # rule-based note when the notes call fails
 
 
 def test_invalid_category_from_model_is_ignored(monkeypatch):
     a = _item("x")
-    replies = [{"items": [{"id": a.id, "category": "sport", "summary": "S", "why_it_matters": "W", "impact": "low"}]},
-               {"editor_note": "n", "category_notes": {}}]
-    monkeypatch.setitem(sys.modules, "anthropic", _fake_client(replies, []))
-    monkeypatch.setenv("ANTHROPIC_API_KEY", "test")
+    install_fake(monkeypatch, [
+        tool_reply({"items": [{"id": a.id, "category": "sport", "summary": "S", "why_it_matters": "W", "impact": "low"}]}),
+        tool_reply({"editor_note": "n", "category_notes": {}}),
+    ])
     summarise.summarise([a], LABELS, DESCS, use_llm=True)
     assert a.category == "emissions_accounting"
 
 
-def test_falls_back_to_rules_when_ai_errors(monkeypatch):
-    class Boom:
-        def Anthropic(self):
-            raise RuntimeError("network down")
-
-    monkeypatch.setitem(sys.modules, "anthropic", Boom())
-    monkeypatch.setenv("ANTHROPIC_API_KEY", "test")
+def test_total_failure_is_reported_as_llm_failed(monkeypatch):
+    install_fake(monkeypatch, [text_reply("Sorry, I can't help with that.")])
     it = _item("update")
-    note, notes, method = summarise.summarise([it], LABELS, DESCS, use_llm=True)
-    assert method == "rules" and it.summary == "desc text" and not it.ai_summary
+    _, _, method = summarise.summarise([it], LABELS, DESCS, use_llm=True)
+    assert method == "llm_failed" and it.summary == "desc text" and not it.ai_summary
 
 
 def test_no_key_means_no_ai(monkeypatch):
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     _, _, method = summarise.summarise([_item("x")], LABELS, DESCS, use_llm=True)
     assert method == "rules"
+
+
+def test_json_extraction_errors_clearly():
+    with pytest.raises(ValueError, match="no JSON object"):
+        summarise._json("no data here")

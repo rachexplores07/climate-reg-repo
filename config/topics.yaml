@@ -79,6 +79,29 @@ jurisdictions:
   Asia-Pacific: [Singapore, Indonesia, Korea, Thailand, Vietnam, Malaysia, Philippines, "Hong Kong", "New Zealand"]
   Global: [ISSB, "IFRS S2", "GHG Protocol", SBTi, UNFCCC, IPCC, COP31, COP30, "Article 6", IEA]
 
+# Stories to leave out even when they match a category. Patterns are regular expressions,
+# matched case-insensitively against the headline (and `link_patterns` against the URL).
+# When an AI key is set, Claude also screens every story (see summarise.py), which catches
+# cases these simple patterns miss.
+exclude:
+  vendor_marketing:
+    - '\b(launch(es|ed)?|unveil(s|ed)?|introduc(es|ed)|debuts?|rolls? out)\b.{0,50}\b(solution|platform|software|tool|app|product|module|dashboard|offering|suite|feature)s?\b'
+    - '\bwebinars?\b'
+    - '\bsponsored\b'
+    - '\bpartner content\b'
+    - '\b(PRNewswire|Business Wire|GlobeNewswire|press release)\b'
+    - '\b(appoints|appointed|hires|names)\b.{0,40}\b(CEO|chief|head|director|president|officer)\b'
+    - '\bwins?\b.{0,40}\bawards?\b'
+  opinion:
+    - '^(opinion|comment|commentary|op-ed|viewpoint|column|guest post|podcast|sponsored)\s*[:|–—-]'
+    - '\bop-ed\b'
+  link_patterns:
+    - '/(opinion|opinions|commentary|op-ed|voices|guest-post|podcasts?|sponsored|partner-content|press-releases?)/'
+  # A headline mentioning one of these is never excluded by the patterns above
+  # (so "Commission launches reporting platform" stays in).
+  unless: [Commission, EFRAG, ISSB, IFRS, "GHG Protocol", SBTi, SEC, EPA, CARB, regulator, government,
+           ministry, minister, agency, parliament, Congress, UNFCCC, IPCC, IEA, "central bank"]
+
 # Words that suggest a real change rather than commentary.
 impact_signals:
   high: [adopts, adopted, finalises, finalizes, "final rule", mandatory, "enters into force", "effective date",

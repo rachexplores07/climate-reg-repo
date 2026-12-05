@@ -30,6 +30,8 @@ class Item:
     summary: str = ""
     why_it_matters: str = ""
     summarised_by: str = "rules"  # "rules" or the model name
+    story_type: str = ""          # set by the AI screen, e.g. "regulation_policy", "opinion"
+    excluded: str = ""            # reason the story was left out, if it was
 
     @property
     def id(self) -> str:
