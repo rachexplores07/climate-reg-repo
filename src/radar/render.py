@@ -353,7 +353,7 @@ render();
 """
 
 
-TABS = [("index.html", "Weekly briefing"), ("explainers.html", "Explainers")]
+TABS = [("index.html", "Weekly briefing"), ("explainers.html", "Carbon Concepts 101")]
 
 
 def site_tabs(active: str) -> str:
@@ -410,7 +410,7 @@ and may move it up or down. Ratings are a guide for triage, not legal advice.</p
 <noscript><p>This page needs JavaScript. Weekly digests are also available as Markdown in the repository's <code>digests/</code> folder.</p></noscript>
 <footer><p>How it works: stories are gathered from specialist climate outlets and approved publishers, screened for marketing and opinion,
 sorted into categories, de-duplicated and summarised by Claude. Every headline links to the original publisher.</p>
-<p>New to a term? The <a href="explainers.html">Explainers</a> page covers the core ideas in plain language.</p>
+<p>New to a term? <a href="explainers.html">Carbon Concepts 101</a> explains the core ideas in plain language, with diagrams.</p>
 <p>Not legal advice. Always check the primary source before acting on it.</p></footer>
 </div><script type="application/json" id="radar-data">{data}</script><script>{JS}</script></body></html>"""
 

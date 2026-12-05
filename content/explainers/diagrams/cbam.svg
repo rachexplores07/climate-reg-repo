@@ -1,0 +1,18 @@
+<svg viewBox="0 0 600 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dg-cb-t">
+<title id="dg-cb-t">Goods made outside the EU cross the border. The EU importer buys CBAM certificates for the embedded emissions at the EU carbon price, minus any carbon price already paid abroad.</title>
+<defs><marker id="dg-cb-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="f-ink"/></marker></defs>
+<g transform="translate(30 34)"><path d="M0 70V30L30 46V30L60 46V30L90 46V0H110V70Z" class="f-c3"/><circle cx="100" cy="-10" r="7" class="f-soft"/></g>
+<text x="85" y="128" class="b mid">Factory abroad</text><text x="85" y="150" class="sm m mid">steel, cement…</text>
+<path d="M300 8V176" class="s-ink dash thick"/><text x="308" y="24" class="sm b">EU border</text>
+<path d="M150 86H456" class="s-ink thick" marker-end="url(#dg-cb-a)"/>
+<rect x="190" y="66" width="76" height="40" rx="3" class="f-soft s-ink"/><text x="228" y="91" class="sm mid b">goods</text>
+<text x="228" y="140" class="sm m mid">with embedded</text><text x="228" y="160" class="sm m mid">emissions</text>
+<rect x="462" y="52" width="138" height="70" rx="6" class="f-acc"/><text x="531" y="82" class="b mid w">EU importer</text><text x="531" y="106" class="sm mid w">pays CBAM</text>
+<text x="0" y="210" class="b">What the importer pays</text>
+<rect x="0" y="226" width="164" height="62" rx="6" class="f-soft"/><text x="82" y="252" class="sm mid b">Embedded</text><text x="82" y="274" class="sm mid">tonnes of CO2e</text>
+<text x="180" y="264" class="b mid">×</text>
+<rect x="196" y="226" width="164" height="62" rx="6" class="f-soft"/><text x="278" y="252" class="sm mid b">EU carbon price</text><text x="278" y="274" class="sm mid">per tonne (ETS)</text>
+<text x="376" y="264" class="b mid">−</text>
+<rect x="392" y="226" width="208" height="62" rx="6" class="f-soft"/><text x="496" y="252" class="sm mid b">Carbon price</text><text x="496" y="274" class="sm mid">already paid abroad</text>
+<text x="300" y="320" class="sm m mid">= the CBAM certificates to buy each year</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dg-tax-t">
+<title id="dg-tax-t">A carbon tax fixes the price and leaves emissions uncertain. Emissions trading fixes the emissions and lets the price move.</title>
+<text x="0" y="22" class="b">Carbon tax</text><text x="0" y="44" class="sm m">price fixed, emissions uncertain</text>
+<path d="M0 250H270M0 70V250" class="s-ink"/>
+<path d="M0 120L270 120" class="s-high thick"/><text x="270" y="110" class="sm hit b end">price</text>
+<path d="M0 170L270 140L270 236Z" class="f-soft"/><path d="M0 170L270 188" class="s-acc thick dash"/>
+<text x="266" y="226" class="sm act b end">emissions: a range</text>
+<text x="135" y="274" class="sm m mid">time</text>
+<text x="330" y="22" class="b">Emissions trading</text><text x="330" y="44" class="sm m">emissions capped, price moves</text>
+<path d="M330 250H600M330 70V250" class="s-ink"/>
+<path d="M330 150C370 100 400 150 430 120S490 90 510 130S570 100 600 88" class="s-high thick" fill="none"/><text x="600" y="78" class="sm hit b end">price</text>
+<path d="M330 170L600 220" class="s-acc thick"/><text x="596" y="240" class="sm act b end">emissions: the cap</text>
+<text x="465" y="274" class="sm m mid">time</text>
+<text x="300" y="296" class="sm m mid">Both put a price on each tonne of CO2e</text>
+</svg>

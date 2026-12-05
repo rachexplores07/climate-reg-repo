@@ -1,0 +1,25 @@
+# The "big picture" strip at the top of the Carbon Concepts 101 page.
+# icon: one of measure, price, border, credit.   links: explainer file names.
+title: The big picture
+intro: Most climate rules for companies follow the same four steps. Pick a step to read the guide.
+steps:
+  - title: Measure
+    question: How much does a company emit?
+    answer: Count emissions in three scopes, from your own chimneys to your suppliers and customers.
+    icon: measure
+    links: [scope-emissions]
+  - title: Put a price on it
+    question: Who pays for the pollution?
+    answer: Governments charge per tonne, by capping and trading allowances or by a tax.
+    icon: price
+    links: [ets, carbon-tax]
+  - title: Check the border
+    question: What about goods made abroad?
+    answer: Imports pay the same carbon price, so production doesn't just move overseas.
+    icon: border
+    links: [cbam]
+  - title: Balance what's left
+    question: What about emissions that are hard to cut?
+    answer: Companies can buy credits from projects that cut or remove CO2, after cutting their own.
+    icon: credit
+    links: [carbon-offsets]

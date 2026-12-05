@@ -1,4 +1,4 @@
-name: Explainers page
+name: Carbon Concepts 101 page
 
 # Rebuilds docs/explainers.html (and the briefing page's tabs) as soon as an explainer
 # is added or edited, without waiting for Monday's digest. No feeds are fetched.

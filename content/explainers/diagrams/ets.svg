@@ -1,0 +1,20 @@
+<svg viewBox="0 0 600 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dg-ets-t">
+<title id="dg-ets-t">The government lowers the cap each year, and firms trade allowances: the firm that cuts cheaply sells its spare allowances to a firm that finds cuts costly.</title>
+<defs><marker id="dg-ets-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="f-ink"/></marker></defs>
+<text x="0" y="22" class="b">1. Government sets a cap</text>
+<g class="f-acc"><rect x="10" y="70" width="38" height="200" rx="2"/><rect x="62" y="95" width="38" height="175" rx="2"/><rect x="114" y="120" width="38" height="150" rx="2"/><rect x="166" y="145" width="38" height="125" rx="2"/><rect x="218" y="170" width="38" height="100" rx="2"/></g>
+<path d="M4 62L262 162" class="s-high thick dash"/>
+<text x="70" y="62" class="sm hit b">cap falls each year</text>
+<path d="M0 270H266" class="s-ink"/>
+<text x="29" y="292" class="sm m mid">Yr 1</text><text x="237" y="292" class="sm m mid">Yr 5</text>
+<text x="133" y="318" class="sm m mid">allowances issued</text>
+<text x="310" y="22" class="b">2. Firms trade allowances</text>
+<rect x="310" y="104" width="124" height="84" rx="6" class="f-soft s-ink"/><text x="372" y="138" class="b mid">Firm A</text><text x="372" y="162" class="sm m mid">cuts cheaply</text>
+<rect x="476" y="104" width="124" height="84" rx="6" class="f-soft s-ink"/><text x="538" y="138" class="b mid">Firm B</text><text x="538" y="162" class="sm m mid">cuts are costly</text>
+<path d="M372 98C390 40 520 40 538 92" class="s-acc thick" fill="none" marker-end="url(#dg-ets-a)"/>
+<g class="f-acc"><rect x="430" y="40" width="14" height="14" rx="2"/><rect x="448" y="40" width="14" height="14" rx="2"/><rect x="466" y="40" width="14" height="14" rx="2"/></g>
+<text x="455" y="88" class="sm mid b">spare allowances</text>
+<path d="M538 196C520 246 390 246 372 202" class="s-ink thick" fill="none" marker-end="url(#dg-ets-a)"/>
+<text x="455" y="266" class="sm mid">pays the market price</text>
+<rect x="318" y="290" width="14" height="14" rx="2" class="f-acc"/><text x="340" y="302" class="sm m">1 allowance = 1 tonne of CO2e</text>
+</svg>

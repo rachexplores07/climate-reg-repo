@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_starter_explainers_load_in_order():
     found = load(ROOT / "content/explainers")
     slugs = [e.slug for e in found]
-    assert slugs[:5] == ["ets", "carbon-tax", "cbam", "scope-emissions", "carbon-offsets"]
+    assert slugs[:5] == ["scope-emissions", "ets", "carbon-tax", "cbam", "carbon-offsets"]
     known = set(slugs)
     for e in found:
         assert e.title and e.short and e.body
@@ -38,3 +38,23 @@ def test_page_written_and_tabs_mark_current_page(tmp_path):
     assert 'href="explainers.html" aria-current="page"' in html
     assert 'href="index.html" aria-current' in site_tabs("index.html")
     assert "No explainers yet" in page_html([])
+
+
+def test_diagrams_and_big_picture_are_inlined():
+    from radar.explainers import load_overview
+    folder = ROOT / "content/explainers"
+    found = load(folder)
+    assert all(e.diagram.startswith("<svg") and e.figure for e in found), "every starter guide has a diagram"
+    html = page_html(found, load_overview(folder))
+    assert html.count('<figure class="ex-fig"><svg class="dg"') == len(found)
+    assert html.count('class="step"') == 4 and "<script" not in html
+    for e in found:
+        assert f'href="#{e.slug}"' in html  # every guide is reachable from the big picture
+
+
+def test_svg_scripts_are_stripped(tmp_path):
+    d = tmp_path / "content/explainers/diagrams"; d.mkdir(parents=True)
+    (d.parent / "x.md").write_text("---\ntitle: X\n---\nBody")
+    (d / "x.svg").write_text('<?xml version="1.0"?><svg onload="alert(1)"><script>alert(2)</script><rect/></svg>')
+    html = write_explainers(tmp_path).read_text()
+    assert "alert" not in html and '<svg class="dg"' in html
