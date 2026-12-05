@@ -5,7 +5,7 @@ CSRD/ESRS, ISSB (IFRS S1/S2), California SB 253/261, SBTi, the GHG Protocol, CBA
 
 It runs on GitHub Actions every Monday. It reads trade-press and standards feeds, keeps only what matters to an emissions accounting or decarbonisation team, removes duplicate stories, rates each item's impact and publishes a filterable web page.
 
-> 🔗 **Live digest:** `https://<your-username>.github.io/climate-reg-radar/`
+> 🔗 **Live digest:** `https://rachexplores07.github.io/climate-reg-repo/`
 
 ![Screenshot of the digest page (sample data)](assets/screenshot.png)
 <sub>Screenshot rendered from the test fixtures, so the headlines are placeholders.</sub>
