@@ -47,7 +47,7 @@ In sustainability consulting, a lot of time goes into keeping up with fast-movin
 | **Impact rating** | Flags **High** (adopted, delayed, final rule, court ruling), **Watch** (consultation, exposure draft, guidance) or **FYI**. | `config/topics.yaml → impact_signals` |
 | **De-duplicate** | Collapses the same story reported by several outlets and keeps the most authoritative source. | `classify.dedupe` |
 | **AI summaries** | With an `ANTHROPIC_API_KEY`, Claude writes for every story a 25–45 word summary and a *"why it matters for an emissions/decarbonisation/disclosure team"* note, double-checks the category and impact rating (it may only pick a category that exists), adds a one-line theme for each category, and writes an editor's note for the week. It's told to use only the headline and description it's given and not to add outside facts. Without a key, the feed's own text is used, so it still runs for free. | `src/radar/summarise.py` |
-| **Publish** | Writes a Markdown digest and a JSON file per week, then rebuilds `docs/index.html` (GitHub Pages) from every week's data, so the year/week/country dropdowns cover the full archive. A second run in the same week adds to that week instead of replacing it. | `src/radar/render.py` |
+| **Publish** | Writes a Markdown digest and a JSON file per week, then rebuilds `docs/index.html` (GitHub Pages) from every week's data, so the year/week/country dropdowns cover the full archive. A second run in the same week adds to that week instead of replacing it. It also rebuilds the Carbon Concepts 101 tab from `content/explainers/`. | `src/radar/render.py`, `src/radar/explainers.py` |
 | **Notify** | Posts High-impact and Watch items to Telegram, grouped by category, split to fit Telegram's message-size limit. | `src/radar/notify.py` |
 
 ### Design choices
@@ -97,6 +97,40 @@ If the secrets aren't set, the Telegram step is skipped. If sending fails, the r
 - **Approved publishers:** add or remove domains in `config/publishers.yaml`.
 - **Categories:** edit keywords, or add a new category block, in `config/topics.yaml`. The AI picks up new categories automatically from their `label` and `description`.
 - **Schedule:** edit the `cron` line in `.github/workflows/weekly-digest.yml`.
+- **Carbon Concepts 101:** each plain-language guide on that tab is one Markdown file in `content/explainers/`, with an optional diagram (see below).
+
+### Add or edit a Carbon Concepts 101 guide
+
+The site has two tabs: **Weekly briefing** (`docs/index.html`) and **Carbon Concepts 101** (`docs/explainers.html`). To add a guide,
+create a file such as `content/explainers/net-zero.md` (the file name becomes its link, `explainers.html#net-zero`):
+
+```markdown
+---
+title: Net zero
+short: One sentence that answers the question on its own.
+group: Targets                    # small label above the title (optional)
+order: 60                         # lower numbers come first (optional)
+facts:                            # "At a glance" rows (optional)
+  - [Set by, Companies and governments]
+  - [Example, "UK: net zero by 2050"]   # quote text that contains a colon
+related: [carbon-offsets, scope-emissions]   # other explainers, by file name (optional)
+sources:                          # further reading (optional)
+  - [Net Zero Tracker, https://zerotracker.net/]
+figure: Caption under the diagram (optional)
+---
+## How it works
+
+Plain paragraphs, `## ` subheadings, `- ` or `1. ` lists, **bold**, *italic* and [links](https://example.org).
+```
+
+To add a diagram, save an SVG as `content/explainers/diagrams/net-zero.svg` (same name as the guide). It is placed
+under the guide's one-line answer and can use the page's colours through classes such as `f-acc` and `s-ink`: copy
+one of the starter diagrams as a template so it also works in dark mode. The four-step "big picture" strip at the top
+of the page is set in `content/explainers/_overview.yaml`; add the new guide's file name to a step's `links`.
+
+You can do all of this straight in GitHub's web editor. When the change reaches `main`, the *Carbon Concepts 101 page* workflow
+rebuilds the page within a minute or two (the weekly digest also rebuilds it). Files whose name starts with `_` are
+treated as drafts and left out. To preview locally: `PYTHONPATH=src python -m radar.explainers && open docs/explainers.html`.
 
 ## Roadmap
 
@@ -107,7 +141,7 @@ If the secrets aren't set, the Telegram step is skipped. If sending fails, the r
 - [ ] Add official sources directly (EUR-Lex, CARB rulemaking pages) through page-change detection
 - [ ] Email newsletter version of the weekly digest
 - [ ] Live tracker of carbon tax and ETS prices, using the World Bank Carbon Pricing Dashboard
-- [ ] An explainer section on carbon policy concepts in plain language
+- [x] An explainer section on carbon policy concepts in plain language
 
 ---
 

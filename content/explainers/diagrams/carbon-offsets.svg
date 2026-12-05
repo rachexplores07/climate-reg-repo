@@ -1,0 +1,18 @@
+<svg viewBox="0 0 600 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dg-off-t">
+<title id="dg-off-t">A project cuts or removes CO2, a standard checks it, one credit is issued per tonne, and the buyer retires it. A good credit is additional, permanent and counted once.</title>
+<defs><marker id="dg-off-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="f-ink"/></marker></defs>
+<g transform="translate(75 64)"><circle r="40" class="f-soft"/><path d="M0 26V4M0 4L-16 4L0 -24L16 4Z" class="f-c5 s-c5"/></g>
+<g transform="translate(225 64)"><circle r="40" class="f-soft"/><path d="M-14 -20H14V8L0 22L-14 8Z" class="f-c1"/><path d="M-7 -2L-1 5L9 -9" class="s-white thick" fill="none"/></g>
+<g transform="translate(375 64)"><circle r="40" class="f-soft"/><rect x="-20" y="-14" width="40" height="28" rx="3" class="f-acc"/><text y="6" class="sm b mid w">1 t</text></g>
+<g transform="translate(525 64)"><circle r="40" class="f-soft"/><rect x="-20" y="-14" width="40" height="28" rx="3" class="f-acc op"/><path d="M-24 18L24 -18" class="s-high thick"/></g>
+<path d="M119 64H181" class="s-ink" marker-end="url(#dg-off-a)"/><path d="M269 64H331" class="s-ink" marker-end="url(#dg-off-a)"/><path d="M419 64H481" class="s-ink" marker-end="url(#dg-off-a)"/>
+<text x="75" y="130" class="sm mid b">Project cuts or</text><text x="75" y="148" class="sm mid b">removes CO2</text>
+<text x="225" y="130" class="sm mid b">A standard</text><text x="225" y="148" class="sm mid b">checks it</text>
+<text x="375" y="130" class="sm mid b">1 credit per</text><text x="375" y="148" class="sm mid b">tonne issued</text>
+<text x="525" y="130" class="sm mid b">Buyer retires it</text><text x="525" y="148" class="sm mid b">to make a claim</text>
+<text x="0" y="200" class="b">What makes a good credit</text>
+<rect x="0" y="216" width="190" height="76" rx="6" class="f-soft"/><text x="16" y="246" class="b">✓ Additional</text><text x="16" y="272" class="sm m">wouldn't happen anyway</text>
+<rect x="205" y="216" width="190" height="76" rx="6" class="f-soft"/><text x="221" y="246" class="b">✓ Permanent</text><text x="221" y="272" class="sm m">the carbon stays stored</text>
+<rect x="410" y="216" width="190" height="76" rx="6" class="f-soft"/><text x="426" y="246" class="b">✓ Counted once</text><text x="426" y="272" class="sm m">no double claims</text>
+<text x="300" y="322" class="sm m mid">Credits come after a company cuts its own emissions, not instead</text>
+</svg>
