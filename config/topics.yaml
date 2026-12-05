@@ -1,0 +1,55 @@
+# Topic taxonomy used to classify and score each item.
+# Every keyword match adds its topic's weight to the item's score.
+# Matching is case-insensitive and on whole words or phrases.
+# Items whose total score is below `min_score` are dropped as off-topic.
+
+min_score: 3
+
+topics:
+  eu_reporting:
+    label: EU reporting (CSRD / ESRS)
+    jurisdiction: EU
+    weight: 3
+    keywords: [CSRD, ESRS, EFRAG, VSME, "sustainability omnibus", "omnibus", "double materiality", CSDDD, "EU taxonomy", SFDR]
+
+  issb:
+    label: ISSB / IFRS S1 & S2
+    jurisdiction: Global
+    weight: 3
+    keywords: [ISSB, "IFRS S1", "IFRS S2", "IFRS Sustainability", SASB, TCFD, TNFD]
+
+  us_disclosure:
+    label: US climate disclosure
+    jurisdiction: US
+    weight: 3
+    keywords: ["SB 253", "SB 261", CARB, "California Air Resources Board", "climate disclosure rule", "SEC climate"]
+
+  ghg_methodology:
+    label: GHG accounting methodology
+    jurisdiction: Global
+    weight: 3
+    keywords: ["GHG Protocol", "Scope 1", "Scope 2", "Scope 3", "emission factor", "emission factors", "market-based", "location-based", "PCAF", "ISO 14064", "carbon accounting", "emissions accounting"]
+
+  targets:
+    label: Targets & transition plans
+    jurisdiction: Global
+    weight: 2
+    keywords: [SBTi, "Science Based Targets", "net-zero standard", "transition plan", "transition plans", "net zero", "net-zero"]
+
+  carbon_markets:
+    label: Carbon pricing & markets
+    jurisdiction: Global
+    weight: 2
+    keywords: [CBAM, "EU ETS", "carbon border", "carbon credit", "carbon credits", "carbon removal", ICVCM, VCMI, "Article 6", "carbon price"]
+
+  assurance:
+    label: Assurance & audit
+    jurisdiction: Global
+    weight: 2
+    keywords: [assurance, ISSA, "ISSA 5000", "limited assurance", "reasonable assurance", auditor]
+
+# Words that suggest a real regulatory change rather than commentary.
+# They raise an item's "impact" rating, not its relevance score.
+impact_signals:
+  high: [adopts, adopted, finalises, finalizes, final rule, mandatory, enters into force, "effective date", delays, delay, postpones, withdraws, approves, approved, "comes into force", court, injunction, ruling]
+  medium: [consultation, "exposure draft", proposes, proposal, draft, "comment period", "call for input", guidance, consults]

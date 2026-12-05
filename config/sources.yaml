@@ -1,0 +1,54 @@
+# Feeds the monitor reads each run.
+# type: rss          -> any RSS/Atom URL
+# type: google_news  -> a Google News search; `query` uses Google News syntax
+#
+# `trust` is used when ranking: primary/standard-setter sources outrank general news.
+#   1 = official body or specialist standards coverage
+#   2 = specialist trade press
+#   3 = general news aggregation
+
+sources:
+  - name: ESG Today
+    type: rss
+    url: https://www.esgtoday.com/feed/
+    trust: 2
+
+  - name: XBRL International – ISSB
+    type: rss
+    url: https://www.xbrl.org/tag/issb/feed/
+    trust: 1
+
+  - name: XBRL International – EFRAG
+    type: rss
+    url: https://www.xbrl.org/tag/efrag/feed/
+    trust: 1
+
+  - name: XBRL International – CSRD
+    type: rss
+    url: https://www.xbrl.org/tag/csrd/feed/
+    trust: 1
+
+  - name: News – EU reporting (CSRD/ESRS/Omnibus)
+    type: google_news
+    query: '(CSRD OR ESRS OR "sustainability omnibus" OR EFRAG)'
+    trust: 3
+
+  - name: News – ISSB adoption
+    type: google_news
+    query: '(ISSB OR "IFRS S2" OR "IFRS S1") sustainability'
+    trust: 3
+
+  - name: News – US climate disclosure
+    type: google_news
+    query: '("SB 253" OR "SB 261" OR CARB) climate disclosure'
+    trust: 3
+
+  - name: News – SBTi & GHG Protocol
+    type: google_news
+    query: '("Science Based Targets" OR SBTi OR "GHG Protocol")'
+    trust: 3
+
+  - name: News – Carbon pricing & CBAM
+    type: google_news
+    query: '(CBAM OR "EU ETS" OR "carbon border")'
+    trust: 3
