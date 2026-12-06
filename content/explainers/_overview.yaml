@@ -1,25 +1,68 @@
-# The "big picture" strip at the top of the Carbon Concepts 101 page.
-# icon: one of measure, price, border, credit.   links: explainer file names.
-title: The big picture
-intro: Most climate rules for companies follow the same four steps. Pick a step to read the guide.
-steps:
-  - title: Measure
-    question: How much does a company emit?
-    answer: Count emissions in three scopes, from your own chimneys to your suppliers and customers.
-    icon: measure
-    links: [scope-emissions]
-  - title: Put a price on it
-    question: Who pays for the pollution?
-    answer: Governments charge per tonne, by capping and trading allowances or by a tax.
-    icon: price
-    links: [ets, carbon-tax]
-  - title: Check the border
-    question: What about goods made abroad?
-    answer: Imports pay the same carbon price, so production doesn't just move overseas.
-    icon: border
-    links: [cbam]
-  - title: Balance what's left
-    question: What about emissions that are hard to cut?
-    answer: Companies can buy credits from projects that cut or remove CO2, after cutting their own.
-    icon: credit
-    links: [carbon-offsets]
+# The step strips on the Carbon Concepts 101 page. Each strip is followed on the page by the
+# guides its steps link to (in each guide's `order`); guides no strip links to come last.
+# icon: one of measure, report, target, price, border, credit, science, talks, deal, money, goals.
+# links: explainer file names.
+strips:
+  - id: big
+    title: "The big picture: how climate rules reach a company"
+    intro: Most climate rules for companies follow the same six steps. Pick a step to read the guide.
+    steps:
+      - title: Measure
+        question: How much does a company emit?
+        answer: Count every greenhouse gas in one unit, CO2e, sorted into three scopes.
+        icon: measure
+        links: [co2e, scope-emissions]
+      - title: Report
+        question: Who sees the numbers?
+        answer: Disclosure laws make companies publish emissions, risks and plans.
+        icon: report
+        links: [climate-disclosure]
+      - title: Set a target
+        question: How far and how fast?
+        answer: Cut in line with 1.5°C, reaching net zero by 2050 at the latest.
+        icon: target
+        links: [net-zero, sbti]
+      - title: Put a price on it
+        question: Who pays for the pollution?
+        answer: Governments charge per tonne, by capping and trading allowances or by a tax.
+        icon: price
+        links: [ets, carbon-tax]
+      - title: Check the border
+        question: What about goods made abroad?
+        answer: Imports pay the same carbon price, so production doesn't just move overseas.
+        icon: border
+        links: [cbam]
+      - title: Balance what's left
+        question: What about emissions that are hard to cut?
+        answer: Credits from projects that cut or remove CO2, after cutting your own.
+        icon: credit
+        links: [carbon-offsets]
+  - id: global
+    title: "The global rules: how countries agree what to do"
+    intro: The company rules above come from science and a UN process that every country takes part in.
+    steps:
+      - title: The science
+        question: How much warming, and how much CO2 is left?
+        answer: The IPCC assesses the evidence; the carbon budget sets the limit.
+        icon: science
+        links: [ipcc, carbon-budget]
+      - title: The talks
+        question: Where do countries negotiate?
+        answer: At the yearly UN climate summit, the COP.
+        icon: talks
+        links: [unfccc-cop]
+      - title: The deal
+        question: What have they agreed?
+        answer: The Paris Agreement's 1.5°C goal and five-yearly national plans.
+        icon: deal
+        links: [paris-agreement]
+      - title: Money and markets
+        question: Who pays, and can cuts be traded?
+        answer: Finance for poorer countries, and UN-backed carbon markets.
+        icon: money
+        links: [climate-finance, article-6]
+      - title: The wider goals
+        question: How does climate fit with everything else?
+        answer: Climate action is one of 17 UN goals for 2030.
+        icon: goals
+        links: [sdgs]

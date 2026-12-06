@@ -1,0 +1,17 @@
+<svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dg-cf-t">
+<title id="dg-cf-t">Money from governments, development banks and private investors flows through funds such as the Green Climate Fund, the Adaptation Fund and the loss and damage fund, and pays for cutting emissions, adapting, and recovering from loss and damage.</title>
+<defs><marker id="dg-cf-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="f-ink"/></marker></defs>
+<text x="0" y="22" class="sm m b">From</text><text x="225" y="22" class="sm m b">Through, for example</text><text x="450" y="22" class="sm m b">Pays for</text>
+<rect x="0" y="40" width="160" height="56" rx="4" class="f-ink"/><text x="80" y="66" class="b w mid">Rich-country</text><text x="80" y="86" class="sm w mid">governments</text>
+<rect x="0" y="112" width="160" height="56" rx="4" class="f-ink"/><text x="80" y="138" class="b w mid">Development</text><text x="80" y="158" class="sm w mid">banks</text>
+<rect x="0" y="184" width="160" height="56" rx="4" class="f-ink op"/><text x="80" y="210" class="b mid">Private</text><text x="80" y="230" class="sm mid">investors</text>
+<path d="M164 68H218" class="s-ink" marker-end="url(#dg-cf-a)"/><path d="M164 140H218" class="s-ink" marker-end="url(#dg-cf-a)"/><path d="M164 212H218" class="s-ink" marker-end="url(#dg-cf-a)"/>
+<rect x="225" y="40" width="185" height="56" rx="4" class="f-soft s-acc"/><text x="318" y="74" class="b act mid">Green Climate Fund</text>
+<rect x="225" y="112" width="185" height="56" rx="4" class="f-soft s-acc"/><text x="318" y="146" class="b act mid">Adaptation Fund</text>
+<rect x="225" y="184" width="185" height="56" rx="4" class="f-soft s-high"/><text x="318" y="210" class="b hit mid">Loss and damage</text><text x="318" y="230" class="sm hit mid">fund</text>
+<path d="M414 68H443" class="s-ink" marker-end="url(#dg-cf-a)"/><path d="M414 140H443" class="s-ink" marker-end="url(#dg-cf-a)"/><path d="M414 212H443" class="s-ink" marker-end="url(#dg-cf-a)"/>
+<rect x="450" y="40" width="150" height="56" rx="4" class="f-acc"/><text x="525" y="66" class="b w mid">Cutting</text><text x="525" y="86" class="sm w mid">emissions</text>
+<rect x="450" y="112" width="150" height="56" rx="4" class="f-c1"/><text x="525" y="146" class="b w mid">Adapting</text>
+<rect x="450" y="184" width="150" height="56" rx="4" class="f-high"/><text x="525" y="210" class="b w mid">Recovering</text><text x="525" y="230" class="sm w mid">from disasters</text>
+<text x="300" y="280" class="sm m mid">Goal: at least $300bn a year by 2035, and $1.3 trillion from all sources</text>
+</svg>

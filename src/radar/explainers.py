@@ -192,7 +192,7 @@ EXTRA_CSS = """
 .dg text{font-family:Inter,system-ui,sans-serif;font-size:17px;fill:var(--ink)}
 .dg .sm{font-size:14.5px}.dg .b{font-weight:600}.dg .m{fill:var(--muted)}.dg .mid{text-anchor:middle}.dg .end{text-anchor:end}
 .dg .w{fill:var(--bg)}.dg .c1t{fill:var(--c1)}.dg .c3t{fill:var(--c3)}.dg .hit{fill:var(--high)}.dg .act{fill:var(--accent)}
-.dg .f-acc{fill:var(--accent)}.dg .f-soft{fill:var(--bg)}.dg .f-ink{fill:var(--ink)}.dg .f-c1{fill:var(--c1)}.dg .f-c3{fill:var(--c3)}.dg .f-c5{fill:var(--c5)}
+.dg .f-high{fill:var(--high)}.dg .f-acc{fill:var(--accent)}.dg .f-soft{fill:var(--bg)}.dg .f-ink{fill:var(--ink)}.dg .f-c1{fill:var(--c1)}.dg .f-c3{fill:var(--c3)}.dg .f-c5{fill:var(--c5)}
 .dg .op{opacity:.45}
 .dg [class*=s-]{stroke-width:1.5}.dg .thick{stroke-width:3}.dg .dash{stroke-dasharray:7 6}
 .dg .s-ink{stroke:var(--ink)}.dg path.s-ink{fill:none}.dg .s-acc{stroke:var(--accent)}.dg .s-high{stroke:var(--high)}.dg .s-white{stroke:var(--bg)}
@@ -202,8 +202,10 @@ EXTRA_CSS = """
 .big{padding:30px 0 34px;border-bottom:1px solid var(--line)}
 .big h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;font-size:28px;margin:0}
 .big>p{margin:6px 0 0;color:var(--muted);font-size:15px}
-.steps{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;position:relative}
-.steps:before{content:"";position:absolute;left:44px;right:calc(25% - 62px);top:44px;border-top:2px dashed var(--line)}
+.steps{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:24px;position:relative}
+.steps:before{content:"";position:absolute;left:44px;right:calc(100% / var(--n,4) - 62px);top:44px;border-top:2px dashed var(--line)}
+.big + .ex{border-top:0}
+.parts a{color:var(--accent);font-weight:600;text-underline-offset:3px}
 .step{position:relative}
 .step .ic{width:88px;height:88px;border-radius:50%;background:var(--paper);display:grid;place-items:center;position:relative;box-shadow:0 0 0 6px var(--bg)}
 .step .ic svg{width:52px;height:52px}
@@ -246,10 +248,17 @@ ICONS = {  # 52x52 line icons for the big-picture steps
     "border": '<path d="M26 4v44" stroke-dasharray="4 4"/><rect x="6" y="18" width="14" height="14" rx="2"/>'
               '<path d="M22 25h20M36 19l6 6-6 6"/>',
     "credit": '<rect x="6" y="14" width="40" height="26" rx="4"/><path d="M15 27l5 5 10-10"/><path d="M36 22v10"/>',
+    "report": '<path d="M12 4h20l8 8v36H12z"/><path d="M32 4v8h8"/><path d="M18 38V30M25 38V24M32 38V18"/>',
+    "target": '<circle cx="26" cy="26" r="20"/><circle cx="26" cy="26" r="12"/><circle cx="26" cy="26" r="4"/><path d="M26 26L44 8M38 8h6v6"/>',
+    "science": '<path d="M20 4h12M22 4v16L10 42a4 4 0 0 0 4 6h24a4 4 0 0 0 4-6L30 20V4"/><path d="M15 34h22"/>',
+    "talks": '<circle cx="26" cy="26" r="20"/><path d="M6 26h40M26 6c-7 7-7 33 0 40M26 6c7 7 7 33 0 40"/>',
+    "deal": '<path d="M14 4h24v44H14z"/><path d="M20 14h12M20 22h12M20 30h6"/><path d="M24 40l4 3 6-8"/>',
+    "money": '<ellipse cx="22" cy="14" rx="14" ry="6"/><path d="M8 14v10c0 3.3 6.3 6 14 6s14-2.7 14-6V14"/><path d="M8 24v10c0 3.3 6.3 6 14 6"/><path d="M34 30l8 8 8-8M42 38V22" transform="translate(-4 4)"/>',
+    "goals": '<circle cx="26" cy="26" r="20"/><path d="M26 6v8M26 38v8M6 26h8M38 26h8M12 12l6 6M34 34l6 6M40 12l-6 6M18 34l-6 6"/><circle cx="26" cy="26" r="6"/>',
 }
 
 
-def overview_html(ov: dict, titles: dict[str, str]) -> str:
+def overview_html(ov: dict, titles: dict[str, str], sid: str = "big") -> str:
     steps = ov.get("steps") or []
     if not steps:
         return ""
@@ -264,9 +273,31 @@ def overview_html(ov: dict, titles: dict[str, str]) -> str:
                      f'<p class="q">{escape(str(st.get("question", "")))}</p>'
                      f'<p class="a">{inline(str(st.get("answer", "")))}</p>'
                      + (f"<ul>{links}</ul>" if links else "") + "</li>")
-    return (f'<section class="big" aria-labelledby="big-h"><h2 id="big-h">{escape(str(ov.get("title") or "The big picture"))}</h2>'
+    return (f'<section class="big" id="{escape(sid)}" aria-labelledby="{escape(sid)}-h">'
+            f'<h2 id="{escape(sid)}-h">{escape(str(ov.get("title") or "The big picture"))}</h2>'
             + (f'<p>{inline(str(ov["intro"]))}</p>' if ov.get("intro") else "")
-            + f'<ol class="steps">{"".join(cards)}</ol></section>')
+            + f'<ol class="steps" style="--n:{len(steps)}">{"".join(cards)}</ol></section>')
+
+
+def strips(overview: dict) -> list[dict]:
+    """The overview strips: a `strips:` list, or the older single strip with top-level `steps:`."""
+    if overview.get("strips"):
+        return [s for s in overview["strips"] if isinstance(s, dict)]
+    return [overview] if overview.get("steps") else []
+
+
+def sections(explainers: list[Explainer], overview: dict) -> list[tuple[dict | None, list[Explainer]]]:
+    """Pair each strip with the guides it links to first; guides no strip links to come last."""
+    placed, out = set(), []
+    for st in strips(overview):
+        linked = {r for step in st.get("steps") or [] for r in step.get("links") or []}
+        group = [e for e in explainers if e.slug in linked and e.slug not in placed]
+        placed |= {e.slug for e in group}
+        out.append((st, group))
+    rest = [e for e in explainers if e.slug not in placed]
+    if rest:
+        out.append((None, rest))
+    return out
 
 
 def _article(e: Explainer, titles: dict[str, str]) -> str:
@@ -304,14 +335,23 @@ then spend a budget to cut it. About 10 minutes, with illustrative numbers.</p><
 
 def page_html(explainers: list[Explainer], overview: dict | None = None) -> str:
     titles = {e.slug: e.title for e in explainers}
-    body = "\n".join(_article(e, titles) for e in explainers) or \
+    parts, nav = [], []
+    for i, (st, group) in enumerate(sections(explainers, overview or {})):
+        if st is not None:
+            sid = str(st.get("id") or ("big" if i == 0 else f"part-{i + 1}"))
+            parts.append(overview_html(st, titles, sid))
+            nav.append(f'<a href="#{escape(sid)}">{escape(str(st.get("title") or "The big picture"))}</a>')
+        parts += [_article(e, titles) for e in group]
+        if i == 0:
+            parts.append(PLAY)
+    body = "\n".join(parts) if explainers else \
         '<p class="empty">No explainers yet. Add a Markdown file to content/explainers/.</p>'
     n = len(explainers)
-    big = overview_html(overview or {}, titles)
+    parts_line = (f'<p class="meta parts">{len(nav)} parts: ' + " · ".join(nav) + "</p>") if len(nav) > 1 else ""
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(PAGE_TITLE)} · {escape(SITE_TITLE)}</title>
-<meta name="description" content="Plain-language guides, with diagrams, to the carbon ideas behind the weekly briefing: Scope 1, 2 and 3, emissions trading, carbon taxes, CBAM and carbon credits.">
+<meta name="description" content="Plain-language guides, with diagrams and official sources, to the carbon ideas behind the weekly briefing: from Scope 1, 2 and 3, net zero and carbon pricing to COPs, the Paris Agreement and the SDGs.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Text&display=swap">
 <style>{CSS}{EXTRA_CSS}</style></head><body><div class="wrap" id="top">
@@ -319,12 +359,11 @@ def page_html(explainers: list[Explainer], overview: dict | None = None) -> str:
 <header class="mast"><div><p class="kicker">{escape(SITE_TITLE)}</p>
 <h1>{escape(PAGE_TITLE)}</h1><div class="meta">{n} guide{'' if n == 1 else 's'} · Plain language, no prior knowledge needed</div></div></header>
 <section class="lead ex-lead" aria-label="About these guides">
-<div><p id="note">The weekly briefing uses terms like ETS, CBAM and Scope 3 a lot. These short guides explain what each one means,
+<div><p id="note">The weekly briefing uses terms like ETS, CBAM, Scope 3 and COP a lot. These short guides explain what each one means,
 how it works and why it matters, so the news makes sense without a policy background.</p>
-<p class="meta">Each guide starts with a one-line answer and a diagram, then the detail. Links at the side point to the official sources.</p></div>
+<p class="meta">Each guide starts with a one-line answer and a diagram, then the detail. Links at the side point to the official sources.</p>
+{parts_line}</div>
 </section>
-{big}
-{PLAY}
 <main>{body}</main>
 <footer><p>These explainers are a simplified introduction. Rules, prices and dates change, so check the official sources linked with each one.</p>
 <p>Not legal advice. Always check the primary source before acting on it.</p></footer>

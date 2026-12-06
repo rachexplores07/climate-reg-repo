@@ -1,0 +1,13 @@
+<svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dg-cd-t">
+<title id="dg-cd-t">Four pillars of climate disclosure: governance, strategy, risk management, and metrics and targets. They are applied through the ISSB standards, the EU's CSRD and California's laws.</title>
+<rect x="0" y="10" width="600" height="40" rx="4" class="f-ink"/><text x="300" y="36" class="b w mid">A company's climate report</text>
+<rect x="0" y="62" width="141" height="120" rx="4" class="f-soft s-acc"/><text x="70" y="96" class="b act mid">Governance</text><text x="70" y="124" class="sm mid">Who oversees</text><text x="70" y="144" class="sm mid">climate issues</text>
+<rect x="153" y="62" width="141" height="120" rx="4" class="f-soft s-acc"/><text x="223" y="96" class="b act mid">Strategy</text><text x="223" y="124" class="sm mid">Risks, chances</text><text x="223" y="144" class="sm mid">and transition plan</text>
+<rect x="306" y="62" width="141" height="120" rx="4" class="f-soft s-acc"/><text x="376" y="96" class="b act mid">Risk</text><text x="376" y="116" class="b act mid">management</text><text x="376" y="144" class="sm mid">How risks are</text><text x="376" y="164" class="sm mid">found and handled</text>
+<rect x="459" y="62" width="141" height="120" rx="4" class="f-acc"/><text x="529" y="96" class="b w mid">Metrics and</text><text x="529" y="116" class="b w mid">targets</text><text x="529" y="144" class="sm w mid">Scope 1, 2, 3</text><text x="529" y="164" class="sm w mid">and goals</text>
+<rect x="0" y="194" width="600" height="8" rx="2" class="f-ink"/>
+<text x="0" y="234" class="sm m">Required through</text>
+<text x="0" y="262" class="b">ISSB</text><text x="0" y="282" class="sm m">global baseline</text>
+<text x="210" y="262" class="b">CSRD</text><text x="210" y="282" class="sm m">European Union</text>
+<text x="420" y="262" class="b">SB 253</text><text x="420" y="282" class="sm m">California</text>
+</svg>

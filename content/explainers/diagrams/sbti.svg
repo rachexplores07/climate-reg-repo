@@ -1,0 +1,12 @@
+<svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dg-sbti-t">
+<title id="dg-sbti-t">An illustrative pathway: emissions fall by around 40% from the base year by 2030 and by about 90% by 2050, when the rest is removed to reach net zero.</title>
+<path d="M60 240H590M60 40V240" class="s-ink"/>
+<text x="52" y="56" class="sm m end">100%</text><text x="52" y="244" class="sm m end">0</text>
+<path d="M60 60C160 80 200 120 260 140S440 205 560 222" class="s-acc thick" fill="none"/>
+<path d="M60 60C200 58 400 62 560 64" class="s-ink dash" fill="none"/><text x="560" y="56" class="sm m end">business as usual</text>
+<circle cx="60" cy="60" r="6" class="f-ink"/><text x="70" y="40" class="sm">base year</text>
+<circle cx="260" cy="140" r="7" class="f-acc"/><text x="270" y="128" class="sm b act">near-term target</text><text x="250" y="172" class="sm m end">around −40%, by 2030</text>
+<circle cx="560" cy="222" r="7" class="f-acc"/><text x="552" y="176" class="sm b act end">net zero by 2050</text>
+<path d="M560 222V240" class="s-c3 thick"/><text x="552" y="264" class="sm c3t b end">about 10% left: remove it</text>
+<text x="60" y="292" class="sm m">2020</text><text x="260" y="292" class="sm m mid">2030</text><text x="560" y="292" class="sm m mid">2050</text>
+</svg>

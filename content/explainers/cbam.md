@@ -1,7 +1,7 @@
 ---
 title: Carbon Border Adjustment Mechanism (CBAM)
 short: An EU charge on the carbon in certain imports, so that goods made abroad pay the same carbon price as goods made in the EU.
-group: Step 3 · Carbon at the border
+group: Step 5 · Check the border
 order: 40
 figure: How CBAM charges the carbon in imports.
 facts:

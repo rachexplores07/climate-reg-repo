@@ -1,0 +1,16 @@
+<svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dg-cop-t">
+<title id="dg-cop-t">Timeline: UNFCCC agreed in 1992, Kyoto Protocol 1997, Paris Agreement 2015, Glasgow 2021, Dubai stocktake 2023, Baku finance goal 2024, Belém 2025, Antalya 2026, Addis Ababa 2027.</title>
+<path d="M10 150H590" class="s-ink thick"/>
+<g class="tl">
+<circle cx="20" cy="150" r="8" class="f-acc"/><text x="20" y="120" class="b mid">1992</text><text x="12" y="186" class="sm">UNFCCC</text><text x="12" y="206" class="sm m">Rio</text>
+<circle cx="110" cy="150" r="8" class="f-ink"/><text x="110" y="120" class="b mid">1997</text><text x="110" y="186" class="sm mid">Kyoto</text><text x="110" y="206" class="sm m mid">Protocol</text>
+<circle cx="225" cy="150" r="11" class="f-acc"/><text x="225" y="120" class="b act mid">2015</text><text x="225" y="186" class="sm b act mid">Paris</text><text x="225" y="206" class="sm m mid">Agreement</text>
+<circle cx="300" cy="150" r="7" class="f-ink"/><text x="300" y="72" class="sm b mid">2021</text><text x="300" y="92" class="sm m mid">Glasgow</text><path d="M300 98V140" class="s-ink"/>
+<circle cx="352" cy="150" r="7" class="f-ink"/><text x="352" y="186" class="sm b mid">2023</text><text x="352" y="206" class="sm m mid">Dubai</text><text x="352" y="224" class="sm m mid">stocktake</text>
+<circle cx="404" cy="150" r="7" class="f-ink"/><text x="404" y="72" class="sm b mid">2024</text><text x="404" y="92" class="sm m mid">Baku</text><path d="M404 98V140" class="s-ink"/>
+<circle cx="456" cy="150" r="7" class="f-ink"/><text x="456" y="186" class="sm b mid">2025</text><text x="456" y="206" class="sm m mid">Belém</text>
+<circle cx="508" cy="150" r="9" class="f-c3"/><text x="508" y="72" class="sm b c3t mid">2026</text><text x="508" y="92" class="sm m mid">Antalya</text><path d="M508 98V138" class="s-c3"/>
+<circle cx="572" cy="150" r="8" class="f-soft s-ink"/><text x="588" y="186" class="sm b end">2027</text><text x="596" y="206" class="sm m end">Addis</text><text x="596" y="224" class="sm m end">Ababa</text>
+</g>
+<text x="300" y="276" class="sm m mid">A COP is held every year; these are some of the landmark ones</text>
+</svg>

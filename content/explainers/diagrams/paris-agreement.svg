@@ -1,0 +1,13 @@
+<svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dg-pa-t">
+<title id="dg-pa-t">The five-year cycle: countries pledge plans (NDCs), act and report progress, the global stocktake checks collective progress, and countries raise ambition in their next plans.</title>
+<defs><marker id="dg-pa-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="f-acc"/></marker></defs>
+<path d="M330 50A110 110 0 0 1 410 130" class="s-acc thick" fill="none" marker-end="url(#dg-pa-a)"/>
+<path d="M410 170A110 110 0 0 1 330 250" class="s-acc thick" fill="none" marker-end="url(#dg-pa-a)"/>
+<path d="M270 250A110 110 0 0 1 190 170" class="s-acc thick" fill="none" marker-end="url(#dg-pa-a)"/>
+<path d="M190 130A110 110 0 0 1 270 50" class="s-acc thick" fill="none" marker-end="url(#dg-pa-a)"/>
+<text x="300" y="138" class="b mid">every</text><text x="300" y="160" class="b mid">5 years</text>
+<text x="300" y="22" class="b act mid">1. Pledge: national plans (NDCs)</text>
+<text x="430" y="146" class="b act">2. Act and report</text><text x="430" y="166" class="sm m">every two years</text>
+<text x="300" y="276" class="b act mid">3. Global stocktake</text><text x="300" y="296" class="sm m mid">2023, 2028, ...</text>
+<text x="170" y="146" class="b act end">4. Raise ambition</text><text x="170" y="166" class="sm m end">next NDCs: 2030</text>
+</svg>

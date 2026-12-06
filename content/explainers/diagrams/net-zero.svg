@@ -1,0 +1,16 @@
+<svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dg-nz-t">
+<title id="dg-nz-t">Carbon neutral: emissions stay the same and are balanced each year with credits. Net zero: emissions are cut by about 90% and the small remainder is removed from the air.</title>
+<text x="0" y="22" class="b">Carbon neutral</text><text x="0" y="44" class="sm m">emissions balanced with credits</text>
+<path d="M0 160H270" class="s-ink"/>
+<rect x="20" y="76" width="44" height="84" class="f-ink op"/><rect x="80" y="76" width="44" height="84" class="f-ink op"/><rect x="140" y="78" width="44" height="82" class="f-ink op"/><rect x="200" y="76" width="44" height="84" class="f-ink op"/>
+<rect x="20" y="162" width="44" height="84" class="f-c3"/><rect x="80" y="162" width="44" height="84" class="f-c3"/><rect x="140" y="162" width="44" height="82" class="f-c3"/><rect x="200" y="162" width="44" height="84" class="f-c3"/>
+<text x="270" y="64" class="sm m end">emissions</text><text x="135" y="270" class="sm c3t b mid">credits of any kind</text>
+<text x="330" y="22" class="b">Net zero</text><text x="330" y="44" class="sm m">cut first, then remove the rest</text>
+<path d="M330 160H600" class="s-ink"/>
+<rect x="350" y="76" width="44" height="84" class="f-ink op"/><rect x="410" y="104" width="44" height="56" class="f-ink op"/><rect x="470" y="132" width="44" height="28" class="f-ink op"/><rect x="530" y="151" width="44" height="9" class="f-ink op"/>
+<rect x="530" y="162" width="44" height="9" class="f-acc"/>
+<path d="M372 70L552 140" class="s-acc thick dash"/><text x="600" y="80" class="sm act b end">cut about 90%</text>
+<text x="552" y="196" class="sm act b mid">removals</text>
+<text x="372" y="188" class="sm m mid">today</text><text x="552" y="216" class="sm m mid">2050</text>
+<text x="300" y="296" class="sm m mid">Above the line: emissions. Below: what balances them.</text>
+</svg>
