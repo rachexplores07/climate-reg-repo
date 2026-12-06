@@ -313,7 +313,8 @@ def add_details(items: list[Item], model: str | None = None) -> int:
             failed += 1
             log.warning("Look-up failed for %r: %s", it.title[:60], exc)
             if failed >= 3 and not found:
-                log.warning("Stopping look-ups: web search seems unavailable")
+                log.warning("Stopping look-ups after 3 failures in a row (check the API key, and that web "
+                            "search is enabled for the API organisation)")
                 break
             continue
         if text:
