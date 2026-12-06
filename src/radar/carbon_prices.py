@@ -39,6 +39,7 @@ PRICE_PAGE = "https://carbonpricingdashboard.worldbank.org/compliance/price"
 ABOUT_PAGE = "https://carbonpricingdashboard.worldbank.org/about-us"
 REPORT = "https://www.worldbank.org/en/publication/state-and-trends-of-carbon-pricing"
 ICAP_PRICES = "https://icapcarbonaction.com/ets-prices"
+TERMS = "https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets"
 
 # The dashboard's map gives one jurisdiction per instrument, which for instruments that cover
 # several places is just one of them (the EU ETS shows as "Iceland"). These read better.
@@ -447,9 +448,13 @@ World Bank gives it as zero, usually because the instrument is small. The trend 
 levels with the price column, not the lines. Figures are shown as the World Bank publishes them, including year-to-year jumps that
 may reflect a change of method.</p>
 <div class="cp-tip" id="cp-tip" role="presentation"></div>
-<footer><p>Source: <a href="{DASHBOARD}">World Bank Carbon Pricing Dashboard</a>, compliance instruments
-(<a href="{PRICE_PAGE}">prices</a>, <a href="{ABOUT_PAGE}#download-data">about the data</a>).{download}
-Background: <a href="{REPORT}">State and Trends of Carbon Pricing</a> (World Bank).</p>
+<footer><p>Source: The World Bank: <a href="{DASHBOARD}">Carbon Pricing Dashboard</a>, compliance instruments
+(<a href="{PRICE_PAGE}">prices</a>, <a href="{ABOUT_PAGE}#download-data">about the data</a>), from the
+<a href="{REPORT}">State and Trends of Carbon Pricing</a> series. Licensed under
+<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; see the World Bank's
+<a href="{TERMS}">terms of use for datasets</a>.{download}</p>
+<p>Changes made: prices rounded to the cent, the latest year shown separately, place names tidied and a few
+multi-country jurisdictions renamed. This site is not affiliated with or endorsed by the World Bank, which gives no warranty for the data.</p>
 <p>Carbon credits and offsets are not included. New to the terms? <a href="explainers.html">Carbon Concepts 101</a> explains them in plain language.</p>
 <p>Not financial or legal advice. Always check the primary source before acting on it.</p></footer>
 </div><script>{PAGE_JS}</script></body></html>"""

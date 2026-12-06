@@ -79,7 +79,7 @@ def test_saved_data_and_page():
     assert all(i["status"] in ("active", "no_price", "ended") for i in data["instruments"])
     html = cp.page_html(data)
     for must in ('aria-current="page">Carbon prices', "Updated <time", 'href="explainers.html#ets"',
-                 'href="explainers.html#carbon-tax"', cp.PRICE_PAGE, cp.ABOUT_PAGE):
+                 'href="explainers.html#carbon-tax"', cp.PRICE_PAGE, cp.ABOUT_PAGE, "CC BY 4.0", "not affiliated"):
         assert must in html
     assert "Ã" not in html
     assert "<script src" not in html  # no outside scripts
