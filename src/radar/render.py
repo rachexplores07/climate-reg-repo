@@ -225,13 +225,14 @@ footer p{margin:0 0 6px}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 """
 
-# "Download PDF": a button that opens the browser's print dialog, where visitors choose
+# "Export summary": a button that opens the browser's print dialog, where visitors choose
 # "Save as PDF". The print stylesheet below turns the current view (with its filters) into a
-# clean briefing: light colours, no controls, every story shown, and each source's address printed.
+# clean briefing: an "At a glance" page (key developments, coverage, how to read the ratings),
+# then every story by category, with light colours, no controls and a link to each source.
 PRINT_CSS = """
-.pdf-btn{font:inherit;font-size:14px;font-weight:600;color:var(--accent);background:var(--bg);border:1px solid var(--line);border-radius:6px;
+.export-btn{font:inherit;font-size:14px;font-weight:600;color:var(--accent);background:var(--bg);border:1px solid var(--line);border-radius:6px;
 min-height:44px;padding:8px 14px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;align-self:flex-end}
-.pdf-btn:hover{border-color:var(--accent)}.pdf-btn svg{width:16px;height:16px;flex:none}
+.export-btn:hover{border-color:var(--accent)}.export-btn svg{width:16px;height:16px;flex:none}
 .print-only{display:none}
 @media print{
 @page{size:A4;margin:16mm 15mm 18mm}
@@ -239,7 +240,7 @@ min-height:44px;padding:8px 14px;display:inline-flex;align-items:center;gap:8px;
 html,body{background:#fff;color:#14161a;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{font-size:10.5pt;line-height:1.45}
 .wrap{max-width:none;padding:0}
-.tabs,.controls,.pdf-btn,.jump,.key,.more,noscript,.thin{display:none !important}
+.tabs,.controls,.export-btn,.jump,.key,.more,noscript,.thin{display:none !important}
 .print-only{display:block}
 .site{padding-top:0}.brand{font-size:15pt}.brand svg{width:22px;height:22px}
 .mast{padding:14pt 0 10pt;display:block}
@@ -261,6 +262,18 @@ h1{font-size:28pt}
 .why{font-size:9.5pt;margin-top:4pt}
 .p-url{display:block;margin-top:4pt;font-size:9pt;font-weight:600;color:var(--accent);text-decoration:underline;text-underline-offset:2px}
 .cat:has(.empty){display:none}
+.glance{display:block;padding:14pt 0 6pt;border-bottom:1px solid var(--line)}
+.glance h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;font-size:17pt;margin:0 0 6pt}
+.glance h3{font-size:10pt;font-weight:600;color:var(--muted);margin:12pt 0 4pt;break-after:avoid}
+.g-list{list-style:none;margin:0;padding:0}
+.g-list li{display:grid;grid-template-columns:62pt minmax(0,1fr);gap:8pt;padding:5pt 0;border-top:1px solid var(--line);break-inside:avoid;font-size:10pt}
+.g-list li .imp{justify-self:start;align-self:start;font-size:8pt}
+.g-list b{font-weight:600}.g-list a{text-decoration:none}.g-list p{margin:2pt 0 0;color:var(--muted);font-size:9.5pt}
+.g-cov{display:grid;grid-template-columns:1fr 1fr;gap:4pt 24pt;font-size:10pt}
+.g-cov p{margin:0}.g-cov span{color:var(--muted)}
+.g-key{display:grid;grid-template-columns:62pt minmax(0,1fr);gap:4pt 8pt;margin:0;font-size:9.5pt}
+.g-key dt .imp{font-size:8pt;display:inline-block}.g-key dd{margin:0;color:var(--muted)}
+.p-none{font-size:10pt;color:var(--muted);font-style:italic;margin:5pt 0 0}
 footer{padding:14pt 0 0;font-size:8.5pt;max-width:none}
 footer p:nth-child(2){display:none}
 }
@@ -330,10 +343,42 @@ function story(i, w) {
   if (i.summary) { const s = el('p', 'sum', i.summary);
     if (i.thin) { const t = el('span', 'thin', 'Limited detail at source'); t.title = 'The feed gave little detail. Check the original article.'; s.append(t); }
     it.append(s); }
+  if (!i.summary && !i.why) it.append(el('p', 'p-none print-only', 'Headline only: the source gave no description. Open the original for details.'));
   if (i.why) { const q = el('p', 'why'); q.append(el('b', null, 'Why it matters: '), i.why); it.append(q); }
   if (i.link) { let host = ''; try { host = new URL(i.link).hostname.replace(/^www\./, ''); } catch (e) {}
     const u = el('a', 'p-url print-only', 'Read the original' + (host ? ` at ${host}` : '') + ' ↗'); u.href = i.link; it.append(u); }
   return it;
+}
+
+// The "At a glance" page that opens the exported summary (print only).
+function glance(items, w) {
+  const g = $('#glance'); g.innerHTML = '';
+  g.append(el('h2', null, 'At a glance'));
+  const key = items.filter(i => i.impact !== 'low')
+    .sort((a, b) => RANK[a.impact] - RANK[b.impact] || b.date.localeCompare(a.date));
+  g.append(el('h3', null, key.length ? `Key developments: ${key.length} rated High impact or Watch` : 'Key developments'));
+  if (!key.length) g.append(el('p', 'p-none', 'No stories rated High impact or Watch in this view.'));
+  const ul = el('ul', 'g-list');
+  key.forEach(i => { const li = el('li'), body = el('div'), a = el('a');
+    a.href = i.link; a.append(el('b', null, i.title)); body.append(a);
+    const take = i.why || i.summary; if (take) body.append(el('p', null, take));
+    li.append(el('span', 'imp ' + i.impact, IMPACT[i.impact]), body); ul.append(li); });
+  g.append(ul);
+  const low = items.length - key.length;
+  if (low) g.append(el('p', 'p-none', `Plus ${low} FYI ${low === 1 ? 'story' : 'stories'} for background, listed by topic below.`));
+  g.append(el('h3', null, 'Coverage'));
+  const cov = el('div', 'g-cov'), count = (arr) => { const m = {}; arr.forEach(k => m[k] = (m[k] || 0) + 1);
+    return Object.entries(m).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} (${n})`).join(', '); };
+  const by = (label, text) => { const p = el('p'); p.append(el('span', null, label + ': '), text || 'none'); cov.append(p); };
+  by('By topic', count(items.map(i => (D.categories.find(c => c.key === i.category) || {label: i.category}).label)));
+  by('By region', count(items.flatMap(i => [...new Set(i.places.map(regionOf))])));
+  by('Countries and blocs', count(items.flatMap(i => i.places.filter(t => !(t in REG)))));
+  by('Sources', count(items.map(i => i.publisher)));
+  g.append(cov);
+  g.append(el('h3', null, 'How to read the ratings'));
+  const dl = el('dl', 'g-key');
+  ['high', 'medium', 'low'].forEach(k => { const dt = el('dt'); dt.append(el('span', 'imp ' + k, IMPACT[k])); dl.append(dt, el('dd', null, MEANS[k] + '.')); });
+  g.append(dl);
 }
 
 function render() {
@@ -364,6 +409,7 @@ function render() {
   [['Week', w === 'all' ? (y === 'all' ? 'All weeks' : `All weeks of ${y}`) : `${w.slice(0, 4)} · ${fmtWeek(w)}`],
    ['Region', sel('#region')], ['Country', sel('#place')], ['Impact', sel('#impact')]]
     .forEach(([k, v], n) => $('#p-filters').append(n ? ' · ' : '', el('b', null, k + ': '), v));
+  glance(items, w);
   const jump = $('#jump'), main = $('#cats'); jump.innerHTML = ''; main.innerHTML = '';
   D.categories.forEach((c, idx) => {
     const list = items.filter(i => i.category === c.key)
@@ -406,7 +452,7 @@ const pageTitle = document.title;
 addEventListener('beforeprint', () => { printing = true; render(); const w = $('#week').value;
   document.title = `${D.title} - Weekly Radar` + (w === 'all' ? '' : ` ${w}`); });
 addEventListener('afterprint', () => { printing = false; render(); document.title = pageTitle; });
-$('#pdf').addEventListener('click', () => print());
+$('#export').addEventListener('click', () => print());
 $('#year').addEventListener('change', () => { fillWeeks(); render(); });
 $('#region').addEventListener('change', () => { fillCountries(); opened.clear(); render(); });
 ['#week', '#place', '#impact'].forEach(q => $(q).addEventListener('change', () => { opened.clear(); render(); }));
@@ -455,7 +501,7 @@ def to_html(site: dict) -> str:
 <label>Country<select id="place"></select></label>
 <label>Impact<select id="impact"><option value="all">All ratings</option><option value="high">High impact</option>
 <option value="medium">Watch</option><option value="low">FYI</option></select></label>
-<button type="button" class="pdf-btn" id="pdf" title="Opens your print dialog. Choose Save as PDF. The PDF follows the filters you have set.">{PDF_ICON}Download PDF</button>
+<button type="button" class="export-btn" id="export" title="Save this week's briefing as a PDF: choose Save as PDF in the print dialog. It follows the filters you have set.">{PDF_ICON}Export summary</button>
 </div></header>
 <section class="lead" aria-labelledby="note-h">
 <div><h2 id="note-h">This week</h2><p id="note"></p></div>
@@ -479,6 +525,7 @@ official guidance or a significant report. <span>Worth tracking, and sometimes r
 "consultation" or "draft" for Watch). When AI summaries are on, Claude then checks each story against the definitions above
 and may move it up or down. Ratings are a guide for triage, not legal advice.</p>
 </details></section>
+<section class="glance print-only" id="glance" aria-hidden="true"></section>
 <nav class="jump" id="jump" aria-label="Categories"></nav>
 <main id="cats"></main>
 <noscript><p>This page needs JavaScript. Weekly digests are also available as Markdown in the repository's <code>digests/</code> folder.</p></noscript>
