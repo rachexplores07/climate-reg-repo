@@ -3,6 +3,7 @@ title: Net zero and carbon neutral
 short: Net zero means cutting emissions as far as possible and permanently removing what is left from the air. Carbon neutral usually means balancing emissions with carbon credits of any kind, whether or not emissions are falling.
 group: Step 3 · Set a target
 order: 17
+updated: 2026-12-05
 figure: Carbon neutral balances emissions with credits today. Net zero cuts most emissions first, then removes the rest.
 facts:
   - [Net zero for the world, "CO2 around 2050, to keep 1.5°C in reach"]

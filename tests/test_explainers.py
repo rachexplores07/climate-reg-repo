@@ -58,3 +58,14 @@ def test_svg_scripts_are_stripped(tmp_path):
     (d / "x.svg").write_text('<?xml version="1.0"?><svg onload="alert(1)"><script>alert(2)</script><rect/></svg>')
     html = write_explainers(tmp_path).read_text()
     assert "alert" not in html and '<svg class="dg"' in html
+
+
+def test_updated_dates_shown(tmp_path):
+    d = tmp_path / "content/explainers"; d.mkdir(parents=True)
+    (d / "a.md").write_text("---\ntitle: A\nupdated: 2026-12-05\n---\nBody")
+    (d / "b.md").write_text("---\ntitle: B\nupdated: 2027-01-09\n---\nBody")
+    (d / "c.md").write_text("---\ntitle: C\nupdated: not a date\n---\nBody")
+    html = write_explainers(tmp_path).read_text()
+    assert html.count('class="upd"') == 2 and "Updated <time datetime=\"2026-12-05\">5 December 2026</time>" in html
+    assert 'Last updated <time datetime="2027-01-09">9 January 2027</time>' in html
+    assert all(e.updated for e in load(ROOT / "content/explainers")), "every guide has an updated date"

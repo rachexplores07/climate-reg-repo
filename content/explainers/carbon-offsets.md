@@ -3,6 +3,7 @@ title: Carbon offsets and credits
 short: A carbon credit represents one tonne of CO2e kept out of, or taken out of, the atmosphere by a project, which someone else can buy to balance out their own emissions.
 group: Step 6 · Balance what's left
 order: 50
+updated: 2026-12-05
 figure: How a carbon credit is made, and what makes a good one.
 facts:
   - [One credit equals, One tonne of CO2e avoided or removed]

@@ -3,6 +3,7 @@ title: CO2e and greenhouse gases
 short: CO2e, or carbon dioxide equivalent, turns every greenhouse gas into one unit by asking how much CO2 would cause the same warming. It is the unit behind every footprint, target and carbon price.
 group: Step 1 · Measure
 order: 5
+updated: 2026-12-05
 figure: One tonne of each gas, converted into tonnes of CO2e over 100 years (IPCC AR5 values, used for reporting under the Paris Agreement).
 facts:
   - [Unit, Tonnes of CO2e (tCO2e)]

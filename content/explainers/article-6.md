@@ -3,6 +3,7 @@ title: Article 6 carbon markets
 short: Article 6 of the Paris Agreement lets countries trade emission cuts with each other, and sets up a UN-run carbon credit market, with rules to stop the same tonne being counted twice.
 group: Money and markets
 order: 150
+updated: 2026-12-05
 figure: A corresponding adjustment stops a tonne being counted by both the seller and the buyer.
 facts:
   - [Article 6.2, "Deals between countries, trading ITMOs"]

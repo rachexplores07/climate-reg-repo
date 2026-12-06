@@ -3,6 +3,7 @@ title: Emissions trading system (ETS)
 short: A government caps total emissions and lets companies buy and sell permits to pollute, so the market sets the carbon price.
 group: Step 4 · Put a price on it
 order: 20
+updated: 2026-12-05
 figure: How a cap and trade system works.
 facts:
   - [Also called, Cap and trade]

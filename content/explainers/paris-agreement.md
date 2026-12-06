@@ -3,6 +3,7 @@ title: The Paris Agreement
 short: The 2015 deal in which countries agreed to hold warming well below 2°C and to try to limit it to 1.5°C, with each country setting its own climate plan and strengthening it every five years.
 group: The deal
 order: 130
+updated: 2026-12-05
 figure: The Paris Agreement's five-year cycle, which is meant to raise ambition over time.
 facts:
   - [Adopted, "12 December 2015, at COP21 in Paris"]

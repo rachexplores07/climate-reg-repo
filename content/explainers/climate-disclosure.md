@@ -3,6 +3,7 @@ title: Climate disclosure rules
 short: Laws and standards that make companies publish their emissions, climate risks and plans in a consistent way, so investors and the public can compare them.
 group: Step 2 · Report
 order: 15
+updated: 2026-12-05
 figure: Most climate disclosure rules ask for the same four things, first set out by the TCFD.
 facts:
   - [Global baseline, "ISSB standards IFRS S1 and S2 (2023)"]
