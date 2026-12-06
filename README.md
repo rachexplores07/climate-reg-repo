@@ -102,7 +102,7 @@ If the secrets aren't set, the Telegram step is skipped. If sending fails, the r
 
 ### Add or edit a Carbon Concepts 101 guide
 
-The site has three tabs: **Weekly briefing** (`docs/index.html`), **Carbon Concepts 101** (`docs/explainers.html`) and the **Emissions game** (`docs/scope-game.html`). To add a guide,
+The site has four tabs: **Weekly briefing** (`docs/index.html`), **Carbon Concepts 101** (`docs/explainers.html`), the **Emissions game** (`docs/scope-game.html`) and **Carbon prices** (`docs/carbon-prices.html`). To add a guide,
 create a file such as `content/explainers/net-zero.md` (the file name becomes its link, `explainers.html#net-zero`):
 
 ```markdown
@@ -149,6 +149,32 @@ It scores out of 100 and links back to the guides. Every number is illustrative,
 factors, costs or options, edit `content/game/scope-game.yaml`; the comments at its top explain each field, and
 `tests/test_game.py` checks that the 20% target is still reachable. The game is plain HTML and JavaScript (`src/radar/scope_game.js`)
 with no outside requests. To preview locally: `PYTHONPATH=src python -m radar.game && open docs/scope-game.html`.
+
+### Carbon prices: the carbon tax and ETS tracker
+
+The **Carbon prices** tab (`docs/carbon-prices.html`) lists every carbon tax and emissions trading system (ETS) on the
+[World Bank Carbon Pricing Dashboard](https://carbonpricingdashboard.worldbank.org/compliance/price): its price in US$ per tonne,
+the price in local currency, the share of the jurisdiction's emissions it covers, and a small chart of its price over time.
+Visitors can search and filter by type and region, and show instruments that have ended. It links to the ETS and carbon tax
+guides and to the official sources.
+
+It is built separately from the news code, by `src/radar/carbon_prices.py`, from one data file, `data/carbon_prices.json`.
+
+How fresh it is: the World Bank updates the dashboard in full each May, with its
+[State and Trends of Carbon Pricing](https://www.worldbank.org/en/publication/state-and-trends-of-carbon-pricing) report, and at irregular
+times in between. Prices are as of 1 April each year, not daily market prices. The *Carbon prices page* workflow checks for new
+data on the 1st of each month (or when you press "Run workflow"). It changes the page's "Updated" date only when the figures change.
+
+The dashboard has bot protection, so the monthly check may be turned away. When that happens, the saved data is kept and the workflow
+log says so. To refresh by hand:
+
+1. Open the [compliance price page](https://carbonpricingdashboard.worldbank.org/compliance/price) in a browser and save it
+   (File > Save Page As, "Webpage, HTML only").
+2. Run `PYTHONPATH=src python -m radar.carbon_prices --from-html ~/Downloads/price.html --release "May 2027"`, naming the release shown on
+   the dashboard's [About page](https://carbonpricingdashboard.worldbank.org/about-us#download-data).
+3. Commit `data/carbon_prices.json` and `docs/carbon-prices.html`.
+
+To preview locally: `PYTHONPATH=src python -m radar.carbon_prices && open docs/carbon-prices.html`.
 
 ## Roadmap
 

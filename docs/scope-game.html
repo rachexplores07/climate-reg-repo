@@ -26,8 +26,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 a{color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
-/* site tabs: Briefing | Carbon Concepts 101 | Emissions game */
-.tabs{display:flex;gap:4px 26px;padding-top:14px;border-bottom:1px solid var(--line);font-size:14px;font-weight:600}
+/* site tabs: Briefing | Carbon Concepts 101 | Emissions game | Carbon prices */
+.tabs{display:flex;gap:4px 26px;padding-top:14px;border-bottom:1px solid var(--line);font-size:14px;font-weight:600;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
 .tabs a{text-decoration:none;color:var(--muted);padding:8px 0 9px;min-height:40px;display:inline-flex;align-items:center;border-bottom:2px solid transparent;margin-bottom:-1px}
 .tabs a:hover{color:var(--ink)}
 .tabs a[aria-current=page]{color:var(--ink);border-bottom-color:var(--accent)}
@@ -100,7 +100,7 @@ footer p{margin:0 0 6px}
 .figs{border-left:0;padding-left:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;border-top:1px solid var(--line);padding-top:12px}
 .figs li{flex-direction:column-reverse;align-items:flex-start;gap:0;border:0;padding:0}
 .key dl{grid-template-columns:1fr;gap:4px}.key dd{margin-bottom:8px}}
-@media (max-width:600px){.mast{padding-top:24px}.controls{width:100%}.controls label{flex:1 1 140px}.controls select{width:100%;min-width:0}
+@media (max-width:600px){.tabs{gap:4px 18px}.mast{padding-top:24px}.controls{width:100%}.controls label{flex:1 1 140px}.controls select{width:100%;min-width:0}
 #note{font-size:17px}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.cat-h h2{font-size:24px}.list{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 
@@ -301,7 +301,7 @@ p.bad{margin:6px 0 0}
 .g-buckets{grid-template-columns:1fr}.g-row{grid-template-columns:1fr}.mast .figs{gap:20px}.g-keys{display:none}}
 @media (prefers-reduced-motion:reduce){.seg{transition:none}}
 </style></head><body><div class="wrap" id="top">
-<nav class="tabs" aria-label="Site"><a href="index.html">Weekly briefing</a><a href="explainers.html">Carbon Concepts 101</a><a href="scope-game.html" aria-current="page">Emissions game</a></nav>
+<nav class="tabs" aria-label="Site"><a href="index.html">Weekly briefing</a><a href="explainers.html">Carbon Concepts 101</a><a href="scope-game.html" aria-current="page">Emissions game</a><a href="carbon-prices.html">Carbon prices</a></nav>
 <header class="mast"><div><p class="kicker">Climate Regulations Radar · The emissions accounting game</p>
 <h1>Grounds for Change</h1><div class="meta">3 rounds · 12 activities · about 10 minutes · Updated <time datetime="2026-12-05">5 December 2026</time></div></div>
 <ul class="figs" aria-label="Your progress"><li><span>Round</span><b id="f-round">1 of 3</b></li>

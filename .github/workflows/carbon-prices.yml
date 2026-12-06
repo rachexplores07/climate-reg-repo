@@ -1,0 +1,64 @@
+name: Carbon prices page
+
+# Checks the World Bank Carbon Pricing Dashboard for new carbon tax and ETS prices once a month,
+# and rebuilds docs/carbon-prices.html whenever its data or code changes. Separate from the news digest.
+# The World Bank updates the data in full each May and at irregular times in between, so most runs
+# find nothing new and commit nothing. If the dashboard's bot protection turns the job away, the
+# saved data is kept and the log says so: refresh by hand with --from-html (see README).
+on:
+  schedule:
+    - cron: "41 6 1 * *"   # 1st of each month, 06:41 UTC
+  push:
+    branches: [main]
+    paths:
+      - "data/carbon_prices.json"
+      - "src/radar/carbon_prices.py"
+      - "src/radar/render.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: digest            # shared with the other page jobs, so they never push at once
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: pip install -r requirements.txt
+
+      - name: Test
+        run: python -m pytest -q tests
+
+      - name: Check for new World Bank data and build the page
+        env:
+          PYTHONPATH: src
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            python -m radar.carbon_prices
+          else
+            python -m radar.carbon_prices --refresh
+          fi
+
+      - name: Commit
+        run: |
+          git config user.name  "climate-reg-radar[bot]"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/carbon_prices.json docs/carbon-prices.html
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Update carbon prices page"
+            git pull --rebase
+            git push
+          fi
