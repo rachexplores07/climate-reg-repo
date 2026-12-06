@@ -37,7 +37,7 @@ def build_messages(week: str, note: str, items: list[Item], url: str | None,
                    labels: dict[str, str] | None = None, include_fyi: bool = False) -> list[str]:
     """Telegram-flavoured HTML grouped by category, split into messages that fit the size limit."""
     labels = labels or {}
-    head = f"<b>🌍 Climate Regulations Radar · {escape(week)}</b>\n\n<i>{escape(note)}</i>\n"
+    head = f"<b>🌍 The Climate Decoder · Weekly Radar · {escape(week)}</b>\n\n<i>{escape(note)}</i>\n"
     blocks: list[str] = []
     order = list(labels) + sorted({i.category for i in items} - set(labels))
     for cat in order:

@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Carbon Concepts 101 · Climate Regulations Radar</title>
+<title>Carbon Concepts 101 · The Climate Decoder</title>
 <meta name="description" content="Plain-language guides, with diagrams and official sources, to the carbon ideas behind the weekly briefing: from Scope 1, 2 and 3, net zero and carbon pricing to COPs, the Paris Agreement and the SDGs.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Text&display=swap">
@@ -26,11 +26,17 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 a{color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
-/* site tabs: Briefing | Carbon Concepts 101 | Emissions game */
-.tabs{display:flex;gap:4px 26px;padding-top:14px;border-bottom:1px solid var(--line);font-size:14px;font-weight:600}
+/* site title, then tabs: Weekly Radar | Carbon Concepts 101 | Emissions game */
+.site{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;padding-top:18px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-family:"Libre Caslon Text",Georgia,serif;font-size:24px;line-height:1.1;color:var(--ink)}
+.brand svg{width:30px;height:30px;flex:none}
+.brand .mk-c{fill:var(--accent)}.brand .mk-l{stroke:var(--bg);stroke-width:3;stroke-linecap:round;fill:none}
+.tagline{font-size:13px;color:var(--muted)}
+.tabs{display:flex;flex-wrap:wrap;gap:4px 26px;padding-top:6px;border-bottom:1px solid var(--line);font-size:14px;font-weight:600}
 .tabs a{text-decoration:none;color:var(--muted);padding:8px 0 9px;min-height:40px;display:inline-flex;align-items:center;border-bottom:2px solid transparent;margin-bottom:-1px}
 .tabs a:hover{color:var(--ink)}
 .tabs a[aria-current=page]{color:var(--ink);border-bottom-color:var(--accent)}
+@media (max-width:480px){.tabs{gap:4px 16px;font-size:13px}}
 
 /* masthead */
 .mast{padding:36px 0 18px;border-bottom:3px double var(--ink);display:flex;flex-wrap:wrap;gap:18px 32px;align-items:flex-end;justify-content:space-between}
@@ -175,8 +181,8 @@ footer p{margin:0 0 6px}
 .ex-fig{margin-inline:-12px;padding:16px 10px 12px;overflow-x:auto;overscroll-behavior-x:contain}
 .ex-fig .dg{min-width:540px}.ex-fig figcaption:after{content:" Swipe sideways to see all of it."}}
 </style></head><body><div class="wrap" id="top">
-<nav class="tabs" aria-label="Site"><a href="index.html">Weekly briefing</a><a href="explainers.html" aria-current="page">Carbon Concepts 101</a><a href="scope-game.html">Emissions game</a></nav>
-<header class="mast"><div><p class="kicker">Climate Regulations Radar</p>
+<div class="site"><a class="brand" href="index.html"><svg viewBox="0 0 30 30" aria-hidden="true" focusable="false"><circle cx="15" cy="15" r="15" class="mk-c"/><path d="M8 10h14M8 15h9M8 20h12" class="mk-l"/></svg><span>The Climate Decoder</span></a><span class="tagline">Climate rules and carbon ideas, in plain language</span></div><nav class="tabs" aria-label="Site"><a href="index.html">Weekly Radar</a><a href="explainers.html" aria-current="page">Carbon Concepts 101</a><a href="scope-game.html">Emissions game</a></nav>
+<header class="mast"><div><p class="kicker">Plain-language guides</p>
 <h1>Carbon Concepts 101</h1><div class="meta">16 guides · Last updated <time datetime="2026-12-05">5 December 2026</time> · Plain language, no prior knowledge needed</div></div></header>
 <section class="lead ex-lead" aria-label="About these guides">
 <div><p id="note">The weekly briefing uses terms like ETS, CBAM, Scope 3 and COP a lot. These short guides explain what each one means,

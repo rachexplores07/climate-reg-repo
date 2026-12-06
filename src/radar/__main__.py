@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="Build the weekly Climate Regulations Radar digest.")
+    ap = argparse.ArgumentParser(description="Build the weekly The Climate Decoder digest.")
     ap.add_argument("--days", type=int, default=7, help="look-back window in days (default 7)")
     ap.add_argument("--max-items", type=int, default=40, help="cap on items in the digest")
     ap.add_argument("--per-category", type=int, default=10, help="cap on items per category")

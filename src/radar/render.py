@@ -16,7 +16,9 @@ from .models import Item
 
 log = logging.getLogger(__name__)
 
-SITE_TITLE = "Climate Regulations Radar"
+SITE_TITLE = "The Climate Decoder"
+SITE_TAGLINE = "Climate rules and carbon ideas, in plain language"
+BRIEFING_TITLE = "Weekly Radar"
 IMPACT_LABEL = {"high": "High impact", "medium": "Watch", "low": "FYI"}
 
 # Groups the country/region tags from config/topics.yaml into the page's Region dropdown.
@@ -45,7 +47,7 @@ def by_category(items: list[Item], labels: dict[str, str]) -> list[tuple[str, li
 # ---------- Markdown ----------
 
 def to_markdown(week: str, note: str, cat_notes: dict[str, str], items: list[Item], labels: dict[str, str]) -> str:
-    lines = [f"# {SITE_TITLE} — {week}", "", f"_{note}_", ""]
+    lines = [f"# {SITE_TITLE} · {BRIEFING_TITLE} — {week}", "", f"_{note}_", ""]
     for key, group in by_category(items, labels):
         lines += [f"## {labels[key]} ({len(group)})", ""]
         if cat_notes.get(key):
@@ -138,11 +140,17 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 a{color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
-/* site tabs: Briefing | Carbon Concepts 101 | Emissions game */
-.tabs{display:flex;gap:4px 26px;padding-top:14px;border-bottom:1px solid var(--line);font-size:14px;font-weight:600}
+/* site title, then tabs: Weekly Radar | Carbon Concepts 101 | Emissions game */
+.site{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;padding-top:18px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-family:"Libre Caslon Text",Georgia,serif;font-size:24px;line-height:1.1;color:var(--ink)}
+.brand svg{width:30px;height:30px;flex:none}
+.brand .mk-c{fill:var(--accent)}.brand .mk-l{stroke:var(--bg);stroke-width:3;stroke-linecap:round;fill:none}
+.tagline{font-size:13px;color:var(--muted)}
+.tabs{display:flex;flex-wrap:wrap;gap:4px 26px;padding-top:6px;border-bottom:1px solid var(--line);font-size:14px;font-weight:600}
 .tabs a{text-decoration:none;color:var(--muted);padding:8px 0 9px;min-height:40px;display:inline-flex;align-items:center;border-bottom:2px solid transparent;margin-bottom:-1px}
 .tabs a:hover{color:var(--ink)}
 .tabs a[aria-current=page]{color:var(--ink);border-bottom-color:var(--accent)}
+@media (max-width:480px){.tabs{gap:4px 16px;font-size:13px}}
 
 /* masthead */
 .mast{padding:36px 0 18px;border-bottom:3px double var(--ink);display:flex;flex-wrap:wrap;gap:18px 32px;align-items:flex-end;justify-content:space-between}
@@ -353,28 +361,34 @@ render();
 """
 
 
-TABS = [("index.html", "Weekly briefing"), ("explainers.html", "Carbon Concepts 101"), ("scope-game.html", "Emissions game")]
+TABS = [("index.html", BRIEFING_TITLE), ("explainers.html", "Carbon Concepts 101"), ("scope-game.html", "Emissions game")]
+
+
+MARK = ('<svg viewBox="0 0 30 30" aria-hidden="true" focusable="false"><circle cx="15" cy="15" r="15" class="mk-c"/>'
+        '<path d="M8 10h14M8 15h9M8 20h12" class="mk-l"/></svg>')
 
 
 def site_tabs(active: str) -> str:
     """The tab row at the top of every page; `active` is the page's file name."""
     links = "".join(f'<a href="{href}"' + (' aria-current="page"' if href == active else "") + f">{label}</a>"
                     for href, label in TABS)
-    return f'<nav class="tabs" aria-label="Site">{links}</nav>'
+    brand = (f'<div class="site"><a class="brand" href="index.html">{MARK}<span>{escape(SITE_TITLE)}</span></a>'
+             f'<span class="tagline">{escape(SITE_TAGLINE)}</span></div>')
+    return f'{brand}<nav class="tabs" aria-label="Site">{links}</nav>'
 
 
 def to_html(site: dict) -> str:
     data = json.dumps(site, ensure_ascii=False).replace("</", "<\\/")
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{escape(SITE_TITLE)}</title>
+<title>{escape(BRIEFING_TITLE)} · {escape(SITE_TITLE)}</title>
 <meta name="description" content="Weekly AI-summarised briefing on emissions accounting, decarbonisation and climate policy from reputable sources.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Text&display=swap">
 <style>{CSS}</style></head><body><div class="wrap">
 {site_tabs("index.html")}
 <header class="mast"><div><p class="kicker">Weekly briefing on climate regulation and decarbonisation</p>
-<h1>{escape(SITE_TITLE)}</h1><div class="meta" id="meta"></div></div>
+<h1>{escape(BRIEFING_TITLE)}</h1><div class="meta" id="meta"></div></div>
 <div class="controls">
 <label>Year<select id="year"></select></label>
 <label>Week<select id="week"></select></label>
