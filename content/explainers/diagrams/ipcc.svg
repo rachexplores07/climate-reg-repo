@@ -1,0 +1,14 @@
+<svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dg-ipcc-t">
+<title id="dg-ipcc-t">Published research is assessed by three IPCC working groups, combined into a synthesis report whose summary governments approve, and then used in the UN talks and in national and company targets.</title>
+<defs><marker id="dg-ipcc-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="f-ink"/></marker></defs>
+<rect x="0" y="100" width="110" height="80" rx="4" class="f-soft s-ink"/><text x="55" y="134" class="b mid">Thousands</text><text x="55" y="156" class="sm mid">of studies</text>
+<rect x="150" y="10" width="170" height="70" rx="4" class="f-c1"/><text x="235" y="40" class="b w mid">Working Group I</text><text x="235" y="62" class="sm w mid">physical science</text>
+<rect x="150" y="105" width="170" height="70" rx="4" class="f-c1"/><text x="235" y="135" class="b w mid">Working Group II</text><text x="235" y="157" class="sm w mid">impacts, adaptation</text>
+<rect x="150" y="200" width="170" height="70" rx="4" class="f-c1"/><text x="235" y="230" class="b w mid">Working Group III</text><text x="235" y="252" class="sm w mid">cutting emissions</text>
+<path d="M110 140L146 45" class="s-ink" marker-end="url(#dg-ipcc-a)"/><path d="M110 140H146" class="s-ink" marker-end="url(#dg-ipcc-a)"/><path d="M110 140L146 235" class="s-ink" marker-end="url(#dg-ipcc-a)"/>
+<path d="M320 45L366 128" class="s-ink" marker-end="url(#dg-ipcc-a)"/><path d="M320 140H366" class="s-ink" marker-end="url(#dg-ipcc-a)"/><path d="M320 235L366 152" class="s-ink" marker-end="url(#dg-ipcc-a)"/>
+<rect x="370" y="100" width="110" height="80" rx="4" class="f-acc"/><text x="425" y="128" class="b w mid">Synthesis</text><text x="425" y="150" class="sm w mid">approved by</text><text x="425" y="168" class="sm w mid">governments</text>
+<path d="M480 140H514" class="s-ink" marker-end="url(#dg-ipcc-a)"/>
+<text x="600" y="108" class="sm b end">UN talks</text><text x="600" y="136" class="sm b end">carbon</text><text x="600" y="154" class="sm b end">budgets</text><text x="600" y="182" class="sm b end">targets</text>
+<text x="300" y="296" class="sm m mid">One full cycle takes about 6 to 7 years</text>
+</svg>

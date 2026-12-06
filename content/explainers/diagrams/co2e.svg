@@ -1,0 +1,14 @@
+<svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dg-co2e-t">
+<title id="dg-co2e-t">One tonne of each gas in CO2e: carbon dioxide 1, methane about 28, nitrous oxide about 265, sulphur hexafluoride about 23,500.</title>
+<text x="0" y="22" class="b">1 tonne of gas</text><text x="210" y="22" class="b">= tonnes of CO2e</text>
+<text x="0" y="74">Carbon dioxide</text><text x="0" y="94" class="sm m">burning fuel</text>
+<rect x="210" y="60" width="6" height="30" rx="2" class="f-ink"/><text x="226" y="81" class="b">1</text>
+<text x="0" y="134">Methane</text><text x="0" y="154" class="sm m">cattle, landfill, gas leaks</text>
+<rect x="210" y="120" width="56" height="30" rx="2" class="f-acc"/><text x="276" y="141" class="b act">about 28</text>
+<text x="0" y="194">Nitrous oxide</text><text x="0" y="214" class="sm m">fertiliser</text>
+<rect x="210" y="180" width="170" height="30" rx="2" class="f-c1"/><text x="390" y="201" class="b c1t">about 265</text>
+<text x="0" y="254">SF6</text><text x="0" y="274" class="sm m">electrical switchgear</text>
+<path d="M210 240H548L540 255L552 270H210Z" class="f-c3"/><path d="M556 240L548 255L560 270" class="s-c3"/>
+<text x="380" y="261" class="b w mid">about 23,500</text>
+<text x="600" y="296" class="sm m end">bars not to scale beyond methane</text>
+</svg>

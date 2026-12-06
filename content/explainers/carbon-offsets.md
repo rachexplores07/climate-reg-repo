@@ -1,7 +1,7 @@
 ---
 title: Carbon offsets and credits
 short: A carbon credit represents one tonne of CO2e kept out of, or taken out of, the atmosphere by a project, which someone else can buy to balance out their own emissions.
-group: Step 4 · Carbon credits
+group: Step 6 · Balance what's left
 order: 50
 figure: How a carbon credit is made, and what makes a good one.
 facts:
@@ -9,7 +9,7 @@ facts:
   - [Two kinds, Avoidance and removal]
   - [Two markets, Voluntary and compliance]
   - [Main quality test, "Would the cut have happened anyway?"]
-related: [ets, scope-emissions, carbon-tax]
+related: [net-zero, article-6, sbti, ets]
 sources:
   - [ICVCM Core Carbon Principles, https://icvcm.org/core-carbon-principles/]
   - [Science Based Targets initiative, https://sciencebasedtargets.org/]

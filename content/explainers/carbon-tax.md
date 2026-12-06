@@ -1,7 +1,7 @@
 ---
 title: Carbon tax
 short: A fixed charge on each tonne of greenhouse gas emitted, set by the government, so the price is known in advance but the amount of emissions cut is not.
-group: Step 2 · Pricing carbon
+group: Step 4 · Put a price on it
 order: 30
 figure: A carbon tax compared with emissions trading.
 facts:

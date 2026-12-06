@@ -127,7 +127,8 @@ Plain paragraphs, `## ` subheadings, `- ` or `1. ` lists, **bold**, *italic* and
 To add a diagram, save an SVG as `content/explainers/diagrams/net-zero.svg` (same name as the guide). It is placed
 under the guide's one-line answer and can use the page's colours through classes such as `f-acc` and `s-ink`: copy
 one of the starter diagrams as a template so it also works in dark mode. The four-step "big picture" strip at the top
-of the page is set in `content/explainers/_overview.yaml`; add the new guide's file name to a step's `links`.
+of the page are set in `content/explainers/_overview.yaml`: one for how climate rules reach a company, one for the global rules
+(COPs, Paris, the SDGs). Add the new guide's file name to a step's `links`, and it appears under that strip.
 
 You can do all of this straight in GitHub's web editor. When the change reaches `main`, the *Carbon Concepts 101 page* workflow
 rebuilds the page within a minute or two (the weekly digest also rebuilds it). Files whose name starts with `_` are

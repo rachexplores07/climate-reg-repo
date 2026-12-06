@@ -1,0 +1,11 @@
+<svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dg-cb-t">
+<title id="dg-cb-t">Of the 500 billion tonne 1.5°C budget from 2020, about 370 billion tonnes were used by the start of 2026, leaving about 130 billion tonnes, roughly three years of emissions.</title>
+<text x="0" y="22" class="b">The 1.5°C carbon budget</text><text x="0" y="44" class="sm m">billion tonnes of CO2, 50% chance</text>
+<text x="0" y="86" class="sm m">Start of 2020</text>
+<rect x="0" y="96" width="600" height="44" rx="4" class="f-soft s-ink"/><text x="300" y="124" class="b mid">500</text>
+<text x="0" y="182" class="sm m">Start of 2026</text>
+<rect x="0" y="192" width="444" height="44" rx="4" class="f-ink op"/><text x="222" y="220" class="b mid">used: about 370</text>
+<rect x="448" y="192" width="152" height="44" rx="4" class="f-high"/><text x="524" y="220" class="b w mid">left: 130</text>
+<path d="M448 248h152" class="s-high"/><path d="M486 244v8M524 244v8M562 244v8" class="s-high"/>
+<text x="524" y="274" class="sm hit b mid">about 3 years at</text><text x="524" y="293" class="sm hit b mid">today's emissions</text>
+</svg>

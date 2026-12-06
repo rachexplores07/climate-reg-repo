@@ -1,0 +1,14 @@
+<svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dg-a6-t">
+<title id="dg-a6-t">Country B cuts one tonne and sells it to country A. A subtracts the tonne from its tally and B adds it back to its own, so the tonne is counted once.</title>
+<defs><marker id="dg-a6-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="f-ink"/></marker></defs>
+<rect x="0" y="20" width="200" height="150" rx="6" class="f-soft s-c1"/><text x="100" y="52" class="b c1t mid">Country A</text><text x="100" y="74" class="sm m mid">the buyer</text>
+<rect x="400" y="20" width="200" height="150" rx="6" class="f-soft s-c3"/><text x="500" y="52" class="b c3t mid">Country B</text><text x="500" y="74" class="sm m mid">the seller</text>
+<rect x="455" y="96" width="90" height="44" rx="4" class="f-c3"/><text x="500" y="124" class="b w mid">1 t cut</text>
+<path d="M392 80H212" class="s-ink thick" marker-end="url(#dg-a6-a)"/><text x="300" y="70" class="sm b mid">credit (ITMO)</text>
+<path d="M212 130H392" class="s-ink dash" marker-end="url(#dg-a6-a)"/><text x="300" y="150" class="sm m mid">payment</text>
+<text x="100" y="124" class="b c1t mid">counts −1 t</text><text x="100" y="146" class="sm m mid">toward its NDC</text>
+<text x="0" y="214" class="b">Corresponding adjustment</text>
+<text x="0" y="240" class="sm">B adds the tonne back to its own tally,</text>
+<text x="0" y="262" class="sm">so only A can claim it. One tonne, counted once.</text>
+<text x="600" y="214" class="b end">Article 6.4</text><text x="600" y="240" class="sm end">The same idea, run by the UN,</text><text x="600" y="262" class="sm end">with credits for approved projects</text>
+</svg>
