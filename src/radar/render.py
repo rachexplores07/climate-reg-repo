@@ -225,6 +225,47 @@ footer p{margin:0 0 6px}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 """
 
+# "Download PDF": a button that opens the browser's print dialog, where visitors choose
+# "Save as PDF". The print stylesheet below turns the current view (with its filters) into a
+# clean briefing: light colours, no controls, every story shown, and each source's address printed.
+PRINT_CSS = """
+.pdf-btn{font:inherit;font-size:14px;font-weight:600;color:var(--accent);background:var(--bg);border:1px solid var(--line);border-radius:6px;
+min-height:44px;padding:8px 14px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;align-self:flex-end}
+.pdf-btn:hover{border-color:var(--accent)}.pdf-btn svg{width:16px;height:16px;flex:none}
+.print-only{display:none}
+@media print{
+@page{size:A4;margin:16mm 15mm 18mm}
+:root,:root[data-theme]{color-scheme:light !important}
+html,body{background:#fff;color:#14161a;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-size:10.5pt;line-height:1.45}
+.wrap{max-width:none;padding:0}
+.tabs,.controls,.pdf-btn,.jump,.key,.more,noscript,.thin{display:none !important}
+.print-only{display:block}
+.site{padding-top:0}.brand{font-size:15pt}.brand svg{width:22px;height:22px}
+.mast{padding:14pt 0 10pt;display:block}
+h1{font-size:28pt}
+.p-filters{margin-top:6pt;font-size:9.5pt;color:#14161a}
+.p-filters b{font-weight:600}
+.lead{display:block;padding:12pt 0 10pt}
+#note{font-size:12pt;max-width:none}
+.figs{display:flex;flex-wrap:wrap;gap:4pt 18pt;border:0;border-top:1px solid var(--line);padding:6pt 0 0;margin-top:10pt}
+.figs li{border:0;padding:0;gap:5pt;font-size:9pt}.figs b{font-size:12pt}
+.cat{padding:16pt 0 4pt;break-before:auto}
+.cat-h{break-after:avoid}.cat-h h2{font-size:17pt}
+.cat-note{font-size:10pt;break-after:avoid}
+.list{display:block;margin-top:6pt}
+.item{padding:9pt 0 10pt;break-inside:avoid}
+.item h3,.item.fyi h3{font-size:11.5pt}
+.item h3 a{text-decoration:none}
+.sum,.item.fyi .sum{font-size:10pt;color:#14161a;margin-top:5pt}
+.why{font-size:9.5pt;margin-top:4pt}
+.p-url{display:block;margin-top:4pt;font-size:9pt;font-weight:600;color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.cat:has(.empty){display:none}
+footer{padding:14pt 0 0;font-size:8.5pt;max-width:none}
+footer p:nth-child(2){display:none}
+}
+"""
+
 JS = r"""
 {
 const D = JSON.parse(document.getElementById('radar-data').textContent);
@@ -237,6 +278,7 @@ const MEANS = {high: 'A binding rule, law or policy was adopted, changed, delaye
   medium: 'A consultation, draft, proposal, guidance or major report that may become binding',
   low: 'Background: commentary, analysis, events or company news'};
 const opened = new Set();
+let printing = false;
 const weeks = Object.keys(D.weeks).sort().reverse();
 const yearOf = w => w.slice(0, 4);
 const years = [...new Set(weeks.map(yearOf))];
@@ -289,6 +331,8 @@ function story(i, w) {
     if (i.thin) { const t = el('span', 'thin', 'Limited detail at source'); t.title = 'The feed gave little detail. Check the original article.'; s.append(t); }
     it.append(s); }
   if (i.why) { const q = el('p', 'why'); q.append(el('b', null, 'Why it matters: '), i.why); it.append(q); }
+  if (i.link) { let host = ''; try { host = new URL(i.link).hostname.replace(/^www\./, ''); } catch (e) {}
+    const u = el('a', 'p-url print-only', 'Read the original' + (host ? ` at ${host}` : '') + ' ↗'); u.href = i.link; it.append(u); }
   return it;
 }
 
@@ -315,6 +359,11 @@ function render() {
        : m === 'rules' ? 'Summaries from feed text' : 'Archive view')
     + ' · Approved publishers only' + (one && one.excluded ? ` · ${one.excluded} marketing or opinion items screened out` : '');
 
+  const sel = id => $(id).selectedOptions[0].textContent;
+  $('#p-filters').innerHTML = '';
+  [['Week', w === 'all' ? (y === 'all' ? 'All weeks' : `All weeks of ${y}`) : `${w.slice(0, 4)} · ${fmtWeek(w)}`],
+   ['Region', sel('#region')], ['Country', sel('#place')], ['Impact', sel('#impact')]]
+    .forEach(([k, v], n) => $('#p-filters').append(n ? ' · ' : '', el('b', null, k + ': '), v));
   const jump = $('#jump'), main = $('#cats'); jump.innerHTML = ''; main.innerHTML = '';
   D.categories.forEach((c, idx) => {
     const list = items.filter(i => i.category === c.key)
@@ -331,7 +380,7 @@ function render() {
     const cn = one && !filtered && one.cat_notes[c.key];
     if (cn) sec.append(el('p', 'cat-note', cn));
     if (!list.length) { sec.append(el('div', 'empty', 'No stories for this selection.')); main.append(sec); return; }
-    const body = el('div', 'list'), all = opened.has(c.key);
+    const body = el('div', 'list'), all = printing || opened.has(c.key);
     (all ? list : list.slice(0, SHOW)).forEach(i => body.append(story(i, w)));
     sec.append(body);
     if (!all && list.length > SHOW) {
@@ -353,6 +402,11 @@ const sc = s.get('country'), sr = s.get('region') || (sc && sc !== 'all' && tags
 if ([...$('#region').options].some(o => o.value === sr)) $('#region').value = sr;
 fillCountries(); if (sc && [...$('#place').options].some(o => o.value === sc)) $('#place').value = sc;
 if (['high', 'medium', 'low'].includes(s.get('impact'))) $('#impact').value = s.get('impact');
+const pageTitle = document.title;
+addEventListener('beforeprint', () => { printing = true; render(); const w = $('#week').value;
+  document.title = `${D.title} - Weekly Radar` + (w === 'all' ? '' : ` ${w}`); });
+addEventListener('afterprint', () => { printing = false; render(); document.title = pageTitle; });
+$('#pdf').addEventListener('click', () => print());
 $('#year').addEventListener('change', () => { fillWeeks(); render(); });
 $('#region').addEventListener('change', () => { fillCountries(); opened.clear(); render(); });
 ['#week', '#place', '#impact'].forEach(q => $(q).addEventListener('change', () => { opened.clear(); render(); }));
@@ -366,6 +420,10 @@ TABS = [("index.html", BRIEFING_TITLE), ("explainers.html", "Carbon Concepts 101
 
 MARK = ('<svg viewBox="0 0 30 30" aria-hidden="true" focusable="false"><circle cx="15" cy="15" r="15" class="mk-c"/>'
         '<path d="M8 10h14M8 15h9M8 20h12" class="mk-l"/></svg>')
+
+
+PDF_ICON = ('<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" '
+            'stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M2.5 13.5h11"/></svg>')
 
 
 def site_tabs(active: str) -> str:
@@ -385,10 +443,11 @@ def to_html(site: dict) -> str:
 <meta name="description" content="Weekly AI-summarised briefing on emissions accounting, decarbonisation and climate policy from reputable sources.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Text&display=swap">
-<style>{CSS}</style></head><body><div class="wrap">
+<style>{CSS}{PRINT_CSS}</style></head><body><div class="wrap">
 {site_tabs("index.html")}
 <header class="mast"><div><p class="kicker">Weekly briefing on climate regulation and decarbonisation</p>
-<h1>{escape(BRIEFING_TITLE)}</h1><div class="meta" id="meta"></div></div>
+<h1>{escape(BRIEFING_TITLE)}</h1><div class="meta" id="meta"></div>
+<p class="p-filters print-only" id="p-filters"></p></div>
 <div class="controls">
 <label>Year<select id="year"></select></label>
 <label>Week<select id="week"></select></label>
@@ -396,6 +455,7 @@ def to_html(site: dict) -> str:
 <label>Country<select id="place"></select></label>
 <label>Impact<select id="impact"><option value="all">All ratings</option><option value="high">High impact</option>
 <option value="medium">Watch</option><option value="low">FYI</option></select></label>
+<button type="button" class="pdf-btn" id="pdf" title="Opens your print dialog. Choose Save as PDF. The PDF follows the filters you have set.">{PDF_ICON}Download PDF</button>
 </div></header>
 <section class="lead" aria-labelledby="note-h">
 <div><h2 id="note-h">This week</h2><p id="note"></p></div>
