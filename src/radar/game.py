@@ -1,4 +1,4 @@
-"""Build the Scope 1, 2 and 3 game (docs/scope-game.html) from content/game/scope-game.yaml.
+"""Build Grounds for Change, the emissions accounting game (docs/scope-game.html) from content/game/scope-game.yaml.
 
 Visitors play the new Head of Sustainability at a fictional company: they sort its activities into
 scopes, work out tonnes from activity data and emission factors, then spend a budget to cut the
@@ -23,7 +23,7 @@ from .render import CSS, SITE_TITLE, site_tabs
 
 log = logging.getLogger(__name__)
 
-PAGE_TITLE = "The Scope 1, 2 and 3 game"
+PAGE_TITLE = "Grounds for Change"
 GAME_FILE = Path("content") / "game" / "scope-game.yaml"
 JS = (Path(__file__).with_name("scope_game.js")).read_text(encoding="utf-8")
 
@@ -308,7 +308,7 @@ def page_html(game: dict) -> str:
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Text&display=swap">
 <style>{CSS}{GAME_CSS}</style></head><body><div class="wrap" id="top">
 {site_tabs("scope-game.html")}
-<header class="mast"><div><p class="kicker">{escape(SITE_TITLE)} · Try it yourself</p>
+<header class="mast"><div><p class="kicker">{escape(SITE_TITLE)} · The emissions accounting game</p>
 <h1>{escape(PAGE_TITLE)}</h1><div class="meta">3 rounds · {n} activities · about 10 minutes</div></div>
 <ul class="figs" aria-label="Your progress"><li><span>Round</span><b id="f-round">1 of 3</b></li>
 <li><span>Score</span><b id="f-score">0</b></li><li><span id="f-inv-l">Activities sorted</span><b id="f-inv">0 of {n}</b></li></ul></header>

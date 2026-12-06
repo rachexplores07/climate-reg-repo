@@ -98,11 +98,11 @@ If the secrets aren't set, the Telegram step is skipped. If sending fails, the r
 - **Categories:** edit keywords, or add a new category block, in `config/topics.yaml`. The AI picks up new categories automatically from their `label` and `description`.
 - **Schedule:** edit the `cron` line in `.github/workflows/weekly-digest.yml`.
 - **Carbon Concepts 101:** each plain-language guide on that tab is one Markdown file in `content/explainers/`, with an optional diagram (see below).
-- **Scope game:** the company, activities, emission factors and cut-the-footprint options for the Scope 1, 2 and 3 game are all in `content/game/scope-game.yaml` (see below).
+- **Emissions game:** the company, activities, emission factors and cut-the-footprint options for the emissions accounting game are all in `content/game/scope-game.yaml` (see below).
 
 ### Add or edit a Carbon Concepts 101 guide
 
-The site has three tabs: **Weekly briefing** (`docs/index.html`), **Carbon Concepts 101** (`docs/explainers.html`) and the **Scope game** (`docs/scope-game.html`). To add a guide,
+The site has three tabs: **Weekly briefing** (`docs/index.html`), **Carbon Concepts 101** (`docs/explainers.html`) and the **Emissions game** (`docs/scope-game.html`). To add a guide,
 create a file such as `content/explainers/net-zero.md` (the file name becomes its link, `explainers.html#net-zero`):
 
 ```markdown
@@ -133,9 +133,9 @@ You can do all of this straight in GitHub's web editor. When the change reaches 
 rebuilds the page within a minute or two (the weekly digest also rebuilds it). Files whose name starts with `_` are
 treated as drafts and left out. To preview locally: `PYTHONPATH=src python -m radar.explainers && open docs/explainers.html`.
 
-### The Scope 1, 2 and 3 game
+### Grounds for Change: the emissions accounting game
 
-The **Scope game** tab (`docs/scope-game.html`) lets visitors try corporate emissions accounting as the new Head of
+The **Emissions game** tab (`docs/scope-game.html`) lets visitors try corporate emissions accounting as the new Head of
 Sustainability at a fictional coffee company, in three rounds:
 
 1. **Sort the inventory:** put 12 activities into Scope 1, 2 or 3, with instant feedback and the GHG Protocol category.

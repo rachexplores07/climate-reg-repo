@@ -296,7 +296,7 @@ def _article(e: Explainer, titles: dict[str, str]) -> str:
 
 
 PLAY = """<aside class="play" aria-labelledby="play-h"><div><p class="group">Try it yourself</p>
-<h2 id="play-h">The Scope 1, 2 and 3 game</h2>
+<h2 id="play-h">Grounds for Change: the emissions accounting game</h2>
 <p>Play the new Head of Sustainability at a coffee company: sort its activities into scopes, work out its footprint,
 then spend a budget to cut it. About 10 minutes, with illustrative numbers.</p></div>
 <a class="play-go" href="scope-game.html">Play the game</a></aside>"""
