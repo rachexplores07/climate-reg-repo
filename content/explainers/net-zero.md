@@ -19,7 +19,7 @@ sources:
 ---
 ## Net zero for the world
 
-The IPCC found that to limit warming to 1.5°C, global CO2 emissions need to fall by about half by 2030 and reach **net zero around 2050**, with other greenhouse gases following later. "Net" means any emissions still left are balanced by the same amount of CO2 taken out of the air, by forests, soils or technology. Many countries have set national net-zero dates, such as the EU and UK for 2050 and China for 2060.
+The IPCC found that to limit warming to 1.5°C, global CO2 emissions need to fall by about 45% from 2010 levels by 2030 and reach **net zero around 2050**, with other greenhouse gases following later. "Net" means any emissions still left are balanced by the same amount of CO2 taken out of the air, by forests, soils or technology. Many countries have set national net-zero dates, such as the EU and UK for 2050 and China for 2060.
 
 ## Net zero for a company
 
