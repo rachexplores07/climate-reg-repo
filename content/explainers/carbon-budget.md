@@ -3,6 +3,7 @@ title: Carbon budget and 1.5°C
 short: The carbon budget is the total amount of CO2 the world can still emit while keeping warming to a given limit. For 1.5°C it is almost used up.
 group: The science
 order: 110
+updated: 2026-12-05
 figure: The 1.5°C budget from the start of 2020 (IPCC AR6), and what was left at the start of 2026 (Indicators of Global Climate Change, 2026).
 facts:
   - [Left for 1.5°C, "About 130 billion tonnes of CO2 from the start of 2026"]

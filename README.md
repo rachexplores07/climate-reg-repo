@@ -111,6 +111,7 @@ title: Net zero
 short: One sentence that answers the question on its own.
 group: Targets                    # small label above the title (optional)
 order: 60                         # lower numbers come first (optional)
+updated: 2026-12-05               # shown as "Updated 5 December 2026"; change it when you edit (optional)
 facts:                            # "At a glance" rows (optional)
   - [Set by, Companies and governments]
   - [Example, "UK: net zero by 2050"]   # quote text that contains a colon

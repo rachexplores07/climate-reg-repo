@@ -3,6 +3,7 @@ title: The IPCC
 short: The Intergovernmental Panel on Climate Change is the UN body that assesses climate science. Its reports are the shared evidence that governments negotiate from.
 group: The science
 order: 105
+updated: 2026-12-05
 figure: How IPCC reports are made and used.
 facts:
   - [Set up, 1988 by the WMO and UNEP]

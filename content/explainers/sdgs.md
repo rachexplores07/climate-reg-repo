@@ -3,6 +3,7 @@ title: The Sustainable Development Goals
 short: The 17 Sustainable Development Goals are the UN's shared to-do list for 2030, from ending poverty to clean energy. SDG 13 is climate action, and several others depend on it.
 group: The wider goals
 order: 160
+updated: 2026-12-05
 figure: The 17 goals. Climate action (13) is linked most closely to clean energy (7), responsible consumption (12), life below water (14) and life on land (15).
 facts:
   - [Adopted, "September 2015, by all 193 UN member states"]

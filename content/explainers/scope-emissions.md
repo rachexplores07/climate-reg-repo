@@ -3,6 +3,7 @@ title: Scope 1, 2 and 3 emissions
 short: The three buckets companies use to sort their greenhouse gas emissions, from what they burn themselves (Scope 1) to everything in their supply chain and product use (Scope 3).
 group: Step 1 · Measure
 order: 10
+updated: 2026-12-05
 figure: Where a company's emissions come from, sorted into the three scopes.
 facts:
   - [Defined by, The Greenhouse Gas Protocol]

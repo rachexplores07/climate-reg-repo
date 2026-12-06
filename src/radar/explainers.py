@@ -27,6 +27,7 @@ Run on its own (no feeds fetched) to rebuild the explainers page and the briefin
 """
 from __future__ import annotations
 
+import datetime as dt
 import logging
 import re
 from dataclasses import dataclass, field
@@ -55,6 +56,7 @@ class Explainer:
     body: str = ""
     figure: str = ""
     diagram: str = ""
+    updated: dt.date | None = None
 
 
 # ---------- reading ----------
@@ -91,7 +93,28 @@ def parse(path: Path) -> Explainer | None:
                      group=str(meta.get("group") or "").strip(), order=int(meta.get("order", 100)),
                      facts=_pairs(meta.get("facts")), related=[str(r) for r in meta.get("related") or []],
                      sources=_pairs(meta.get("sources")), body=body.strip(),
-                     figure=str(meta.get("figure") or "").strip(), diagram=_diagram(path.parent, path.stem))
+                     figure=str(meta.get("figure") or "").strip(), diagram=_diagram(path.parent, path.stem),
+                     updated=as_date(meta.get("updated"), path.name))
+
+
+def as_date(value, where: str = "") -> dt.date | None:
+    """A YAML date (2026-12-05), or None with a warning if it can't be read."""
+    if not value:
+        return None
+    if isinstance(value, dt.datetime):
+        return value.date()
+    if isinstance(value, dt.date):
+        return value
+    try:
+        return dt.date.fromisoformat(str(value).strip())
+    except ValueError:
+        log.warning("%s: updated date %r is not YYYY-MM-DD", where, value)
+        return None
+
+
+def fmt_date(d: dt.date) -> str:
+    """5 December 2026"""
+    return f"{d.day} {d:%B %Y}"
 
 
 def _diagram(folder: Path, slug: str) -> str:
@@ -222,6 +245,7 @@ EXTRA_CSS = """
 .play h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;font-size:24px;margin:0 0 6px}.play p{margin:0;font-size:15px}
 .play-go{display:inline-flex;align-items:center;min-height:44px;padding:9px 20px;border-radius:6px;background:var(--accent);color:var(--bg);font-weight:600;text-decoration:none;white-space:nowrap}
 .play-go:hover{filter:brightness(1.1)}
+.ex .upd{margin:10px 0 0;font-size:13px;color:var(--muted)}
 .top{display:inline-block;margin-top:6px;font-size:13px;color:var(--muted)}
 @media (max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:30px}.steps:before{display:none}
 .ex-lead,.ex{grid-template-columns:1fr}
@@ -317,7 +341,9 @@ def _article(e: Explainer, titles: dict[str, str]) -> str:
             f'<li><a href="{escape(_safe_url(u))}" target="_blank" rel="noopener">{escape(t)}</a></li>'
             for t, u in e.sources) + "</ul>")
     head = (f'<div class="ex-head">' + (f'<p class="group">{escape(e.group)}</p>' if e.group else "")
-            + f"<h2>{escape(e.title)}</h2>" + (f'<p class="short">{inline(e.short)}</p>' if e.short else "") + "</div>")
+            + f"<h2>{escape(e.title)}</h2>" + (f'<p class="short">{inline(e.short)}</p>' if e.short else "")
+            + (f'<p class="upd">Updated <time datetime="{e.updated.isoformat()}">{fmt_date(e.updated)}</time></p>' if e.updated else "")
+            + "</div>")
     return (f'<article class="ex" id="{escape(e.slug)}" aria-labelledby="{escape(e.slug)}-h">'
             + head.replace("<h2>", f'<h2 id="{escape(e.slug)}-h">', 1)
             + (f'<figure class="ex-fig">{_with_class(e.diagram)}'
@@ -347,6 +373,8 @@ def page_html(explainers: list[Explainer], overview: dict | None = None) -> str:
     body = "\n".join(parts) if explainers else \
         '<p class="empty">No explainers yet. Add a Markdown file to content/explainers/.</p>'
     n = len(explainers)
+    dates = [e.updated for e in explainers if e.updated]
+    last = (f' · Last updated <time datetime="{max(dates).isoformat()}">{fmt_date(max(dates))}</time>') if dates else ""
     parts_line = (f'<p class="meta parts">{len(nav)} parts: ' + " · ".join(nav) + "</p>") if len(nav) > 1 else ""
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -357,7 +385,7 @@ def page_html(explainers: list[Explainer], overview: dict | None = None) -> str:
 <style>{CSS}{EXTRA_CSS}</style></head><body><div class="wrap" id="top">
 {site_tabs("explainers.html")}
 <header class="mast"><div><p class="kicker">{escape(SITE_TITLE)}</p>
-<h1>{escape(PAGE_TITLE)}</h1><div class="meta">{n} guide{'' if n == 1 else 's'} · Plain language, no prior knowledge needed</div></div></header>
+<h1>{escape(PAGE_TITLE)}</h1><div class="meta">{n} guide{'' if n == 1 else 's'}{last} · Plain language, no prior knowledge needed</div></div></header>
 <section class="lead ex-lead" aria-label="About these guides">
 <div><p id="note">The weekly briefing uses terms like ETS, CBAM, Scope 3 and COP a lot. These short guides explain what each one means,
 how it works and why it matters, so the news makes sense without a policy background.</p>

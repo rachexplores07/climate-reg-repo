@@ -19,6 +19,7 @@ intro: >-
   cut it. Sort the company's activities into scopes, work out the tonnes, then spend a budget wisely.
 budget: 1000
 target_pct: 20
+updated: 2026-12-05   # shown on the page as "Updated ..."; change it when you edit the game
 
 activities:
   - id: gas

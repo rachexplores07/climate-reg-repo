@@ -3,6 +3,7 @@ title: Science-based targets
 short: A science-based target is a company's commitment to cut emissions as fast as climate science says is needed to limit warming to 1.5°C. The Science Based Targets initiative (SBTi) checks and approves them.
 group: Step 3 · Set a target
 order: 18
+updated: 2026-12-05
 figure: An illustrative science-based pathway, with a near-term cut by 2030 and net zero by 2050.
 facts:
   - [Run by, Science Based Targets initiative (SBTi)]

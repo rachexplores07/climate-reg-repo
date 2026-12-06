@@ -3,6 +3,7 @@ title: Climate finance and loss and damage
 short: Climate finance is money that helps poorer countries cut emissions and adapt. Loss and damage is help for harm that can no longer be avoided, such as homes lost to rising seas.
 group: Money and markets
 order: 140
+updated: 2026-12-05
 figure: Where climate finance comes from, the main UN funds it flows through, and what it pays for.
 facts:
   - [Finance goal, "At least $300bn a year by 2035, led by developed countries (COP29)"]

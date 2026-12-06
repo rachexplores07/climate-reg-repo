@@ -298,8 +298,11 @@ and parcels to customers downstream (Scope 3)</title>
 
 
 def page_html(game: dict) -> str:
-    data = json.dumps(game, ensure_ascii=False).replace("</", "<\\/")
+    data = json.dumps(game, ensure_ascii=False, default=str).replace("</", "<\\/")
     n = len(game.get("activities", []))
+    from .explainers import as_date, fmt_date  # imported here: explainers imports render, as this module does
+    d = as_date(game.get("updated"), str(GAME_FILE))
+    updated = f' · Updated <time datetime="{d.isoformat()}">{fmt_date(d)}</time>' if d else ""
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(PAGE_TITLE)} · {escape(SITE_TITLE)}</title>
@@ -309,7 +312,7 @@ def page_html(game: dict) -> str:
 <style>{CSS}{GAME_CSS}</style></head><body><div class="wrap" id="top">
 {site_tabs("scope-game.html")}
 <header class="mast"><div><p class="kicker">{escape(SITE_TITLE)} · The emissions accounting game</p>
-<h1>{escape(PAGE_TITLE)}</h1><div class="meta">3 rounds · {n} activities · about 10 minutes</div></div>
+<h1>{escape(PAGE_TITLE)}</h1><div class="meta">3 rounds · {n} activities · about 10 minutes{updated}</div></div>
 <ul class="figs" aria-label="Your progress"><li><span>Round</span><b id="f-round">1 of 3</b></li>
 <li><span>Score</span><b id="f-score">0</b></li><li><span id="f-inv-l">Activities sorted</span><b id="f-inv">0 of {n}</b></li></ul></header>
 <section class="lead g-lead" aria-label="Your role">

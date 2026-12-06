@@ -3,6 +3,7 @@ title: The UNFCCC and COPs
 short: The UN Framework Convention on Climate Change is the 1992 treaty that almost every country has joined. The COP is its yearly summit, where countries negotiate what to do next.
 group: The talks
 order: 120
+updated: 2026-12-05
 figure: Landmark COPs, from the treaty in 1992 to COP32 in 2027.
 facts:
   - [Treaty agreed, "1992, at the Rio Earth Summit"]
