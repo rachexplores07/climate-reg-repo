@@ -156,8 +156,8 @@ actions:
     cost: 400
     s3: -2000
     note: >-
-      Expensive, but it goes after the biggest source. Working with suppliers is how most companies cut Scope 3,
-      and the cut only counts once suppliers report real data.
+      Expensive, but it goes after the biggest source. Working with suppliers is how most companies cut Scope 3.
+      The cut only shows in your inventory once you replace average emission factors with the farms' own data.
   - id: oat
     name: Make oat milk the default, at no extra charge
     detail: Dairy stays on the menu. Most customers keep whatever is the default.
@@ -172,7 +172,8 @@ actions:
     excludes: [recs]
     note: >-
       Under the market-based method your bought electricity now counts as zero, so Scope 2 drops sharply. The
-      location-based figure, which uses the grid average, does not change. Because the farm is new, it adds clean power.
+      location-based figure, which uses the grid average, does not change. The GHG Protocol does not currently require
+      the farm to be new, but because it is, the deal adds clean power to the grid.
   - id: recs
     name: Buy renewable energy certificates
     detail: Certificates from an existing wind farm, bought separately from the power itself.
@@ -180,8 +181,10 @@ actions:
     zero_electricity: true
     excludes: [ppa]
     flag: >-
-      This is allowed, and market-based Scope 2 drops to zero on paper. But no new clean power is built, and
-      investors increasingly question cheap certificates. You lose 4 credibility points.
+      This is allowed under today's GHG Protocol Scope 2 Guidance, as long as the certificates meet its quality
+      criteria (for example, they come from the same market and the same period). Market-based Scope 2 drops to zero
+      on paper, but no new clean power is built, investors increasingly question cheap certificates, and the Scope 2
+      revision now under way may tighten the rules. You lose 4 credibility points.
     note: Cheap, and it counts under the market-based method.
   - id: cups
     name: Launch a reusable cup scheme

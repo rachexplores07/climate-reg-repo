@@ -205,6 +205,9 @@ New to scopes? <a href="explainers.html#scope-emissions">Read the two-minute gui
 <main id="game" aria-live="off"><noscript><p>This game needs JavaScript. The <a href="explainers.html#scope-emissions">Scope 1, 2 and 3 guide</a> covers the same ideas.</p></noscript></main>
 <footer><p>A teaching game. The company, activities, emission factors, costs and savings are invented for illustration and simplified;
 real accounting follows the GHG Protocol and uses published factors. Scope 2 is shown market-based unless stated.</p>
+<p>The rules follow the GHG Protocol as it stands in late 2026: the Corporate Standard, the 2015 Scope 2 Guidance and the 2011
+Scope 3 Standard. All three are being revised, with a joint GHG Protocol and ISO standard planned for 2028, so some rules,
+especially for renewable energy certificates, may change.</p>
 <p>Not advice. Always check the primary source before acting on it.</p></footer>
 </div><script type="application/json" id="game-data">{data}</script><script>{JS}</script></body></html>"""
 

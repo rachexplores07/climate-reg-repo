@@ -6,7 +6,7 @@ const fmt = n => Math.round(n).toLocaleString('en-GB');
 const t = n => `${fmt(n)} t`;
 const tonnes = a => a.amount * a.factor / 1000;
 const SCOPE = {1: 'Scope 1', 2: 'Scope 2', 3: 'Scope 3'};
-const SUB = {1: 'Direct: your own fuel and equipment', 2: 'Bought electricity, heat and steam', 3: 'Everything else in the value chain'};
+const SUB = {1: 'Direct: sources you own or control', 2: 'Bought electricity, heat, steam and cooling', 3: 'Everything else in the value chain'};
 const ACTS = G.activities, OPTS = G.actions;
 const POSS = G.company.endsWith('s') ? `${G.company}'` : `${G.company}'s`;
 const GRID = (ACTS.find(a => a.electricity) || {factor: 0}).factor;
@@ -126,7 +126,7 @@ function round1(focus) {
     col.append(ul); buckets.append(col);
   }
   const keys = el('p', 'g-keys m', 'Tip: press 1, 2 or 3 to answer, and Enter for the next one.');
-  show([head(1, 'Sort the inventory', `Put each of ${POSS} activities into the right scope. Ask: does the company own the source? If not, is it energy the company bought?`),
+  show([head(1, 'Sort the inventory', `Put each of ${POSS} activities into the right scope. Ask: does the company own or control the source? If not, is it energy the company bought?`),
     el('div', 'g-sort', null), keys], focus);
   const wrap = $('.g-sort'); wrap.append(card, buckets);
   if (answered && focus !== false) { const n = card.querySelector('.g-fb .g-btn'); n && n.focus({preventScroll: true}); }
