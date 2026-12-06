@@ -1,4 +1,6 @@
-# Climate Regulations Radar
+# The Climate Decoder
+
+_Formerly Climate Regulations Radar. The weekly briefing is now called the **Weekly Radar**._
 
 **A weekly, automated briefing on emissions accounting, decarbonisation and climate policy, drawn only from reputable sources and summarised by AI.**
 

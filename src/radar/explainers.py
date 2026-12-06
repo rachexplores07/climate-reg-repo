@@ -384,7 +384,7 @@ def page_html(explainers: list[Explainer], overview: dict | None = None) -> str:
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Text&display=swap">
 <style>{CSS}{EXTRA_CSS}</style></head><body><div class="wrap" id="top">
 {site_tabs("explainers.html")}
-<header class="mast"><div><p class="kicker">{escape(SITE_TITLE)}</p>
+<header class="mast"><div><p class="kicker">Plain-language guides</p>
 <h1>{escape(PAGE_TITLE)}</h1><div class="meta">{n} guide{'' if n == 1 else 's'}{last} · Plain language, no prior knowledge needed</div></div></header>
 <section class="lead ex-lead" aria-label="About these guides">
 <div><p id="note">The weekly briefing uses terms like ETS, CBAM, Scope 3 and COP a lot. These short guides explain what each one means,

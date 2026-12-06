@@ -134,7 +134,7 @@ def test_end_to_end_offline(tmp_path):
     assert main(["--root", str(tmp_path), "--fixtures", str(fixtures), "--no-llm", "--no-notify"]) == 0
 
     html, site = _site(tmp_path)
-    assert "<title>Climate Regulations Radar</title>" in html
+    assert "<title>Weekly Radar · The Climate Decoder</title>" in html
     assert 'id="year"' in html and 'id="week"' in html and 'id="place"' in html
     assert [c["label"] for c in site["categories"]] == [
         "Emissions accounting", "Decarbonisation", "Reporting & disclosure",
