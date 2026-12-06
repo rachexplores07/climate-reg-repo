@@ -50,11 +50,11 @@ function grow(seg, key, pct) {
   requestAnimationFrame(() => requestAnimationFrame(() => { seg.style.width = pct + '%'; }));
   lastW[key] = pct;
 }
-let shown = 0;
+let shown = 0, tick = 0;
 function countTo(node, to) {
-  if (CALM || to === shown) { node.textContent = `${to}`; shown = to; return; }
-  const from = shown, t0 = performance.now(); shown = to;
-  const step = now => { const k = Math.min(1, (now - t0) / 600); node.textContent = `${Math.round(from + (to - from) * (1 - (1 - k) ** 3))}`; if (k < 1) requestAnimationFrame(step); };
+  if (CALM || to === shown) { tick++; node.textContent = `${to}`; shown = to; return; }
+  const from = shown, t0 = performance.now(), me = ++tick; shown = to;
+  const step = now => { if (me !== tick) return; const k = Math.min(1, (now - t0) / 600); node.textContent = `${Math.round(from + (to - from) * (1 - (1 - k) ** 3))}`; if (k < 1) requestAnimationFrame(step); };
   requestAnimationFrame(step);
 }
 function popPoints(n) {
@@ -125,7 +125,8 @@ function updateFigs() {
   const sorted = Object.keys(S.sorted).length;
   $('#f-inv').textContent = S.round === 1 ? `${sorted} of ${ACTS.length}` : t(S.round === 3 || S.done ? totals(S.picks).total : BASE.total);
   $('#f-inv-l').textContent = S.round === 1 ? 'Activities sorted' : S.round === 3 || S.done ? 'Footprint after plan' : 'Total footprint';
-  document.querySelectorAll('.g-steps li').forEach((li, k) => {
+  $('#restart').parentElement.style.display = !score() && !Object.keys(S.sorted).length ? 'none' : '';
+  document.querySelectorAll('.g-steps li:not(.restart)').forEach((li, k) => {
     const n = k + 1, cur = S.done ? 4 : S.round;
     li.classList.toggle('on', n === cur); li.classList.toggle('past', n < cur);
     if (n === cur) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
@@ -422,6 +423,11 @@ function results(focus) {
 
 reset();
 round1(false);
+$('#restart').addEventListener('click', () => {
+  if (!S.done && !$('#restart').dataset.sure) { $('#restart').dataset.sure = '1'; $('#restart').textContent = 'Sure? Click again to start over'; return; }
+  delete $('#restart').dataset.sure; $('#restart').textContent = 'Start over';
+  reset(); shown = 0; Object.keys(lastW).forEach(k => delete lastW[k]); round1(true);
+});
 document.addEventListener('keydown', e => {
   if (S.round !== 1 || S.done || e.target.closest('input,textarea,select') || e.metaKey || e.ctrlKey || e.altKey) return;
   if (['1', '2', '3'].includes(e.key) && !S.sorted[ACTS[S.i].id]) { e.preventDefault(); answer(+e.key); }

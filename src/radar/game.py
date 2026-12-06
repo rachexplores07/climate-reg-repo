@@ -121,6 +121,7 @@ GAME_CSS = """
 .g-steps li{display:flex;align-items:center;gap:8px;min-height:32px}
 .g-steps .n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;box-shadow:inset 0 0 0 1.5px var(--line)}
 .g-steps li.on{color:var(--ink);font-weight:600}.g-steps li.on .n{background:var(--accent);color:var(--bg);box-shadow:none}
+.g-steps .restart{margin-left:auto}.g-steps .restart .g-link{color:var(--accent);font-weight:600}
 .g-steps li.past .n{background:var(--paper);color:var(--accent);box-shadow:none}
 #game{padding:30px 0 20px;min-height:60vh}
 .g-head{margin-bottom:22px}
@@ -320,7 +321,8 @@ New to scopes? <a href="explainers.html#scope-emissions">Read the two-minute gui
 {SCENE}
 </section>
 <ol class="g-steps" aria-label="Rounds"><li><span class="n">1</span>Sort the inventory</li><li><span class="n">2</span>Do the maths</li>
-<li><span class="n">3</span>Cut the footprint</li><li><span class="n">✓</span>Results</li></ol>
+<li><span class="n">3</span>Cut the footprint</li><li><span class="n">✓</span>Results</li>
+<li class="restart"><button type="button" id="restart" class="g-link">Start over</button></li></ol>
 <main id="game" aria-live="off"><noscript><p>This game needs JavaScript. The <a href="explainers.html#scope-emissions">Scope 1, 2 and 3 guide</a> covers the same ideas.</p></noscript></main>
 <footer><p>A teaching game. The company, activities, emission factors, costs and savings are invented for illustration and simplified;
 real accounting follows the GHG Protocol and uses published factors. Scope 2 is shown market-based unless stated.</p>
