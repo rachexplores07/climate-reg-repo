@@ -13,7 +13,7 @@ from .fetch import fetch_all, is_reputable
 from .notify import send_telegram
 from .render import week_id, write_outputs
 from .state import SeenStore
-from .summarise import DROP_TYPES, summarise
+from .summarise import DROP_TYPES, add_details, summarise
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -66,6 +66,8 @@ def main(argv: list[str] | None = None) -> int:
     # Send a few extra stories to the AI screen, since some will be removed.
     candidates = balance(fresh, list(labels), int(args.max_items * 1.5), args.per_category + 4)
 
+    if not args.no_llm:
+        add_details(candidates)  # look up stories whose feed gave only a headline
     note, cat_notes, method = summarise(candidates, labels, descriptions, use_llm=not args.no_llm)
     for it in candidates:
         if it.story_type in DROP_TYPES:

@@ -1,0 +1,35 @@
+name: Summary preview (temporary)
+
+# Temporary: runs this branch's summariser on this week's stories so the result can be
+# checked before merging. Sends nothing to Telegram and commits nothing. Removed before merge.
+on:
+  push:
+    branches: [claude/project-thread-30rqhc]
+    paths: [".github/workflows/summary-preview.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Build digest (no Telegram, nothing committed)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          RADAR_MODEL: ${{ vars.RADAR_MODEL }}
+          PYTHONPATH: src
+        run: python -m radar --days 7 --ignore-seen --no-notify 2>&1 | tee run.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview
+          path: |
+            run.log
+            docs/data/
+            digests/

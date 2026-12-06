@@ -1,3 +1,4 @@
+import json
 import sys
 import types
 from datetime import datetime, timezone
@@ -77,6 +78,7 @@ def test_one_failed_batch_keeps_the_rest(monkeypatch):
         RuntimeError("timeout"),
         tool_reply({"items": [{"id": b.id, "category": "emissions_accounting", "summary": "S",
                                "why_it_matters": "W", "impact": "low"}]}),
+        RuntimeError("the retry fails too"),
         RuntimeError("notes failed too"),
     ])
     note, notes, method = summarise.summarise([a, b], LABELS, DESCS, use_llm=True)
@@ -112,3 +114,52 @@ def test_no_key_means_no_ai(monkeypatch):
 def test_json_extraction_errors_clearly():
     with pytest.raises(ValueError, match="no JSON object"):
         summarise._json("no data here")
+
+
+def test_skipped_stories_are_retried(monkeypatch):
+    # what happened in week 49: a batch came back without some stories, and they kept feed text
+    a, b = _item("a"), _item("b")
+    install_fake(monkeypatch, [
+        tool_reply({"items": [{"id": a.id, "category": "emissions_accounting", "summary": "SA",
+                               "why_it_matters": "W", "impact": "low"}]}),
+        tool_reply({"items": json.dumps([{"id": b.id, "category": "emissions_accounting", "summary": "SB",
+                                          "why_it_matters": "W", "impact": "low"}])}),  # list sent as a string
+        tool_reply({"editor_note": "n", "category_notes": {}}),
+    ])
+    summarise.summarise([a, b], LABELS, DESCS, use_llm=True)
+    assert (a.summary, b.summary) == ("SA", "SB") and b.ai_summary
+
+
+def search_reply(text, stop="end_turn"):
+    ns = types.SimpleNamespace
+    return ns(stop_reason=stop, container=None, content=[
+        ns(type="text", text="Let me search for that."), ns(type="server_tool_use"),
+        ns(type="web_search_tool_result"), ns(type="text", text=text)])
+
+
+def test_headline_only_stories_are_looked_up(monkeypatch):
+    bare, found, rich = _item("bare"), _item("found"), _item("rich")
+    bare.description = found.description = ""
+    found.domain = "canarymedia.com"
+    rich.description = " ".join(["word"] * 40)
+    calls = []
+    install_fake(monkeypatch, [search_reply("NOT_FOUND"), search_reply("The council approved the rule on 3 December.")], calls)
+    assert summarise.add_details([bare, found, rich]) == 1
+    assert bare.description == "" and found.description == "The council approved the rule on 3 December."
+    assert len(calls) == 2  # the story with a full description is not looked up
+    assert calls[1]["tools"][0]["allowed_domains"] == ["canarymedia.com"]
+
+
+def test_lookup_without_a_search_is_ignored(monkeypatch):
+    it = _item("x"); it.description = ""
+    install_fake(monkeypatch, [text_reply("It is probably about carbon.")])
+    assert summarise.add_details([it]) == 0 and it.description == ""
+
+
+def test_lookups_stop_when_search_is_unavailable(monkeypatch):
+    items = [_item(str(n)) for n in range(6)]
+    for it in items:
+        it.description = ""
+    calls = []
+    install_fake(monkeypatch, [RuntimeError("web search not enabled")] * 6, calls)
+    assert summarise.add_details(items) == 0 and len(calls) == 3

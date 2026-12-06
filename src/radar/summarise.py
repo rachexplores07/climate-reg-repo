@@ -15,7 +15,10 @@ from .models import Item
 log = logging.getLogger(__name__)
 
 DEFAULT_MODEL = "claude-haiku-5-5"
-BATCH = 25  # stories per request, to keep each reply well within the output limit
+BATCH = 20  # stories per request, to keep each reply well within the output limit
+RETRY_BATCH = 8  # stories the AI skipped get one more try, in smaller requests
+THIN_WORDS = 25  # a feed description shorter than this is "headline only": look the story up
+MAX_LOOKUPS = 40  # cap on web look-ups per run, to bound cost
 
 STORY_TYPES = ["regulation_policy", "standards_methodology", "data_research", "notable_corporate",
                "routine_company", "vendor_marketing", "opinion"]
@@ -44,9 +47,12 @@ a large emitter's strategy shift, litigation, enforcement
     "vendor_marketing"       a product, software, service or event launch promoting a vendor
     "opinion"                commentary, op-eds, viewpoints, advocacy or sponsored content rather than reporting
 - "category": the single best category key from the list above
-- "summary": what happened, 25-45 words
+- "summary": 45-80 words covering what happened, who is involved, where, the key figures or \
+dates, and what happens next (a deadline, vote, consultation close or entry into force). Use every \
+concrete fact the description gives; leave out a point only if the input does not say it. Do not \
+write about the input itself (never "the description is empty" or similar)
 - "why_it_matters": the practical consequence for a company's emissions accounting, \
-decarbonisation or disclosure team, max 30 words
+decarbonisation or disclosure team, max 35 words
 - "impact": "high" (binding rule or policy adopted, changed, delayed or struck down), \
 "medium" (consultation, draft, guidance, significant report), or "low" (commentary, events, company news)
 
@@ -156,6 +162,44 @@ def _ask(client, model: str, prompt: str, max_tokens: int, tool: dict) -> dict:
     return _json("".join(getattr(b, "text", "") for b in msg.content if getattr(b, "type", "") == "text"))
 
 
+def _records(data: dict) -> list[dict]:
+    """The list of per-story answers. Some replies send it as a JSON string instead of a list."""
+    rows = data.get("items", []) if isinstance(data, dict) else []
+    if isinstance(rows, str):
+        try:
+            rows = json.loads(rows)
+        except json.JSONDecodeError:
+            rows = _json(rows).get("items", []) if "{" in rows else []
+    return [r for r in rows if isinstance(r, dict)] if isinstance(rows, list) else []
+
+
+def _summarise_chunk(client, model: str, cats: str, chunk: list[Item], labels: dict[str, str]) -> int:
+    """Ask for one summary per story in `chunk`; returns how many came back usable."""
+    payload = [{"id": it.id, "title": it.title, "publisher": it.publisher,
+                "published": it.published.strftime("%Y-%m-%d"),
+                "description": _truncate_words(it.description, 160),
+                "suggested_category": it.category} for it in chunk]
+    data = _ask(client, model, ITEMS_PROMPT.format(categories=cats, items=json.dumps(payload, indent=1)),
+                12000, ITEMS_TOOL)
+    by_id = {d.get("id"): d for d in _records(data)}
+    done = 0
+    for it in chunk:
+        d = by_id.get(it.id)
+        if not d or not d.get("summary"):
+            continue
+        it.summary = d["summary"]
+        it.why_it_matters = d.get("why_it_matters", "")
+        if d.get("impact") in ("high", "medium", "low"):
+            it.impact = d["impact"]
+        if d.get("category") in labels:  # only accept a category that exists
+            it.category = d["category"]
+        if d.get("story_type") in STORY_TYPES:
+            it.story_type = d["story_type"]
+        it.summarised_by = model
+        done += 1
+    return done
+
+
 def llm_summary(items: list[Item], labels: dict[str, str], descriptions: dict[str, str],
                 model: str | None = None) -> tuple[str, dict[str, str], int]:
     """Returns (editor_note, category_notes, number of stories the AI summarised)."""
@@ -166,35 +210,32 @@ def llm_summary(items: list[Item], labels: dict[str, str], descriptions: dict[st
     cats = "\n".join(f"- {k}: {labels[k]} — {descriptions.get(k, '')}" for k in labels)
 
     # 1) one summary per story. A failed batch falls back to feed text; the others still count.
+    for it in items:
+        it.summary = _truncate_words(it.description, 40)
     done = 0
     for start in range(0, len(items), BATCH):
         chunk = items[start:start + BATCH]
-        for it in chunk:
-            it.summary = _truncate_words(it.description, 40)
-        payload = [{"id": it.id, "title": it.title, "publisher": it.publisher,
-                    "description": _truncate_words(it.description, 80),
-                    "suggested_category": it.category} for it in chunk]
         try:
-            data = _ask(client, model, ITEMS_PROMPT.format(categories=cats, items=json.dumps(payload, indent=1)),
-                        8000, ITEMS_TOOL)
+            got = _summarise_chunk(client, model, cats, chunk, labels)
         except Exception as exc:
             log.warning("AI summaries failed for stories %d-%d: %s", start + 1, start + len(chunk), exc)
             continue
-        by_id = {d.get("id"): d for d in data.get("items", []) if isinstance(d, dict)}
-        for it in chunk:
-            d = by_id.get(it.id)
-            if not d or not d.get("summary"):
-                continue
-            it.summary = d["summary"]
-            it.why_it_matters = d.get("why_it_matters", "")
-            if d.get("impact") in ("high", "medium", "low"):
-                it.impact = d["impact"]
-            if d.get("category") in labels:  # only accept a category that exists
-                it.category = d["category"]
-            if d.get("story_type") in STORY_TYPES:
-                it.story_type = d["story_type"]
-            it.summarised_by = model
-            done += 1
+        if got < len(chunk):
+            log.warning("AI summarised %d of %d stories in batch %d-%d", got, len(chunk), start + 1, start + len(chunk))
+        done += got
+    # 1b) one more try, in smaller requests, for every story the AI skipped or a failed batch lost
+    missing = [it for it in items if not it.ai_summary]
+    if missing and done:
+        log.info("Retrying AI summaries for %d stories", len(missing))
+        for start in range(0, len(missing), RETRY_BATCH):
+            chunk = missing[start:start + RETRY_BATCH]
+            try:
+                done += _summarise_chunk(client, model, cats, chunk, labels)
+            except Exception as exc:
+                log.warning("AI summary retry failed for %d stories: %s", len(chunk), exc)
+        left = sum(1 for it in items if not it.ai_summary)
+        if left:
+            log.warning("%d stories kept their feed text after the retry", left)
     if not done:
         raise RuntimeError("the AI returned no usable summaries")
 
@@ -212,6 +253,74 @@ def llm_summary(items: list[Item], labels: dict[str, str], descriptions: dict[st
         note, notes = rules_summary_note(kept, labels), {}
     log.info("AI summarised %d of %d stories with %s", done, len(items), model)
     return note or rules_summary_note(kept, labels), notes, done
+
+
+# ---------- filling in headline-only stories ----------
+
+LOOKUP_PROMPT = """Find this news article on the web and report what it says.
+
+Headline: {title}
+Publisher: {publisher}
+Published: {date}
+
+Search for this exact article. Use only a page that reports this same story, ideally the \
+publisher's own. Then write 80-150 words of plain facts from it: what happened, who is involved, \
+where, figures and dates, and what happens next. No opinion, no background from elsewhere, and \
+no remarks about your search. If you cannot find this same story, reply only NOT_FOUND."""
+
+
+def _lookup(client, model: str, it: Item) -> str:
+    """Facts about one story from the web, or "" if the same story wasn't found."""
+    search = {"type": "web_search_20260318", "name": "web_search", "max_uses": 3}
+    if it.domain:
+        search["allowed_domains"] = [it.domain]  # the publisher's own site only
+    messages = [{"role": "user", "content": LOOKUP_PROMPT.format(
+        title=it.title, publisher=it.publisher, date=it.published.strftime("%d %B %Y"))}]
+    extra: dict = {}
+    for _ in range(3):  # a long search can pause; send it back to let the server finish
+        msg = client.messages.create(model=model, max_tokens=4000, tools=[search], messages=messages, **extra)
+        if getattr(msg, "stop_reason", "") != "pause_turn":
+            break
+        messages = messages + [{"role": "assistant", "content": msg.content}]
+        container = getattr(msg, "container", None)
+        if getattr(container, "id", None):
+            extra = {"container": container.id}
+    # The answer is the text after the last search result (anything earlier is "Let me search...").
+    blocks = list(msg.content)
+    last = max((n for n, b in enumerate(blocks) if getattr(b, "type", "") == "web_search_tool_result"), default=-1)
+    if last < 0:
+        return ""  # it never searched, so the reply can only come from the headline
+    text = " ".join(getattr(b, "text", "") for b in blocks[last + 1:] if getattr(b, "type", "") == "text").strip()
+    return "" if not text or "NOT_FOUND" in text else " ".join(text.split())
+
+
+def add_details(items: list[Item], model: str | None = None) -> int:
+    """Look up stories whose feed gave only a headline (most Google News results), so the
+    summary has facts to work from. Needs ANTHROPIC_API_KEY and web search enabled for the
+    API organisation. Returns how many stories were filled in; failures leave the story as it was."""
+    thin = [it for it in items if len(it.description.split()) < THIN_WORDS]
+    if not thin or not os.environ.get("ANTHROPIC_API_KEY"):
+        return 0
+    import anthropic
+
+    model = model or os.environ.get("RADAR_MODEL") or DEFAULT_MODEL
+    client = anthropic.Anthropic()
+    found = failed = 0
+    for it in thin[:MAX_LOOKUPS]:
+        try:
+            text = _lookup(client, model, it)
+        except Exception as exc:
+            failed += 1
+            log.warning("Look-up failed for %r: %s", it.title[:60], exc)
+            if failed >= 3 and not found:
+                log.warning("Stopping look-ups: web search seems unavailable")
+                break
+            continue
+        if text:
+            it.description = (it.description + " " + text).strip() if it.description else text
+            found += 1
+    log.info("Filled in %d of %d headline-only stories from the web", found, len(thin))
+    return found
 
 
 def summarise(items: list[Item], labels: dict[str, str], descriptions: dict[str, str],
