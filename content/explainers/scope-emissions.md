@@ -15,6 +15,8 @@ sources:
   - [GHG Protocol Scope 2 Guidance, https://ghgprotocol.org/scope-2-guidance]
   - [GHG Protocol Scope 3 Standard, https://ghgprotocol.org/corporate-value-chain-scope-3-standard]
 ---
+**Try it yourself:** [play Grounds for Change, the emissions accounting game](scope-game.html). You run the emissions inventory for a fictional coffee company, then plan how to cut it.
+
 ## The three scopes, using a bakery as an example
 
 - **Scope 1: direct emissions.** Gas burned in the bakery's own ovens, and diesel in its own delivery vans.

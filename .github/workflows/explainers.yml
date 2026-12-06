@@ -8,6 +8,9 @@ on:
     paths:
       - "content/explainers/**"
       - "src/radar/explainers.py"
+      - "content/game/**"
+      - "src/radar/game.py"
+      - "src/radar/scope_game.js"
       - "src/radar/render.py"
   workflow_dispatch:
 
@@ -44,7 +47,7 @@ jobs:
         run: |
           git config user.name  "climate-reg-radar[bot]"
           git config user.email "actions@users.noreply.github.com"
-          git add docs/explainers.html docs/index.html
+          git add docs/explainers.html docs/index.html docs/scope-game.html
           if git diff --cached --quiet; then
             echo "No changes"
           else

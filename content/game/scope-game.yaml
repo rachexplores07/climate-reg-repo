@@ -1,0 +1,223 @@
+# Grounds for Change, the emissions accounting game (docs/scope-game.html), built by src/radar/game.py.
+# Every company, number and emission factor here is made up for teaching. They are in a
+# realistic range, but they are not official factors: the page says so.
+#
+# activities: one card each in round 1 and one row each in round 2.
+#   scope: 1, 2 or 3.   category: the GHG Protocol Scope 3 category (Scope 3 only).
+#   amount x factor (kg CO2e per unit) / 1000 = tonnes CO2e.   calc: true = the player works this one out.
+#   electricity: true = bought electricity, which a renewable power deal can zero (market-based).
+# actions: the round 3 options. cost is in $ thousands. s1/s2/s3 are changes in tonnes.
+#   electricity_kwh: extra electricity the option needs (added to Scope 2 at the grid factor).
+#   zero_electricity: true = the deal covers all bought electricity in the market-based method.
+#   excludes: options that cannot be picked together.   flag: a credibility warning (costs points).
+
+company: Harbour Roasters
+role: Head of Sustainability
+intro: >-
+  You are the new Head of Sustainability at Harbour Roasters, a coffee roaster with two roasteries, 30 cafés and an
+  online shop. The board wants its first greenhouse gas inventory before the annual report, and a plan to
+  cut it. Sort the company's activities into scopes, work out the tonnes, then spend a budget wisely.
+budget: 1000
+target_pct: 20
+
+activities:
+  - id: gas
+    name: Natural gas burned in the coffee roasters
+    detail: Both roasteries heat their drums with gas from the mains.
+    scope: 1
+    why: Burning fuel in equipment the company owns is a direct emission, so it is Scope 1.
+    amount: 2400000
+    unit: kWh of gas
+    factor: 0.18
+    factor_unit: kg CO2e per kWh
+    calc: true
+  - id: diesel
+    name: Diesel in Harbour's own delivery vans
+    detail: Twelve vans the company owns take beans to cafés and wholesale customers.
+    scope: 1
+    why: The company owns the vans and burns the fuel, so it is Scope 1 (mobile combustion).
+    amount: 120000
+    unit: litres of diesel
+    factor: 2.7
+    factor_unit: kg CO2e per litre
+  - id: fridge
+    name: Refrigerant leaking from café fridges
+    detail: Service records show 20 kg of refrigerant gas was topped up this year.
+    scope: 1
+    why: >-
+      Leaks from equipment you own are "fugitive" direct emissions, Scope 1. Refrigerants trap thousands of times
+      more heat than CO2, so small leaks add up.
+    amount: 20
+    unit: kg of refrigerant
+    factor: 3900
+    factor_unit: kg CO2e per kg
+  - id: power
+    name: Electricity bought for the roasteries and cafés
+    detail: Supplied from the national grid.
+    scope: 2
+    why: The emissions happen at the power station, but they come from energy the company bought, so they are Scope 2.
+    amount: 3000000
+    unit: kWh
+    factor: 0.35
+    factor_unit: kg CO2e per kWh (grid average)
+    calc: true
+    electricity: true
+  - id: ev
+    name: Charging Harbour's electric cargo bikes and vans at the depot
+    detail: The chargers run on grid electricity bought by the company.
+    scope: 2
+    why: >-
+      It's transport, but the energy is bought electricity, so it is Scope 2. Switching a vehicle from diesel to
+      electric moves its emissions from Scope 1 to Scope 2.
+    amount: 200000
+    unit: kWh
+    factor: 0.35
+    factor_unit: kg CO2e per kWh (grid average)
+    electricity: true
+  - id: heat
+    name: Heat bought from the city's district heating network
+    detail: The head office has no boiler. It buys hot water from a city heat plant.
+    scope: 2
+    why: Scope 2 covers bought heat, steam and cooling as well as electricity.
+    amount: 400000
+    unit: kWh of heat
+    factor: 0.2
+    factor_unit: kg CO2e per kWh
+  - id: beans
+    name: Green coffee beans bought from farms
+    detail: Grown in Colombia, Ethiopia and Vietnam, then sold to Harbour.
+    scope: 3
+    category: "Category 1: purchased goods and services"
+    why: >-
+      Fertiliser, land use and processing at the farms happen at suppliers, so they are upstream Scope 3.
+      For a coffee company this is usually the single biggest source.
+    amount: 2000
+    unit: tonnes of beans
+    factor: 5000
+    factor_unit: kg CO2e per tonne
+  - id: milk
+    name: Milk for the cafés
+    detail: Fresh dairy milk delivered daily by a dairy co-operative.
+    scope: 3
+    category: "Category 1: purchased goods and services"
+    why: Cows and dairy farms are a supplier's emissions, so they are upstream Scope 3. Dairy is carbon-intensive.
+    amount: 1500000
+    unit: litres
+    factor: 1.4
+    factor_unit: kg CO2e per litre
+    calc: true
+  - id: cups
+    name: Paper cups, lids and coffee bags
+    detail: Made by packaging suppliers.
+    scope: 3
+    category: "Category 1: purchased goods and services"
+    why: Making the packaging happens at suppliers' factories, so it is upstream Scope 3.
+    amount: 600
+    unit: tonnes of packaging
+    factor: 1500
+    factor_unit: kg CO2e per tonne
+  - id: ship
+    name: Shipping the beans by container ship
+    detail: A shipping line carries the beans to port. Harbour pays the freight bill.
+    scope: 3
+    category: "Category 4: upstream transportation"
+    why: The ship belongs to another company, so it is Scope 3. Because Harbour pays for it, it goes in Category 4.
+    amount: 30000000
+    unit: tonne-km (tonnes x distance)
+    factor: 0.015
+    factor_unit: kg CO2e per tonne-km
+  - id: commute
+    name: Staff travelling to work
+    detail: Estimated from a staff travel survey.
+    scope: 3
+    category: "Category 7: employee commuting"
+    why: Staff use their own cars and buses, which the company does not own or control, so commuting is Scope 3.
+    amount: 1200000
+    unit: km travelled
+    factor: 0.17
+    factor_unit: kg CO2e per km
+  - id: parcels
+    name: A courier delivering online orders to customers
+    detail: A separate parcel company collects orders from the roastery.
+    scope: 3
+    category: "Category 4 or 9: transportation, depending on who pays for delivery"
+    why: >-
+      Not Harbour's vans, so it is Scope 3. If Harbour pays the courier it is Category 4; if the customer pays,
+      it is downstream Category 9.
+    amount: 150000
+    unit: parcels
+    factor: 1.0
+    factor_unit: kg CO2e per parcel
+
+actions:
+  - id: farms
+    name: Fund low-carbon farming with bean suppliers
+    detail: Pay farmers to use less fertiliser and plant shade trees, and track the results.
+    cost: 400
+    s3: -2000
+    note: >-
+      Expensive, but it goes after the biggest source. Working with suppliers is how most companies cut Scope 3.
+      The cut only shows in your inventory once you replace average emission factors with the farms' own data.
+  - id: oat
+    name: Make oat milk the default, at no extra charge
+    detail: Dairy stays on the menu. Most customers keep whatever is the default.
+    cost: 100
+    s3: -800
+    note: A cheap change to what you buy. Plant milks have a much lower footprint than dairy, so Scope 3 falls.
+  - id: ppa
+    name: Sign a power deal with a new solar farm
+    detail: A 10-year contract that pays for a solar farm to be built and buys all its output.
+    cost: 150
+    zero_electricity: true
+    excludes: [recs]
+    note: >-
+      Under the market-based method your bought electricity now counts as zero, so Scope 2 drops sharply. The
+      location-based figure, which uses the grid average, does not change. The GHG Protocol does not currently require
+      the farm to be new, but because it is, the deal adds clean power to the grid.
+  - id: recs
+    name: Buy renewable energy certificates
+    detail: Certificates from an existing wind farm, bought separately from the power itself.
+    cost: 40
+    zero_electricity: true
+    excludes: [ppa]
+    flag: >-
+      This is allowed under today's GHG Protocol Scope 2 Guidance, as long as the certificates meet its quality
+      criteria (for example, they come from the same market and the same period). Market-based Scope 2 drops to zero
+      on paper, but no new clean power is built, investors increasingly question cheap certificates, and the Scope 2
+      revision now under way may tighten the rules. You lose 4 credibility points.
+    note: Cheap, and it counts under the market-based method.
+  - id: cups
+    name: Launch a reusable cup scheme
+    detail: Deposit-return cups in every café, and a discount for bringing your own.
+    cost: 150
+    s3: -300
+    note: Fewer cups bought means less packaging in Scope 3. Reuse rates decide how much it really saves.
+  - id: heatrec
+    name: Fit heat recovery to the roasters
+    detail: Reuses hot exhaust air, so the roasters burn about 30% less gas.
+    cost: 250
+    s1: -130
+    note: A direct cut to Scope 1. It also saves on the gas bill every year.
+  - id: evans
+    name: Swap half the diesel vans for electric
+    detail: Six new electric vans, charged at the depot.
+    cost: 300
+    s1: -162
+    electricity_kwh: 100000
+    note: >-
+      Scope 1 falls by 162 t, but charging adds 35 t of Scope 2. Emissions move between scopes. The net cut is 127 t,
+      and it grows as the grid gets cleaner.
+  - id: leaks
+    name: Fix refrigerant leaks and switch to a low-impact gas
+    detail: New seals and a refrigerant that traps far less heat.
+    cost: 50
+    s1: -70
+    note: Small and cheap. Fugitive gases are easy to forget, and easy to fix.
+  - id: offsets
+    name: Buy 2,000 tonnes of carbon credits
+    detail: Forest protection credits at $15 a tonne.
+    cost: 30
+    offsets: 2000
+    note: >-
+      Your inventory does not change. Under the GHG Protocol, credits are reported separately and never
+      subtracted from Scope 1, 2 or 3, so they do not count toward a reduction target.
