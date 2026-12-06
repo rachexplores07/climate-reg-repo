@@ -117,30 +117,6 @@ GAME_CSS = """
 .g-lead > div{align-self:start}
 .illus{margin:12px 0 0;font-size:14px;color:var(--muted);max-width:68ch}
 .illus b{color:var(--ink);font-weight:600}
-.board{padding:20px 0 18px;border-bottom:1px solid var(--line)}
-.board-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.board h2{font-size:14px;font-weight:600;color:var(--muted);margin:0}
-.board-total{margin:0;font-size:14px;color:var(--muted)}.board-total b{font-size:26px;color:var(--ink);font-variant-numeric:tabular-nums;margin-right:4px}
-.sb-chart{position:relative;margin-top:26px}
-.sb-marks{position:absolute;left:0;right:0;top:-22px;height:22px}
-.sb-marks span{position:absolute;transform:translateX(-50%);font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
-.sb-marks span:after{content:"";position:absolute;left:50%;top:17px;height:30px;border-left:1.5px dashed var(--muted)}
-.sb-track{display:flex;height:18px;background:var(--paper);border-radius:4px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
-.sb-track i{display:block;height:100%;width:0;transition:width .6s cubic-bezier(.2,.7,.2,1)}
-.r1{background:var(--accent)}.r2{background:color-mix(in srgb,var(--accent) 65%,var(--bg))}.r3{background:color-mix(in srgb,var(--accent) 38%,var(--bg))}
-.sb-track i+i{box-shadow:inset 2px 0 0 var(--bg)}
-.sb-legend{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 22px;font-size:13px;color:var(--muted)}
-.sb-legend li{display:flex;align-items:center;gap:6px}.sb-legend b{color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
-.sb-legend .sq{width:11px;height:11px;border-radius:2px;display:inline-block}
-.sb-how{margin-top:12px;font-size:14px}
-.sb-how summary{cursor:pointer;font-weight:600;color:var(--accent);min-height:32px;display:inline-flex;align-items:center}
-.sb-how table{border-collapse:collapse;margin:8px 0;width:100%;max-width:820px}
-.sb-how th,.sb-how td{text-align:left;padding:7px 12px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
-.sb-how th{font-size:13px;color:var(--muted);font-weight:600}.sb-how .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.sb-how p{margin:4px 0 0}
-@media (max-width:600px){.sb-how table,.sb-how tbody,.sb-how tr,.sb-how td{display:block}.sb-how thead{display:none}
-.sb-how tr{padding:6px 0;border-bottom:1px solid var(--line)}.sb-how td{border:0;padding:2px 0}.sb-how td[rowspan]{font-weight:600}.sb-how .num{text-align:left}}
-@media (prefers-reduced-motion:reduce){.sb-track i{transition:none}}
 .g-steps{list-style:none;margin:0;padding:14px 0;display:flex;flex-wrap:wrap;gap:6px 26px;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
 .g-steps li{display:flex;align-items:center;gap:8px;min-height:32px}
 .g-steps .n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;box-shadow:inset 0 0 0 1.5px var(--line)}
@@ -343,24 +319,6 @@ not official values. Real inventories use published factors, such as national go
 <a href="https://ghgprotocol.org/corporate-standard" target="_blank" rel="noopener">GHG Protocol</a> rules.
 New to scopes? <a href="explainers.html#scope-emissions">Read the two-minute guide first</a>.</p></div>
 {SCENE}
-</section>
-<section class="board" aria-labelledby="board-h">
-<div class="board-top"><h2 id="board-h">Scoreboard</h2><p class="board-total"><b id="sb-total">0</b> of 100 points</p></div>
-<div class="sb-chart">
-<div class="sb-marks" aria-hidden="true"><span style="left:60%">Silver 60</span><span style="left:85%">Gold 85</span></div>
-<div class="sb-track" role="img" id="sb-track" aria-label="0 of 100 points">
-<i id="sb-f1" class="r1"></i><i id="sb-f2" class="r2"></i><i id="sb-f3" class="r3"></i></div>
-<ul class="sb-legend"><li><i class="sq r1"></i>Sort <b id="sb-1">0 / 36</b></li><li><i class="sq r2"></i>Maths <b id="sb-2">0 / 32</b></li><li><i class="sq r3"></i>Cut <b id="sb-3">0 / 32</b></li></ul>
-</div>
-<details class="sb-how"><summary>How to earn points</summary>
-<table><thead><tr><th>Round</th><th>What you do</th><th class="num">Points</th></tr></thead><tbody>
-<tr><td rowspan="1">1 · Sort the inventory</td><td>Each activity put in the right scope (12 activities)</td><td class="num">3 each · up to 36</td></tr>
-<tr><td rowspan="2">2 · Do the maths</td><td>Each calculation right on the first try, or after a retry (3 calculations). "Show me" scores 0.</td><td class="num">8 or 4 each · up to 24</td></tr>
-<tr><td>Guess Scope 3's share: within 5, 10 or 20 percentage points</td><td class="num">8, 5 or 2</td></tr>
-<tr><td rowspan="2">3 · Cut the footprint</td><td>Progress toward the board's 20% target</td><td class="num">up to 24</td></tr>
-<tr><td>Credibility: lose 4 for each move that cuts on paper only</td><td class="num">up to 8</td></tr>
-</tbody></table>
-<p class="m sm">Badges: bronze under 60, silver from 60, gold from 85.</p></details>
 </section>
 <ol class="g-steps" aria-label="Rounds"><li><span class="n">1</span>Sort the inventory</li><li><span class="n">2</span>Do the maths</li>
 <li><span class="n">3</span>Cut the footprint</li><li><span class="n">✓</span>Results</li>

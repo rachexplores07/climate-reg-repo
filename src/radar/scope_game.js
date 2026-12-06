@@ -122,12 +122,6 @@ function score() { return S.r1 + S.r2 + S.r3; }
 function updateFigs() {
   $('#f-round').textContent = S.done ? 'Done' : `${S.round} of 3`;
   countTo($('#f-score'), score());
-  [S.r1, S.r2, S.r3].forEach((v, k) => {
-    $(`#sb-f${k + 1}`).style.width = `${v}%`;  // one point = 1% of the track, so the badge marks line up
-    $(`#sb-${k + 1}`).textContent = `${v} / ${MAX[k + 1]}`;
-  });
-  $('#sb-total').textContent = score();
-  $('#sb-track').setAttribute('aria-label', `${score()} of 100 points: sorting ${S.r1} of ${MAX[1]}, maths ${S.r2} of ${MAX[2]}, cutting ${S.r3} of ${MAX[3]}`);
   const sorted = Object.keys(S.sorted).length;
   $('#f-inv').textContent = S.round === 1 ? `${sorted} of ${ACTS.length}` : t(S.round === 3 || S.done ? totals(S.picks).total : BASE.total);
   $('#f-inv-l').textContent = S.round === 1 ? 'Activities sorted' : S.round === 3 || S.done ? 'Footprint after plan' : 'Total footprint';
