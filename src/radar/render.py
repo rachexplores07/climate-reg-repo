@@ -279,7 +279,7 @@ function story(i, w) {
   const tag = el('span', 'imp ' + i.impact, IMPACT[i.impact]); tag.title = MEANS[i.impact]; row.append(tag);
   i.places.forEach(pl => row.append(el('span', 'place', pl)));
   const h = el('h3');
-  if (i.link) { const a = el('a', null, i.title); a.href = i.link; a.target = '_blank'; a.rel = 'noopener'; h.append(a); }
+  if (/^https?:\/\//i.test(i.link || '')) { const a = el('a', null, i.title); a.href = i.link; a.target = '_blank'; a.rel = 'noopener'; h.append(a); }
   else h.textContent = i.title;
   const src = [i.publisher, fmtDate(i.date)];
   if (w === 'all') src.push(i.week);
