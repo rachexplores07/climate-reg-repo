@@ -12,6 +12,56 @@ const POSS = G.company.endsWith('s') ? `${G.company}'` : `${G.company}'s`;
 const GRID = (ACTS.find(a => a.electricity) || {factor: 0}).factor;
 const MAX = {1: ACTS.length * 3, 2: 32, 3: 32};  // 12 x 3 + (3 x 8 + 8) + 32 = 100
 const game = $('#game');
+const CALM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// 48x48 line icons, drawn in the current text colour
+const ICON = {
+  gas: '<path d="M24 5c3 7 12 11 12 22a12 12 0 0 1-24 0c0-6 3-9 6-13 1 4 3 6 5 6-1-6 0-10 1-15z"/><path d="M24 43c-4 0-6-3-6-6 0-3 3-5 4-8 1 2 3 3 4 3 1 2 4 3 4 5 0 3-2 6-6 6z"/>',
+  diesel: '<path d="M4 33V15h25v18"/><path d="M29 20h8l7 7v6h-4"/><path d="M17 33h14"/><circle cx="12" cy="34" r="4"/><circle cx="35" cy="34" r="4"/><path d="M33 20v7h11"/>',
+  fridge: '<rect x="12" y="4" width="22" height="36" rx="3"/><path d="M12 17h22M17 9v4M17 22v6"/><path d="M38 34c0 2 1.5 3 3 3s3-1 3-3-3-5-3-5-3 3-3 5zM40 18c0 1.5 1 2.4 2 2.4s2-.9 2-2.4-2-3.6-2-3.6-2 2.1-2 3.6z"/>',
+  power: '<path d="M27 4L11 27h12l-3 17 17-24H25z"/>',
+  ev: '<rect x="8" y="6" width="18" height="36" rx="3"/><path d="M4 42h26"/><path d="M19 13l-5 8h6l-3 7"/><path d="M26 16h6a4 4 0 0 1 4 4v14a3 3 0 0 0 6 0V20l-4-6"/>',
+  heat: '<rect x="6" y="24" width="36" height="16" rx="3"/><path d="M14 24v16M22 24v16M30 24v16"/><path d="M14 6c-3 4 3 7 0 12M24 6c-3 4 3 7 0 12M34 6c-3 4 3 7 0 12"/>',
+  beans: '<ellipse cx="24" cy="24" rx="12" ry="18" transform="rotate(35 24 24)"/><path d="M15 34c6-5 2-11 9-15s7-6 9-9"/>',
+  milk: '<path d="M16 4h16v6l6 8v26H10V18l6-8z"/><path d="M16 10h16M10 22h28"/><path d="M18 32c2-3 5-3 6 0s4 3 6 0"/>',
+  cups: '<path d="M10 14h28l-4 30H14z"/><path d="M8 8h32v6H8z"/><path d="M13 26h22M14 34h20"/>',
+  ship: '<path d="M4 30h40l-5 9H10z"/><path d="M10 30V20h9v10M19 30V14h9v16M28 30V22h8v8"/><path d="M4 44c3-2 5-2 8 0s5 2 8 0 5-2 8 0 5 2 8 0 5-2 8 0"/>',
+  commute: '<rect x="8" y="6" width="32" height="30" rx="5"/><path d="M8 22h32M8 14h32"/><circle cx="15" cy="29" r="2"/><circle cx="33" cy="29" r="2"/><path d="M13 36v6M35 36v6"/>',
+  parcels: '<path d="M6 15l18-9 18 9v20l-18 9-18-9z"/><path d="M6 15l18 9 18-9M24 24v20M15 10l18 9v7"/>',
+  farms: '<path d="M24 44V22"/><path d="M24 30c-9 0-13-6-13-13 8 0 13 5 13 13zM24 24c0-9 5-15 14-15 0 9-5 15-14 15z"/><path d="M8 44h32"/>',
+  oat: '<path d="M24 44V8"/><path d="M24 14c-5-1-7-5-7-8 4 0 7 3 7 8zM24 22c-5-1-7-5-7-8 4 0 7 3 7 8zM24 30c-5-1-7-5-7-8 4 0 7 3 7 8zM24 18c5-1 7-5 7-8-4 0-7 3-7 8zM24 26c5-1 7-5 7-8-4 0-7 3-7 8z"/>',
+  ppa: '<circle cx="24" cy="12" r="5"/><path d="M24 2v2M14 12h-2M36 12h-2M17 5l1.5 1.5M31 5l-1.5 1.5"/><path d="M8 40l6-16h20l6 16z"/><path d="M11 32h26M20 24l-2 16M28 24l2 16"/><path d="M24 40v5"/>',
+  recs: '<rect x="5" y="8" width="38" height="26" rx="3"/><path d="M12 16h16M12 22h12"/><circle cx="34" cy="24" r="5"/><path d="M31 28l-2 12 5-3 5 3-2-12"/>',
+  reuse: '<path d="M13 16h22l-3 26H16z"/><path d="M11 10h26v6H11z"/><path d="M19 30a5 5 0 1 0 5-5h-2"/><path d="M23 22l-2 3 3 2"/>',
+  heatrec: '<path d="M10 22a14 14 0 0 1 25-8M38 26a14 14 0 0 1-25 8"/><path d="M36 6v9h-9M12 42v-9h9"/><path d="M24 17c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-5 1 1 2 2 3 2 0-2 0-4 0-6z"/>',
+  evans: '<path d="M4 33V15h25v18"/><path d="M29 20h8l7 7v6h-4"/><path d="M17 33h14"/><circle cx="12" cy="34" r="4"/><circle cx="35" cy="34" r="4"/><path d="M18 18l-4 6h5l-3 5"/>',
+  leaks: '<path d="M30 6a10 10 0 0 0-9 14L7 34a4 4 0 0 0 6 6l14-14a10 10 0 0 0 14-9l-6 6-6-2-2-6 6-6c-1-1-2-1-3-1z"/>',
+  offsets: '<path d="M24 44V30"/><path d="M24 6l-12 16h7l-9 10h28l-9-10h7z"/><circle cx="37" cy="38" r="6"/><path d="M37 35v6M35 38h4"/>',
+};
+const ACTION_ICON = {cups: 'reuse'};
+function icon(name, cls) {
+  const w = document.createElement('span'); w.className = 'ic ' + (cls || '');
+  w.innerHTML = `<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">${ICON[name] || ICON.parcels}</svg>`;
+  return w;
+}
+const lastW = {};
+function grow(seg, key, pct) {
+  if (CALM) { seg.style.width = pct + '%'; return; }
+  seg.style.width = (lastW[key] ?? 0) + '%';
+  requestAnimationFrame(() => requestAnimationFrame(() => { seg.style.width = pct + '%'; }));
+  lastW[key] = pct;
+}
+let shown = 0;
+function countTo(node, to) {
+  if (CALM || to === shown) { node.textContent = `${to}`; shown = to; return; }
+  const from = shown, t0 = performance.now(); shown = to;
+  const step = now => { const k = Math.min(1, (now - t0) / 600); node.textContent = `${Math.round(from + (to - from) * (1 - (1 - k) ** 3))}`; if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function popPoints(n) {
+  if (!n || CALM) return;
+  const f = $('#f-score'), b = el('span', 'pop', `+${n}`);
+  f.parentElement.append(b); setTimeout(() => b.remove(), 1100);
+}
 
 let S;
 function reset() {
@@ -43,7 +93,7 @@ function bar(tt, label) {
   track.setAttribute('aria-label', `${label ? label + ': ' : ''}Scope 1 ${t(tt.s1)}, Scope 2 ${t(tt.s2)}, Scope 3 ${t(tt.s3)}`);
   for (const k of [1, 2, 3]) {
     const v = tt['s' + k], seg = el('span', `seg s${k}`);
-    seg.style.width = `${Math.max(0, v) / BASE.total * 100}%`;
+    grow(seg, `${label}|${k}`, Math.max(0, v) / BASE.total * 100);
     track.append(seg);
   }
   row.append(track, el('b', null, t(tt.total)));
@@ -71,7 +121,7 @@ function btn(text, cls, fn) { const b = el('button', cls || 'g-btn', text); b.ty
 function score() { return S.r1 + S.r2 + S.r3; }
 function updateFigs() {
   $('#f-round').textContent = S.done ? 'Done' : `${S.round} of 3`;
-  $('#f-score').textContent = `${score()}`;
+  countTo($('#f-score'), score());
   const sorted = Object.keys(S.sorted).length;
   $('#f-inv').textContent = S.round === 1 ? `${sorted} of ${ACTS.length}` : t(S.round === 3 || S.done ? totals(S.picks).total : BASE.total);
   $('#f-inv-l').textContent = S.round === 1 ? 'Activities sorted' : S.round === 3 || S.done ? 'Footprint after plan' : 'Total footprint';
@@ -89,8 +139,13 @@ function show(nodes, focus) {
 // ---------- round 1: sort ----------
 function round1(focus) {
   const a = ACTS[S.i], answered = S.sorted[a.id];
-  const card = el('div', 'g-card');
-  card.append(el('p', 'g-count', `Activity ${S.i + 1} of ${ACTS.length}`), el('h3', null, a.name), el('p', 'g-detail', a.detail));
+  const card = el('div', 'g-card' + (answered ? '' : ' enter') + (answered && answered !== a.scope ? ' shake' : ''));
+  const top = el('div', 'g-card-top');
+  const txt = el('div'); txt.append(el('p', 'g-count', `Activity ${S.i + 1} of ${ACTS.length}`), el('h3', null, a.name), el('p', 'g-detail', a.detail));
+  top.append(icon(a.id, 'big' + (answered ? ` s${a.scope} done` : '')), txt);
+  const dots = el('div', 'g-dots'); dots.setAttribute('aria-hidden', 'true');
+  ACTS.forEach((x, j) => dots.append(el('i', S.sorted[x.id] ? (S.sorted[x.id] === x.scope ? 'ok' : 'no') : j === S.i ? 'cur' : '')));
+  card.append(dots, top);
   const pick = el('div', 'g-pick'); pick.setAttribute('role', 'group'); pick.setAttribute('aria-label', 'Which scope?');
   for (const k of [1, 2, 3]) {
     const b = btn('', `g-scope s${k}`, () => answer(k));
@@ -118,7 +173,8 @@ function round1(focus) {
     col.append(el('h4', null, SCOPE[k]));
     const ul = el('ul');
     for (const x of items.filter(x => x.scope === k)) {
-      const li = el('li', S.sorted[x.id] === x.scope ? '' : 'miss', x.name);
+      const li = el('li', (S.sorted[x.id] === x.scope ? '' : 'miss') + (x.id === a.id ? ' new' : ''));
+      li.append(icon(x.id, 'sm'), el('span', null, x.name));
       if (S.sorted[x.id] !== x.scope) li.append(el('span', 'sr', ' (you said ' + SCOPE[S.sorted[x.id]] + ')'));
       ul.append(li);
     }
@@ -133,7 +189,7 @@ function round1(focus) {
 }
 function answer(k) {
   const a = ACTS[S.i]; if (S.sorted[a.id]) return;
-  S.sorted[a.id] = k; if (k === a.scope) S.r1 += 3;
+  S.sorted[a.id] = k; if (k === a.scope) { S.r1 += 3; popPoints(3); }
   round1(false);
   const n = game.querySelector('.g-fb .g-btn'); n && n.focus({preventScroll: true});
 }
@@ -146,7 +202,9 @@ function round2(focus) {
   rows.append(hdr);
   for (const a of ACTS) {
     const r = el('div', 'g-row' + (a.calc ? ' calc' : ''));
-    const name = el('div', 'g-a'); name.append(el('i', `tag s${a.scope}`, SCOPE[a.scope]), el('span', null, a.name));
+    const name = el('div', 'g-a'); const nt = el('div');
+    nt.append(el('i', `tag s${a.scope}`, SCOPE[a.scope]), el('span', null, a.name));
+    name.append(icon(a.id, `sm s${a.scope}`), nt);
     const amt = el('div', 'g-n'); amt.append(el('span', 'lab', 'Activity data: '), `${fmt(a.amount)} ${a.unit}`);
     const fac = el('div', 'g-n'); fac.append(el('span', 'lab', 'Emission factor: '), `× ${a.factor.toLocaleString('en-GB')} ${a.factor_unit}`);
     const res = el('div', 'g-res');
@@ -185,7 +243,7 @@ function check(a, inp) {
     c.tries++;
     const ratio = v / want;
     if (Math.abs(ratio - 1) <= 0.02) {
-      c.done = true; c.pts = c.tries === 1 ? 8 : 4; S.r2 += c.pts;
+      c.done = true; c.pts = c.tries === 1 ? 8 : 4; S.r2 += c.pts; popPoints(c.pts);
     } else if (Math.abs(ratio / 1000 - 1) <= 0.02) c.msg = 'Close! That is in kilograms. Divide by 1,000 to get tonnes.';
     else if (Math.abs(ratio * 1000 - 1) <= 0.02) c.msg = 'Too small by 1,000: the factor is already in kilograms, so divide by 1,000 once.';
     else c.msg = ratio > 1 ? 'Too high. Multiply the activity data by the factor, then divide by 1,000.' : 'Too low. Multiply the activity data by the factor, then divide by 1,000.';
@@ -209,7 +267,7 @@ function afterCalc(initial) {
     const line = el('div', 'g-range'); line.append(r, out);
     q.append(lab, line, btn('Lock in my guess', 'g-btn primary', () => {
       S.guess = +r.value; const d = Math.abs(S.guess - share);
-      S.r2 += d <= 5 ? 8 : d <= 10 ? 5 : d <= 20 ? 2 : 0; afterCalc(); $('.g-reveal h3').focus();
+      const gp = d <= 5 ? 8 : d <= 10 ? 5 : d <= 20 ? 2 : 0; S.r2 += gp; popPoints(gp); afterCalc(); $('.g-reveal h3').focus();
     }));
     box.append(q);
     if (!initial) r.focus();
@@ -218,13 +276,42 @@ function afterCalc(initial) {
   }
   const d = Math.abs(S.guess - share), pts = d <= 5 ? 8 : d <= 10 ? 5 : d <= 20 ? 2 : 0;
   const h = el('h3', null, `${POSS} footprint: ${t(BASE.total)} CO2e`); h.tabIndex = -1;
-  box.append(h, bar(BASE), legend(BASE));
+  box.append(h, waffle(), legend(BASE), topSources());
   const fb = el('div', 'g-fb ' + (pts >= 5 ? 'ok' : 'no')); fb.setAttribute('role', 'status');
   fb.append(el('p', 'g-verdict', `Scope 3 is ${share}%. You guessed ${S.guess}%. ${pts ? '+' + pts + ' points' : 'No points this time'}.`),
     el('p', null, 'That is typical: for many companies the value chain is more than 70% of the total. Here, the coffee beans alone outweigh everything Harbour burns or buys as energy, which is why Scope 3 is where the big cuts are, and also the hardest part to measure.'));
   fb.append(btn('Next round: cut the footprint', 'g-btn primary', () => { S.round = 3; round3(true); }));
   box.append(fb);
   updateFigs();
+}
+
+function waffle() {
+  // one tile = 100 t, grouped by scope, then by activity
+  const fig = el('figure', 'g-waffle'), grid = el('div', 'tiles');
+  grid.setAttribute('role', 'img');
+  grid.setAttribute('aria-label', `Each tile is 100 tonnes: Scope 1 ${t(BASE.s1)}, Scope 2 ${t(BASE.s2)}, Scope 3 ${t(BASE.s3)}`);
+  let n = 0;
+  for (const k of [1, 2, 3]) {
+    const count = Math.round(BASE['s' + k] / 100);
+    for (let j = 0; j < count; j++) {
+      const tile = el('i', `s${k}`); if (!CALM) tile.style.animationDelay = `${n * 4}ms`;
+      grid.append(tile); n++;
+    }
+  }
+  fig.append(grid, el('figcaption', 'm sm', 'Each square is 100 tonnes of CO2e.'));
+  return fig;
+}
+function topSources() {
+  const list = el('ol', 'g-top'), rows = [...ACTS].sort((x, y) => tonnes(y) - tonnes(x)).slice(0, 3);
+  for (const a of rows) {
+    const li = el('li'); const share = tonnes(a) / BASE.total * 100;
+    const meter = el('span', 'mt'); const fill = el('span', `fill s${a.scope}`); meter.append(fill);
+    grow(fill, 'top|' + a.id, share);
+    const tx = el('span', 'tx'); tx.append(el('b', null, a.name), el('span', 'm', ` ${t(tonnes(a))} · ${Math.round(share)}%`));
+    li.append(icon(a.id, `sm s${a.scope}`), tx, meter); list.append(li);
+  }
+  const w = el('div', 'g-topw'); w.append(el('p', 'g-bar-l', 'Biggest sources'), list);
+  return w;
 }
 
 // ---------- round 3: cut ----------
@@ -236,7 +323,7 @@ function round3(focus) {
     const card = el('div', 'g-opt' + (on ? ' on' : ''));
     const b = btn('', 'g-toggle', () => toggle(o));
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    const top = el('span', 'g-opt-top'); top.append(el('b', null, o.name), el('span', 'cost', `$${fmt(o.cost)}k`));
+    const top = el('span', 'g-opt-top'); top.append(icon(ACTION_ICON[o.id] || o.id, 'md'), el('b', null, o.name), el('span', 'cost', `$${fmt(o.cost)}k`));
     b.append(top, el('span', 'g-detail', o.detail), el('span', 'g-mark', on ? 'In the plan' : 'Add to plan'));
     if (S.done) b.disabled = true;
     card.append(b);
@@ -294,7 +381,16 @@ function results(focus) {
   const tt = totals(S.picks), target = BASE.total * G.target_pct / 100, cut = BASE.total - tt.total, total = score();
   const rank = total >= 85 ? 'Ready for the audit' : total >= 60 ? 'A solid first inventory' : 'Back to the spreadsheet';
   const big = el('div', 'g-score');
-  big.append(el('p', 'n', `${total}`), el('p', 'of', 'out of 100'), el('p', 'rank', rank));
+  const tier = total >= 85 ? 'gold' : total >= 60 ? 'silver' : 'bronze';
+  const badge = el('div', `g-badge ${tier}`);
+  badge.innerHTML = '<svg viewBox="0 0 120 150" aria-hidden="true" focusable="false"><path class="rib" d="M38 92l-14 52 22-12 14 18 8-56M82 92l14 52-22-12-14 18-8-56"/>'
+    + '<circle class="ring" cx="60" cy="62" r="50"/><circle class="disc" cx="60" cy="62" r="41"/>'
+    + '<path class="leaf" d="M60 90V52M60 66c-12 0-18-8-18-18 11 0 18 7 18 18zM60 58c0-12 7-20 19-20 0 12-7 20-19 20z"/></svg>';
+  const n = el('p', 'n', '0'); big.append(badge);
+  const sc = el('div'); sc.append(n, el('p', 'of', 'out of 100'), el('p', 'rank', rank)); big.append(sc);
+  setTimeout(() => { if (CALM) { n.textContent = total; return; } const t0 = performance.now();
+    const st = now => { const k = Math.min(1, (now - t0) / 900); n.textContent = Math.round(total * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(st); };
+    requestAnimationFrame(st); }, 150);
   const ul = el('ul', 'g-break');
   [['Sort the inventory', S.r1, MAX[1]], ['Do the maths', S.r2, MAX[2]], ['Cut the footprint', S.r3, MAX[3]]].forEach(([k, v, m]) => {
     const li = el('li'); li.append(el('span', null, k), el('b', null, `${v} / ${m}`)); ul.append(li);
@@ -320,7 +416,7 @@ function results(focus) {
   const a2 = el('a', null, 'Carbon credits explained'); a2.href = 'explainers.html#carbon-offsets';
   links.append(a, ' · ', a2);
   learn.append(ll, links);
-  const again = btn('Play again', 'g-btn primary', () => { reset(); round1(true); });
+  const again = btn('Play again', 'g-btn primary', () => { reset(); shown = 0; round1(true); });
   show([head(0, `${total} points: ${rank}`, `Here's how your first year as ${POSS} ${G.role} went.`), lead, board, learn, again], focus);
 }
 

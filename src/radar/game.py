@@ -49,7 +49,72 @@ def footprint(game: dict) -> dict[int, float]:
 GAME_CSS = """
 .mast .figs{border-left:0;padding-left:0;display:flex;gap:28px}
 .mast .figs li{flex-direction:column-reverse;align-items:flex-start;gap:0;border:0;padding:0}
-.g-lead{grid-template-columns:minmax(0,1fr)}
+.g-lead{grid-template-columns:minmax(0,1fr);gap:22px}
+/* the value-chain scene */
+.scene{margin:0;background:var(--paper);border-radius:10px;padding:20px 24px 12px;max-width:1100px}
+.scene svg{display:block;width:100%;height:auto;overflow:visible}
+.scene figcaption{margin:6px 4px 0}
+.scene text{font:500 15px Inter,system-ui,sans-serif;fill:var(--muted)}.scene .mid{text-anchor:middle}
+.scene .brk text{font-weight:600;font-size:14.5px}
+.scene .ln{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.scene .fillsoft{fill:var(--bg)}.scene .dot{fill:currentColor}
+.scene .c0{color:var(--accent)}.scene .c1{color:var(--c1)}.scene .c3{color:var(--c3)}
+.scene .c0t{fill:var(--accent)}.scene .c1t{fill:var(--c1)}.scene .c3t{fill:var(--c3)}
+.scene .ground{stroke:var(--line);stroke-width:2}
+.scene .sun{fill:var(--c3);opacity:.35}
+.scene .smoke circle{fill:var(--muted);opacity:.35}
+.scene .wire{stroke-dasharray:6 7}
+/* icons */
+.ic{display:inline-grid;place-items:center;flex:none;color:var(--accent)}
+.ic svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ic.big{width:84px;height:84px;padding:14px;border-radius:50%;background:var(--bg);color:var(--ink)}
+.ic.big.done{color:var(--sc);box-shadow:0 0 0 3px var(--sc)}
+.ic.md{width:34px;height:34px;padding:6px;border-radius:8px;background:var(--paper)}
+.ic.sm{width:22px;height:22px}
+.g-card-top{display:flex;gap:20px;align-items:flex-start}.g-card-top h3{margin-top:4px}
+.g-dots{display:flex;gap:5px;margin-bottom:16px}
+.g-dots i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.g-dots i.ok{background:var(--accent)}.g-dots i.no{background:var(--high)}.g-dots i.cur{background:var(--muted)}
+.g-bucket li{display:flex;gap:8px;align-items:center}.g-bucket li .ic{color:var(--sc)}
+.g-a{flex-direction:row!important;gap:10px!important;align-items:flex-start}.g-a .ic{margin-top:2px}.g-a>div{display:flex;flex-direction:column;gap:3px}
+.g-opt-top .ic{align-self:flex-start}
+/* waffle and top sources */
+.g-waffle{margin:4px 0 10px}
+.tiles{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px;max-width:560px}
+.tiles i{aspect-ratio:1;border-radius:2px;background:var(--sc)}
+.g-topw{margin-top:18px}
+.g-top{list-style:none;margin:0;padding:0;max-width:760px}
+.g-top li{display:grid;grid-template-columns:26px minmax(0,1fr) 28%;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.g-top .ic{color:var(--sc)}.g-top b{font-weight:600}
+.g-top .mt{height:10px;background:var(--paper);border-radius:3px;overflow:hidden}
+.g-top .fill{display:block;height:100%;background:var(--sc);transition:width .8s cubic-bezier(.2,.7,.2,1)}
+/* score pop and badge */
+.figs li{position:relative}
+.pop{position:absolute;right:-6px;top:-8px;font-weight:700;color:var(--accent);font-size:15px;pointer-events:none}
+.g-score{display:flex;align-items:center;gap:22px}
+.g-badge svg{width:110px;height:auto;overflow:visible}
+.g-badge .ring{fill:none;stroke-width:6}.g-badge .disc{stroke:none}.g-badge .rib{stroke-width:2.4;stroke-linejoin:round}
+.g-badge .leaf{fill:none;stroke:var(--bg);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.g-badge.gold{--m:light-dark(#b8860b,#e2b75a)}.g-badge.silver{--m:light-dark(#6b7278,#b5c0c3)}.g-badge.bronze{--m:light-dark(#9a5a2b,#d79a6a)}
+.g-badge .ring{stroke:var(--m)}.g-badge .disc{fill:var(--m)}.g-badge .rib{fill:var(--paper);stroke:var(--m)}
+@media (prefers-reduced-motion:no-preference){
+.scene .smoke circle{animation:puff 3.6s ease-out infinite}.scene .smoke circle:nth-child(2){animation-delay:1.2s}.scene .smoke circle:nth-child(3){animation-delay:2.4s}
+@keyframes puff{0%{transform:translateY(14px) scale(.4);opacity:0}30%{opacity:.4}100%{transform:translateY(-22px) scale(1.25);opacity:0}}
+.scene .smoke circle{transform-box:fill-box;transform-origin:center}
+.scene .bob{animation:bob 4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(3px) rotate(.4deg)}}
+.scene .drive{animation:drive 7s ease-in-out infinite}@keyframes drive{0%,10%{transform:translateX(-8px)}50%,60%{transform:translateX(34px)}100%{transform:translateX(-8px)}}
+.scene .wire{animation:flow 1.4s linear infinite}@keyframes flow{to{stroke-dashoffset:-26}}
+.scene .bolt{animation:blink 2.8s ease-in-out infinite}@keyframes blink{0%,70%,100%{opacity:1}80%{opacity:.25}}
+.scene .bush{transform-box:fill-box;transform-origin:50% 100%;animation:sway 5s ease-in-out infinite}.scene .b2{animation-delay:-2s}@keyframes sway{50%{transform:rotate(2.5deg)}}
+.g-card.enter{animation:enter .35s cubic-bezier(.2,.7,.2,1)}@keyframes enter{from{opacity:0;transform:translateY(10px)}}
+.g-card.shake .g-scope.wrong{animation:shake .4s}@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.ic.big.done{animation:pulse .5s}@keyframes pulse{40%{transform:scale(1.12)}}
+.g-bucket li.new{animation:pop .45s cubic-bezier(.2,.7,.2,1.4)}@keyframes pop{from{opacity:0;transform:translateX(-12px) scale(.9)}}
+.tiles i{animation:tile .35s backwards}@keyframes tile{from{opacity:0;transform:scale(.3)}}
+.pop{animation:rise 1.1s ease-out forwards}@keyframes rise{from{opacity:0;transform:translateY(6px)}20%{opacity:1}to{opacity:0;transform:translateY(-22px)}}
+.g-badge svg{animation:badge .7s cubic-bezier(.2,.7,.2,1.3)}@keyframes badge{from{opacity:0;transform:scale(.5) rotate(-12deg)}}
+.g-opt-fb{animation:enter .3s}}
+.g-lead > div{align-self:start}
 .illus{margin:12px 0 0;font-size:14px;color:var(--muted);max-width:68ch}
 .illus b{color:var(--ink);font-weight:600}
 .g-steps{list-style:none;margin:0;padding:14px 0;display:flex;flex-wrap:wrap;gap:6px 26px;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
@@ -172,10 +237,63 @@ p.bad{margin:6px 0 0}
 .g-plan{position:static;order:-1}
 .g-row{grid-template-columns:1fr 1fr}.g-row .g-a,.g-row .g-res{grid-column:1/-1}.g-row-h{display:none}.lab{display:inline;color:var(--muted)}
 .g-row .g-res .lab-in{display:block}}
-@media (max-width:600px){.g-head h2{font-size:26px}.g-card{padding:20px 16px;margin-inline:-6px}.g-pick{grid-template-columns:1fr}.g-scope{min-height:0}
+@media (max-width:600px){.scene{margin-inline:-6px;padding:10px 6px 8px}.scene{overflow-x:auto;overscroll-behavior-x:contain}.scene svg{min-width:640px}.scene figcaption:after{content:" Swipe sideways to see all of it."}
+.g-card-top{flex-direction:column;gap:10px}.ic.big{width:64px;height:64px;padding:11px}.tiles{grid-template-columns:repeat(16,minmax(0,1fr))}.g-top li{grid-template-columns:24px minmax(0,1fr)}.g-top .mt{grid-column:2}
+.g-head h2{font-size:26px}.g-card{padding:20px 16px;margin-inline:-6px}.g-pick{grid-template-columns:1fr}.g-scope{min-height:0}
 .g-buckets{grid-template-columns:1fr}.g-row{grid-template-columns:1fr}.mast .figs{gap:20px}.g-keys{display:none}}
 @media (prefers-reduced-motion:reduce){.seg{transition:none}}
 """
+
+
+SCENE = """<figure class="scene" aria-labelledby="scene-cap">
+<svg viewBox="0 0 1000 270" role="img" aria-labelledby="scene-t" focusable="false"><title id="scene-t">Harbour Roasters' value chain:
+coffee farms and shipping upstream (Scope 3), a power station supplying electricity (Scope 2), the roastery and vans the company runs (Scope 1),
+and parcels to customers downstream (Scope 3)</title>
+<g class="sky"><circle cx="930" cy="44" r="20" class="sun"/></g>
+<path d="M0 214h1000" class="ground"/>
+<!-- farm -->
+<g transform="translate(40 120)" class="c3">
+<path d="M0 94c20-10 40-10 60 0s40 10 60 0 40-10 60 0" class="ln"/>
+<g class="bush"><path d="M40 94V54M40 70c-14 0-22-9-22-22 13 0 22 9 22 22zM40 62c0-15 9-24 24-24 0 15-9 24-24 24z" class="ln"/>
+<circle cx="30" cy="80" r="4" class="dot"/><circle cx="52" cy="76" r="4" class="dot"/></g>
+<g class="bush b2"><path d="M120 94V60M120 74c-12 0-19-8-19-19 11 0 19 8 19 19zM120 68c0-13 8-21 21-21 0 13-8 21-21 21z" class="ln"/>
+<circle cx="112" cy="84" r="4" class="dot"/><circle cx="130" cy="82" r="4" class="dot"/></g></g>
+<!-- ship -->
+<g class="bob"><g transform="translate(230 150)" class="c3">
+<path d="M0 30h120l-14 22H14z" class="ln fillsoft"/><rect x="14" y="10" width="24" height="20" class="ln"/><rect x="40" y="0" width="24" height="30" class="ln"/><rect x="66" y="14" width="24" height="16" class="ln"/>
+</g></g>
+<path d="M210 214c10-6 20-6 30 0s20 6 30 0 20-6 30 0 20 6 30 0 20-6 30 0" class="c3 ln wave"/>
+<!-- power station and line -->
+<g transform="translate(420 30)" class="c1">
+<path d="M0 82h56V40l-14 10V40l-14 10V40L14 50V20H0z" class="ln fillsoft"/>
+<path d="M90 82l14-62 14 62M96 54h16M92 70h24M100 30h8" class="ln"/>
+<path d="M118 22c40 6 70 30 92 66" class="ln wire"/>
+<path d="M150 34l-7 11h8l-6 11" class="ln bolt"/></g>
+<!-- roastery -->
+<g transform="translate(600 104)" class="c0">
+<path d="M0 110V52l40-26v26l40-26v26l40-26v84z" class="ln fillsoft"/>
+<path d="M100 26V0h14v34" class="ln"/>
+<rect x="18" y="74" width="20" height="20" class="ln"/><rect x="54" y="74" width="20" height="36" class="ln"/><rect x="90" y="74" width="20" height="20" class="ln"/>
+<g class="smoke"><circle cx="107" cy="-10" r="7"/><circle cx="114" cy="-24" r="9"/><circle cx="104" cy="-40" r="11"/></g></g>
+<!-- van -->
+<g class="drive"><g transform="translate(748 170)" class="c0">
+<path d="M0 34V8h40v26M40 14h14l10 10v10h-6M14 34h24" class="ln fillsoft"/><circle cx="10" cy="36" r="6" class="ln wheel"/><circle cx="50" cy="36" r="6" class="ln wheel"/></g></g>
+<!-- customers -->
+<g transform="translate(880 132)" class="c3">
+<path d="M0 82V36L40 6l40 30v46z" class="ln fillsoft"/><rect x="28" y="52" width="24" height="30" class="ln"/>
+<path d="M-6 60l14-7 14 7v16l-14 7-14-7zM-6 60l14 7 14-7M8 67v16" class="ln parcel"/></g>
+<!-- scope brackets -->
+<g class="brk">
+<path d="M30 236v8h340v-8" class="c3 ln"/><text x="200" y="264" class="c3t mid">Scope 3 · upstream</text>
+<path d="M400 236v8h120v-8" class="c1 ln"/><text x="460" y="264" class="c1t mid">Scope 2</text>
+<path d="M590 236v8h230v-8" class="c0 ln"/><text x="705" y="264" class="c0t mid">Scope 1 · Harbour's own</text>
+<path d="M850 236v8h140v-8" class="c3 ln"/><text x="920" y="264" class="c3t mid">Scope 3 · downstream</text></g>
+<g class="lbl"><text x="100" y="114" class="mid">Coffee farms</text><text x="290" y="136" class="mid">Shipping</text>
+<text x="478" y="22" class="mid">Power station</text><text x="660" y="232" class="mid hide-sm">Roastery and cafés</text>
+<text x="920" y="124" class="mid">Customers</text></g>
+</svg>
+<figcaption id="scene-cap" class="m sm">Harbour's footprint runs from the farms to its customers. Sort each part into a scope below.</figcaption>
+</figure>"""
 
 
 def page_html(game: dict) -> str:
@@ -199,6 +317,7 @@ def page_html(game: dict) -> str:
 not official values. Real inventories use published factors, such as national government databases, and the
 <a href="https://ghgprotocol.org/corporate-standard" target="_blank" rel="noopener">GHG Protocol</a> rules.
 New to scopes? <a href="explainers.html#scope-emissions">Read the two-minute guide first</a>.</p></div>
+{SCENE}
 </section>
 <ol class="g-steps" aria-label="Rounds"><li><span class="n">1</span>Sort the inventory</li><li><span class="n">2</span>Do the maths</li>
 <li><span class="n">3</span>Cut the footprint</li><li><span class="n">✓</span>Results</li></ol>
