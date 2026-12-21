@@ -1,0 +1,309 @@
+{
+  "week": "2026-W52",
+  "generated": "2026-12-21T08:31:46.044248+00:00",
+  "method": "llm",
+  "editor_note": "The most substantive item this week is an ESMA review reportedly finding that over half of companies disclosing net zero targets under ESRS have gaps in their transition disclosures, though the truncated description leaves the sample and gap types unclear. Scope 3 coverage is also in focus, with a KPMG survey reportedly showing 76% of companies globally reporting Scope 3 emissions and US progress lagging. Most other items (ISSB adoption status, GRI–ISSB nature alignment, Brazil at the G-20, and Platts CBAM assessment clarifications) lack descriptions, so their specifics cannot be confirmed from the input.",
+  "category_notes": {
+    "reporting_regulation": "ESMA reportedly flags transition-disclosure gaps among ESRS net zero disclosers, while ISSB adoption and GRI–ISSB nature alignment items are too thinly described to confirm any new developments.",
+    "decarbonisation": "Australia's ARENA reportedly launched a roughly A$1 billion Cleaner Fuel Program aimed at hard-to-electrify industries, with design and timing not stated.",
+    "emissions_accounting": "Survey evidence reportedly shows Scope 3 reporting at 76% globally with US lagging, and a UN Global Compact report suggests governance is improving faster than Scope 3 action.",
+    "national_policy": "Brazil reportedly declined to endorse a G-20 declaration amid a public clash between Lula and Trump on climate, with no further detail provided.",
+    "carbon_markets": "Platts has issued two clarifications to its CBAM-linked price assessments (clinker premium and UK hot-rolled coil), but the specific changes are not described."
+  },
+  "categories": {
+    "emissions_accounting": "Emissions accounting",
+    "decarbonisation": "Decarbonisation",
+    "reporting_regulation": "Reporting & disclosure",
+    "carbon_markets": "Carbon markets & pricing",
+    "national_policy": "National policy & reports"
+  },
+  "items": [
+    {
+      "title": "ESMA Finds Widespread Gaps in Corporate Net Zero and Climate Transition Disclosures",
+      "link": "https://www.esgtoday.com/esma-finds-widespread-gaps-in-corporate-net-zero-and-climate-transition-disclosures/?utm_source=rss&utm_medium=rss&utm_campaign=esma-finds-widespread-gaps-in-corporate-net-zero-and-climate-transition-disclosures",
+      "source": "ESG Today",
+      "publisher": "ESG Today",
+      "published": "2026-12-17T15:39:56+00:00",
+      "description": "More than half of companies disclosing net zero targets under the European Sustainability Reporting Standards […]",
+      "trust": 2,
+      "domain": "esgtoday.com",
+      "vetted_feed": true,
+      "category": "reporting_regulation",
+      "scores": {
+        "decarbonisation": 4,
+        "reporting_regulation": 3
+      },
+      "jurisdictions": [],
+      "score": 7,
+      "impact": "medium",
+      "matched": [
+        "net zero",
+        "sustainability reporting"
+      ],
+      "summary": "ESMA review reportedly found that over half of companies disclosing net zero targets under ESRS have gaps in their transition disclosures. The description is truncated, so specifics on the sample and gap types are unclear.",
+      "why_it_matters": "Signals regulator scrutiny of ESRS transition-plan and net zero disclosures; teams should check their target and transition disclosure completeness.",
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "data_research",
+      "excluded": "",
+      "id": "dea58418179f2d23"
+    },
+    {
+      "title": "Australia to Invest A$1 Billion in Clean Fuel Sector to Decarbonize Hard-to-Electrify Industries",
+      "link": "https://www.esgtoday.com/australia-to-invest-a1-billion-in-clean-fuels-to-decarbonize-hard-to-electrify-industries/?utm_source=rss&utm_medium=rss&utm_campaign=australia-to-invest-a1-billion-in-clean-fuels-to-decarbonize-hard-to-electrify-industries",
+      "source": "ESG Today",
+      "publisher": "ESG Today",
+      "published": "2026-12-17T10:14:15+00:00",
+      "description": "The Australian Renewable Energy Agency (ARENA) announced the launch of its new Cleaner Fuel Program, […]",
+      "trust": 2,
+      "domain": "esgtoday.com",
+      "vetted_feed": true,
+      "category": "decarbonisation",
+      "scores": {
+        "decarbonisation": 6
+      },
+      "jurisdictions": [
+        "Australia"
+      ],
+      "score": 6,
+      "impact": "medium",
+      "matched": [
+        "decarbonize",
+        "renewable energy"
+      ],
+      "summary": "Australia's ARENA announced a new Cleaner Fuel Program backed by roughly A$1 billion to support clean fuels for hard-to-electrify industries. The description is truncated, so program design and timing are not stated.",
+      "why_it_matters": "Creates a possible supply pathway for low-carbon fuels relevant to hard-to-abate Scope 1 reduction plans in Australia.",
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "regulation_policy",
+      "excluded": "",
+      "id": "0731e443814bbc29"
+    },
+    {
+      "title": "Scope 3 reporting hits 76% globally, but US progress lags: KPMG",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQZmg0X2hfdEMtVm5iNnk4QkI2cGFxS0gzODRGZmFuR2ZiNWlOZDhsZVRWcU1ERHZXUER1Q3RzakVQbkptbHJmT0JXeElhTXZXa0QxamI5eUFxV24wTEVIOGRzamF6aElFdUNOWWFPUlJ1dlF4NU1XUWppVWpYcmx1RlF2bi1VWEhHUjdwWDNWUHNWUF91ZHRveVB6QVdYNUdSS2liTUV2cnE?oc=5",
+      "source": "News – emissions accounting",
+      "publisher": "ESG Dive",
+      "published": "2026-12-16T17:54:36+00:00",
+      "description": "",
+      "trust": 3,
+      "domain": "esgdive.com",
+      "vetted_feed": false,
+      "category": "emissions_accounting",
+      "scores": {
+        "emissions_accounting": 6
+      },
+      "jurisdictions": [
+        "US"
+      ],
+      "score": 6,
+      "impact": "medium",
+      "matched": [
+        "Scope 3"
+      ],
+      "summary": "KPMG survey reportedly finds 76% of companies globally report Scope 3 emissions, with US progress lagging. No description was provided, so methodology and sample are not known.",
+      "why_it_matters": "Benchmarks Scope 3 reporting prevalence, useful context for peer comparison, though the US gap's cause is not stated.",
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "data_research",
+      "excluded": "",
+      "id": "ebab5d421f83a08b"
+    },
+    {
+      "title": "December 2026 – Where does the world stand on ISSB adoption?",
+      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNZTF6dGZOTlVocFptNVlacGJZQ0FaRThyUnFkYzZ3TEh3TjkwbW9QbHZZRHUtVnlTQmo1cTIybWo4NlFIdEk2YjI4aHFFYjJWR2tucWpDMTltNzhDd0R4N2ZKclBNSW5VdlhQTWU0dHQ4RnNyWjJCSDNrdEh6X0c5WnFjSzBKZw?oc=5",
+      "source": "News – reporting regulation",
+      "publisher": "S&P Global",
+      "published": "2026-12-17T17:37:35+00:00",
+      "description": "",
+      "trust": 3,
+      "domain": "spglobal.com",
+      "vetted_feed": false,
+      "category": "reporting_regulation",
+      "scores": {
+        "reporting_regulation": 6
+      },
+      "jurisdictions": [
+        "Global"
+      ],
+      "score": 6,
+      "impact": "low",
+      "matched": [
+        "ISSB"
+      ],
+      "summary": "S&P Global article titled as a status check on global ISSB adoption. No description was provided, so the content and any new adoption developments cannot be confirmed from the input.",
+      "why_it_matters": "Could help map which jurisdictions require ISSB-aligned disclosure, but the details are not available here.",
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "data_research",
+      "excluded": "",
+      "id": "72e252b69bae312b"
+    },
+    {
+      "title": "UN Global Compact: Businesses boost ESG governance but lag on Scope 3 action",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPaVVERW9WMUIwam5NMTFsaEJTQWVoWVZxQy03Y3E3RXhtb2x5WTFTSFZfRkF2ZlNqRFFQZkxPWHc2ZTcxVmw2eGRYaWVyNkZhMzI1anJLNzBIc0VPamM1VGlENXlrMkNlb003aVdkaEdhZG1qLUh0UDhzMDF0RVNxbHpwOEdZdEhiemZtMjNtc1RCSDBtaDhxRDJjUmg4QdIBqgFBVV95cUxPeUJweGpBVXRyU0JnV25UVjUwaDlCSmx6UFBNeHpTbTRqVVFFNy1WNUhiTHN2cFNka0FHd1VubXpUQ3ZkTnI2UVNmZXktUUttb0NhTUN0QVBQbklqbHo3dldtSGRZYm56bzc5Q0F2eEV5QkltSmFtVkVSd1VYZWNZRW9uUk5HYlJOWm1mNWJIVFNkXzFPbEdQZG1lV3M2U0tmVGprZm5vUGRVdw?oc=5",
+      "source": "News – emissions accounting",
+      "publisher": "edie",
+      "published": "2026-12-16T02:26:06+00:00",
+      "description": "",
+      "trust": 3,
+      "domain": "edie.net",
+      "vetted_feed": false,
+      "category": "emissions_accounting",
+      "scores": {
+        "emissions_accounting": 6
+      },
+      "jurisdictions": [],
+      "score": 6,
+      "impact": "low",
+      "matched": [
+        "Scope 3"
+      ],
+      "summary": "UN Global Compact report reportedly says businesses are strengthening ESG governance but lag on Scope 3 action. No description was provided, so specifics are limited.",
+      "why_it_matters": "Suggests Scope 3 action remains a weak point across companies, which may inform internal prioritisation of value-chain reduction efforts.",
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "data_research",
+      "excluded": "",
+      "id": "69c74f12b8cd41e7"
+    },
+    {
+      "title": "GRI Calls for Closer Alignment of GRI and ISSB Nature-Related Reporting Requirements",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNcUtwQ21mcFE2LWs1cGVtcXRwYlhTalNrTXRDMlRIOVVOOU5KcFVBSkFJa1prTG9McXgtXzV1WDktb3E1OHoyZEE2cXFwZU1fOGZrZW00SEhiMVVqc0hmUHFQQ0hRLVJvalRWMVZLS2JpQUl5dDFBYnotRE55TG52ZnBEQURYTDVDSG1YYzQtMGk5XzU4WFdHV3hmTzdtbC1ZZmo1LTVqTFhXeUh4Wi1j?oc=5",
+      "source": "News – reporting regulation",
+      "publisher": "ESG Today",
+      "published": "2026-12-15T14:17:48+00:00",
+      "description": "",
+      "trust": 3,
+      "domain": "esgtoday.com",
+      "vetted_feed": false,
+      "category": "reporting_regulation",
+      "scores": {
+        "reporting_regulation": 6
+      },
+      "jurisdictions": [
+        "Global"
+      ],
+      "score": 6,
+      "impact": "low",
+      "matched": [
+        "ISSB"
+      ],
+      "summary": "GRI called for closer alignment between GRI and ISSB nature-related reporting requirements. No description was provided, so any specific proposals or deadlines are unknown.",
+      "why_it_matters": "Interoperability between GRI and ISSB nature disclosures could reduce duplicate reporting if alignment progresses.",
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "standards_methodology",
+      "excluded": "",
+      "id": "038e9d8e821f033e"
+    },
+    {
+      "title": "Brazil rejects G-20 declaration, as Lula confronts Trump on climate policy",
+      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQRk9KVWhCTTNtQjVjblZvZTh4VHZsbVFndXh0X2lNc1ZLUGRQR2l1Xzd1b0Jlb0JEV0lFZnM4RXhrbDJOellxRUttOTg0NnpqcmduVWh4TFppN0Mtdnpodk9qV1ZlMXRlVlJIbmg4VTFPVWFGb29saktFdk5fMFFEVnBTS09fZ3RMSlppRnU5ZHFfdkhFM0tNTnFBcllSZ1RTVEkwbk5JQ2l2bFlyLXJQRUZ3ZGdWdms?oc=5",
+      "source": "News – national policy & reports",
+      "publisher": "The Washington Post",
+      "published": "2026-12-16T18:26:34+00:00",
+      "description": "",
+      "trust": 3,
+      "domain": "washingtonpost.com",
+      "vetted_feed": false,
+      "category": "national_policy",
+      "scores": {
+        "national_policy": 4
+      },
+      "jurisdictions": [
+        "Brazil"
+      ],
+      "score": 4,
+      "impact": "low",
+      "matched": [
+        "climate policy"
+      ],
+      "summary": "Brazil reportedly declined to endorse a G-20 declaration, with President Lula publicly confronting Trump over climate policy. No description was provided, so the specific positions and outcome are unclear.",
+      "why_it_matters": "Signals divergence among major economies on climate commitments, which may affect the policy outlook for multinational planning.",
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "notable_corporate",
+      "excluded": "",
+      "id": "04e84de0a6a496f2"
+    },
+    {
+      "title": "Platts clarifies the specifications of its Calculated CBAM Premium for clinker",
+      "link": "https://news.google.com/rss/articles/CBMiggJBVV95cUxPMGl5QXVpam96UlJVNkRRWHhCaW9ZWVRpS0JDZVBpNlU3aXFBWUJsTG1FTG53UnNuS3kwS2JTMTF2UzBOSUdsYnI5Tmt3T0t3d3hDUldqMXFRTFRIZVBzYTRwZGVuOFEtc1dDNUtLLXRQT0ZvRkh0U3pHV2I1M25XME1pdFFWTXFqQm1tSy1oUFpPNnNEeE9GYUdfeWR3dWNCZHVVRUtFVlVaS3RBRDljdUttME5IbllXcS1DUXRDcy13czQzeUdjMkxnODRXRmM0bWk4b3NSZGo4dFo3T21sUHlzMzJFQjNsUWlXM0Z5Ykc0NWx5MzRoM0VSSXJ2dkQxV3c?oc=5",
+      "source": "News – carbon markets",
+      "publisher": "S&P Global",
+      "published": "2026-12-15T16:05:45+00:00",
+      "description": "",
+      "trust": 3,
+      "domain": "spglobal.com",
+      "vetted_feed": false,
+      "category": "carbon_markets",
+      "scores": {
+        "carbon_markets": 4
+      },
+      "jurisdictions": [
+        "EU"
+      ],
+      "score": 4,
+      "impact": "low",
+      "matched": [
+        "CBAM"
+      ],
+      "summary": "Platts clarified the specifications of its Calculated CBAM Premium for clinker, a price assessment tied to the EU carbon border adjustment. No description was provided, so the specific changes are not stated.",
+      "why_it_matters": "Changes to CBAM price benchmarks affect how importers of clinker estimate embedded carbon cost in procurement and pricing.",
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "standards_methodology",
+      "excluded": "",
+      "id": "7379dac13d18b52d"
+    },
+    {
+      "title": "Platts clarifies CBAM cost inclusion in the UK hot-rolled coil assessment",
+      "link": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxNN3hCRFNSZ1NLRGkwb002YWZaS3NkZ2xEYmZYS0ZCQzFSbTZOR2FtQUJqZl9wMl9PdDBrdXVwTVpLM1doNW94ZHc2OGdjd21jTk5tZVRCRmlwNERKc0FOdjRvT29HM29pN3lXWi15TFJNLThKVDhKOTczalB1eUZNY2RXSlpUSGpLWlA3Z0xDU3VfNVR2bTZtdFpuV1hmVFNFNDJxekg3cFQyQkZhbnVybGR4TlNRTUF6MW0wQ2JHelBDY2x1ZjFqZzRmQ3B4c20td1BHRlRoSHVkTVR2RUlJLWltRHBweUNOVVUwUzhVU3l6SHV1M1FlUG1RSQ?oc=5",
+      "source": "News – carbon markets",
+      "publisher": "S&P Global",
+      "published": "2026-12-14T12:31:58+00:00",
+      "description": "",
+      "trust": 3,
+      "domain": "spglobal.com",
+      "vetted_feed": false,
+      "category": "carbon_markets",
+      "scores": {
+        "carbon_markets": 4
+      },
+      "jurisdictions": [
+        "EU",
+        "UK"
+      ],
+      "score": 4,
+      "impact": "low",
+      "matched": [
+        "CBAM"
+      ],
+      "summary": "Platts clarified how CBAM costs are included in its UK hot-rolled coil price assessment. No description was provided, so the exact treatment change is unknown.",
+      "why_it_matters": "Clarifies how CBAM cost is reflected in steel price benchmarks, relevant for steel buyers' cost and embedded-emissions modelling.",
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "standards_methodology",
+      "excluded": "",
+      "id": "5b79ff7dee13d1fc"
+    }
+  ],
+  "excluded": [
+    {
+      "title": "Octopus Expands U.S. Clean Energy Footprint with Acquisition of California, Illinois Solar Farms",
+      "publisher": "ESG Today",
+      "link": "https://www.esgtoday.com/octopus-expands-u-s-clean-energy-footprint-with-acquisition-of-two-new-solar-farms/?utm_source=rss&utm_medium=rss&utm_campaign=octopus-expands-u-s-clean-energy-footprint-with-acquisition-of-two-new-solar-farms",
+      "reason": "ai:routine_company"
+    },
+    {
+      "title": "The 10 biggest US clean energy stories of 2026",
+      "publisher": "Canary Media",
+      "link": "https://www.canarymedia.com/articles/clean-energy/biggest-us-clean-energy-stories-2026",
+      "reason": "ai:opinion"
+    },
+    {
+      "title": "Alcazar Energy Raises $365 Million for New Renewable Energy Infrastructure Fund",
+      "publisher": "ESG Today",
+      "link": "https://www.esgtoday.com/alcazar-energy-raises-365-million-for-new-renewable-energy-infrastructure-fund/?utm_source=rss&utm_medium=rss&utm_campaign=alcazar-energy-raises-365-million-for-new-renewable-energy-infrastructure-fund",
+      "reason": "ai:routine_company"
+    },
+    {
+      "title": "Shipping’s net-zero impasse leaves industry navigating uncertain waters",
+      "publisher": "Reuters",
+      "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNa0RmTUt2MDU3ajVQNVZZbzdLVmEzejRHY1ZJTDlJWEppc3RIRkdmeU0tckpIMUI5ZVpDVmF3d2RaRlJ6blp2MFBuYzBQcFdfYzlkSndYQk9tMnJQazhYSkhJSVZHM2RzVjRySHdDZmVra3lfWGtQRXF0eFkwazVGcWlWVjZ3NGF2N3FEcThhdFB4LVFiR1dPSGJEOVEyUUQ1SUZnZ2J2Z2pXaE5zY3ZmUkxFcXlwQURvR2NjdVkzUVppcVltYUEtSU9UUG9qdm5wUnZlR1RYVS1DaF9qWmYyeXFkZm40UTNqUkV4TEcyaw?oc=5",
+      "reason": "ai:opinion"
+    }
+  ]
+}

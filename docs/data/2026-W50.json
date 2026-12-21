@@ -1,0 +1,236 @@
+{
+  "week": "2026-W50",
+  "generated": "2026-12-07T08:57:54.510950+00:00",
+  "method": "llm",
+  "editor_note": "The most significant items this week are the EU agreement to extend CBAM to downstream goods and reports that Switzerland plans to narrow its sustainability reporting scope by nearly half to align with the EU. Both headlines lack detail on product coverage, thresholds, timing, or affected companies, so practitioners should treat them as early signals pending fuller information. Other items, including the IPSASB work programme addition and offshore wind and decarbonisation news, are thinly described.",
+  "category_notes": {
+    "reporting_regulation": "Switzerland reportedly plans to narrow its sustainability reporting scope toward EU alignment, while the IPSASB has added a broader sustainability disclosure project based on IFRS S1.",
+    "decarbonisation": "Offshore wind stalling in New England, a Singapore pilot for hard-to-abate industrial decarbonisation, and an unspecified Austrian decarbonisation metric are the main items, with limited detail in each.",
+    "carbon_markets": "The EU's agreement to extend CBAM to downstream goods is the key development, though product scope and start dates are not stated; the Amazon restoration feature lacks a description."
+  },
+  "categories": {
+    "emissions_accounting": "Emissions accounting",
+    "decarbonisation": "Decarbonisation",
+    "reporting_regulation": "Reporting & disclosure",
+    "carbon_markets": "Carbon markets & pricing",
+    "national_policy": "National policy & reports"
+  },
+  "items": [
+    {
+      "title": "Switzerland Moves to Cut Sustainability Reporting Scope Nearly in Half to Align with EU",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQd1Qzb0xsN1lSQmh1Qm9TQUM1Nll2NXR4cXVUaTlUOEtMQnMyYkk2aUI5SVd5M0xwQ3pLZUJneHdRMHR1dXdYTEhLTFZuTGxfSGtqZ3hkcE9xMHZ4cGxpdy0xcXZLWmlCdGVuRDY2dVc1b1ZDX2puRkp6ZHBCbmcyNDd6MU5kYWhYU2xiR0lWQWNHakJpeEZVNFJWQ1ZPcl9HS0N2NmxOWE1FSVQ3NUpEUkp6bw?oc=5",
+      "source": "News – reporting regulation",
+      "publisher": "ESG Today",
+      "published": "2026-11-30T12:07:08+00:00",
+      "description": "",
+      "trust": 3,
+      "domain": "esgtoday.com",
+      "vetted_feed": false,
+      "category": "reporting_regulation",
+      "scores": {
+        "reporting_regulation": 6
+      },
+      "jurisdictions": [
+        "EU"
+      ],
+      "score": 6,
+      "impact": "high",
+      "matched": [
+        "sustainability reporting"
+      ],
+      "summary": "Switzerland reportedly plans to substantially narrow the scope of its sustainability reporting rules to align with the EU. The headline gives no detail on thresholds, timing or which companies would be affected.",
+      "why_it_matters": "Swiss companies that fall within the current reporting scope may need to reassess whether they remain obligated, though the description is too thin to confirm specifics.",
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "regulation_policy",
+      "excluded": "",
+      "id": "6a541aa71eb5a64b"
+    },
+    {
+      "title": "EU agrees to extend CBAM scope to downstream goods",
+      "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9mMFkyRXZXMDA0bkNRS2dXTmFCNHZ1MkJjdnlubFJRT1pwOWJqaGx6THRJQjNTdGxQU3pQWmkxczEzOGFCaERvdHFIUGlEbm4wTE1GY3ZHSUJINmNLQXd0QV8yOHdaOTVQUjJPYTVFWnRHY3BkLXZtNUgwWmLSAYgBQVVfeXFMTnVWdGRaR3Y0ODN5WDRzaWJXLTNTdWZHdmF5dV9xTC11OV9zcTVCc281S0trdEhDTDVIU1ZPWlpNZVFZaGI0VzN2WXpLYjc1Sl91YzdiVlhlZVduV19MTXNhMEFLSG1mYjJuc1JveWNYNVpmUWxVN2ZwSUdQaklnenVqNHhqR3ZmWQ?oc=5",
+      "source": "News – carbon markets",
+      "publisher": "edie",
+      "published": "2026-12-02T11:44:26+00:00",
+      "description": "",
+      "trust": 3,
+      "domain": "edie.net",
+      "vetted_feed": false,
+      "category": "carbon_markets",
+      "scores": {
+        "carbon_markets": 4
+      },
+      "jurisdictions": [
+        "EU"
+      ],
+      "score": 4,
+      "impact": "high",
+      "matched": [
+        "CBAM"
+      ],
+      "summary": "The EU has agreed to extend the Carbon Border Adjustment Mechanism to downstream goods. The headline gives no detail on which products are covered or when obligations start.",
+      "why_it_matters": "Importers of downstream products made from CBAM-covered materials will need to assess new embedded-emissions reporting and cost exposure once product scope is confirmed.",
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "regulation_policy",
+      "excluded": "",
+      "id": "f57df612d6482304"
+    },
+    {
+      "title": "Austria engaging national regulators on new decarbonisation metric",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNeW53bGFpdWZPbzNtVWMxRE1qeERyWFROMFhpN19LTG9XZzBFbE9IcUg5VnJ5SnB6VlNfVjhLTUZVeTVrUUd1TWtjTXZtZlA0UUYtVmlJQm1zZ0RxREE1QkV5a1JGY29qMDVrTURuMjFOeHZnOUNFX1lGcjMtVm9yNWxIS1NSa2pLUURjYUxtYWpLdVNqTXFNcHg3ZDRpU0ZyVldtVWhRdw?oc=5",
+      "source": "News – decarbonisation",
+      "publisher": "Responsible Investor",
+      "published": "2026-11-30T14:59:52+00:00",
+      "description": "",
+      "trust": 3,
+      "domain": "responsible-investor.com",
+      "vetted_feed": false,
+      "category": "decarbonisation",
+      "scores": {
+        "decarbonisation": 4
+      },
+      "jurisdictions": [],
+      "score": 4,
+      "impact": "medium",
+      "matched": [
+        "decarbonisation"
+      ],
+      "summary": "Austria is reportedly engaging national regulators on a new decarbonisation metric. The headline gives no detail on what the metric measures or how it would be applied.",
+      "why_it_matters": "Investors and companies may need to track whether this metric is adopted in Austrian rules, but the current information is insufficient to assess impact.",
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "notable_corporate",
+      "excluded": "",
+      "id": "2b00d9d6b0c7aac9"
+    },
+    {
+      "title": "IPSASB adds further sustainability project to its work programme",
+      "link": "https://www.xbrl.org/news/ipsasb-adds-further-sustainability-project-to-its-work-programme/",
+      "source": "XBRL International – ISSB",
+      "publisher": "XBRL International – ISSB",
+      "published": "2026-12-05T23:17:13+00:00",
+      "description": "The International Public Sector Accounting Standards Board (IPSASB) has adopted its new work programme, adding, a range of initiatives that sees its work further aligning with the efforts from the IASB and ISSB. Amongst them, a new, broader project on general sustainability-related disclosures drawing on the International Sustainability Standards Board’s (ISSB) IFRS S1 following on […]",
+      "trust": 1,
+      "domain": "xbrl.org",
+      "vetted_feed": true,
+      "category": "reporting_regulation",
+      "scores": {
+        "reporting_regulation": 6
+      },
+      "jurisdictions": [
+        "Global"
+      ],
+      "score": 6,
+      "impact": "low",
+      "matched": [
+        "IFRS S1",
+        "ISSB"
+      ],
+      "summary": "The IPSASB adopted a new work programme that adds several sustainability-related initiatives, including a broader project on general sustainability disclosures based on ISSB's IFRS S1. The aim is closer alignment with IASB and ISSB work.",
+      "why_it_matters": "Public-sector entities and their reporting teams may face future sustainability disclosure requirements modelled on IFRS S1, though the timing is not stated in the summary.",
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "standards_methodology",
+      "excluded": "",
+      "id": "e74bf5678b13b9bc"
+    },
+    {
+      "title": "New England’s offshore wind dreams stalled. Can Canada help?",
+      "link": "https://www.canarymedia.com/articles/offshore-wind/canada-offshore-wind-development",
+      "source": "Canary Media",
+      "publisher": "Canary Media",
+      "published": "2026-12-07T08:30:00+00:00",
+      "description": "Offshore wind was supposed to anchor New England’s clean energy future. Then, an inauspicious mix of Trump administration hostility and economic forces brought progress to a standstill, leaving the region’s decarbonization goals in the lurch. Now, states are starting to look north to fill the hole left behind by…",
+      "trust": 2,
+      "domain": "canarymedia.com",
+      "vetted_feed": true,
+      "category": "decarbonisation",
+      "scores": {
+        "decarbonisation": 4
+      },
+      "jurisdictions": [
+        "UK",
+        "Canada"
+      ],
+      "score": 4,
+      "impact": "low",
+      "matched": [
+        "clean energy",
+        "decarbonization"
+      ],
+      "summary": "New England's offshore wind development has stalled amid federal hostility and economic pressures, undermining the region's decarbonisation goals. States are reportedly looking to Canada for supply to fill the gap.",
+      "why_it_matters": "Companies relying on New England offshore wind for clean power procurement may need to revisit supply assumptions and Scope 2 renewable sourcing plans.",
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "data_research",
+      "excluded": "",
+      "id": "49a9454272e5fe70"
+    },
+    {
+      "title": "Carbon Measures Opens Singapore Office and Launches First In-Country Pilot to Advance Industrial Decarbonization in Hard-to-Abate Sectors",
+      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9vUjdFLTVRS3l6V3VWVHAxcGRBaFYxcGRuSU8xejdQNWZGeVY4REZSMlZ1cVVlUzNKeDdkcHlNeS1KcG9CQjFJRFBMVQ?oc=5",
+      "source": "News – emissions accounting",
+      "publisher": "AFP.com",
+      "published": "2026-12-03T23:23:44+00:00",
+      "description": "",
+      "trust": 3,
+      "domain": "afp.com",
+      "vetted_feed": false,
+      "category": "decarbonisation",
+      "scores": {
+        "decarbonisation": 4
+      },
+      "jurisdictions": [
+        "Asia-Pacific"
+      ],
+      "score": 4,
+      "impact": "low",
+      "matched": [
+        "decarbonization"
+      ],
+      "summary": "Carbon Measures has opened an office in Singapore and launched its first in-country pilot aimed at industrial decarbonisation in hard-to-abate sectors. The description provided is limited, so pilot scope and partners are unclear.",
+      "why_it_matters": "Heavy-industry emitters in Asia may gain access to decarbonisation pilots and technical work relevant to their transition planning, though details are scarce.",
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "notable_corporate",
+      "excluded": "",
+      "id": "f9126af6950b56e5"
+    },
+    {
+      "title": "Restoring the Amazon, one carbon credit at a time",
+      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNY3VWbXZwOVQ5Y2s4NUJKREZKVElCbzBHaEtaSXYyWmhwaDhjWjAyU204a2Q3N2h5aVd1UF91RW15eENub3NVbzFuVlpLTV96blhzMk9DYm5xb3VOajFScHdUeHJoMF9BRU5HUFdUTkVoR2RYX1o3a3NxQjZGWGNVN2tUZU5CRVhERFNXRTRxYnV6WURyZFZEVEhJVzY0Z0RWU2drQmNPMU1fcW5DeTVsVWxyeVNjY0pmRWVWc0NXUFNINFc5REE?oc=5",
+      "source": "News – carbon markets",
+      "publisher": "Reuters",
+      "published": "2026-12-02T08:00:00+00:00",
+      "description": "",
+      "trust": 3,
+      "domain": "reuters.com",
+      "vetted_feed": false,
+      "category": "carbon_markets",
+      "scores": {
+        "carbon_markets": 4
+      },
+      "jurisdictions": [],
+      "score": 4,
+      "impact": "low",
+      "matched": [
+        "carbon credit"
+      ],
+      "summary": "A Reuters feature covers an initiative to restore the Amazon using carbon credits. No description was provided, so the specific project, buyers and mechanics cannot be confirmed.",
+      "why_it_matters": "Companies using nature-based credits may watch this as an example of forest restoration crediting, but the summary lacks enough detail to draw firm conclusions.",
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "notable_corporate",
+      "excluded": "",
+      "id": "1f57c8b43d621781"
+    }
+  ],
+  "excluded": [
+    {
+      "title": "A.P. Moller Capital Launches India-Focused Clean Energy Infrastructure Platform with 5GW Target",
+      "publisher": "ESG Today",
+      "link": "https://www.esgtoday.com/a-p-moller-launches-india-focused-clean-energy-platform-with-5gw-target/?utm_source=rss&utm_medium=rss&utm_campaign=a-p-moller-launches-india-focused-clean-energy-platform-with-5gw-target",
+      "reason": "rule:vendor_marketing"
+    },
+    {
+      "title": "ESG Today: Week in Review",
+      "publisher": "ESG Today",
+      "link": "https://www.esgtoday.com/esg-today-week-in-review-286/?utm_source=rss&utm_medium=rss&utm_campaign=esg-today-week-in-review-286",
+      "reason": "ai:opinion"
+    }
+  ]
+}

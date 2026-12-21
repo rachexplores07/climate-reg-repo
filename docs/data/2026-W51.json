@@ -1,0 +1,428 @@
+{
+  "week": "2026-W51",
+  "generated": "2026-12-14T09:48:08.080858+00:00",
+  "method": "llm",
+  "editor_note": "The week's most significant developments are a New Zealand High Court ruling that the government's emissions reduction plan is too weak to support its legally binding carbon budget, and California extending reliefs in its corporate climate reporting rules to give companies more time. EU lawmakers also backed major Emissions Trading System reforms aimed at easing industry pressure, though the details available are sparse. Several decarbonisation stories on SBTi changes, including NVIDIA leaving the initiative, lack descriptions, so their specifics cannot be confirmed from the summaries provided.",
+  "category_notes": {
+    "national_policy": "Courts and political actors are testing national climate commitments, with New Zealand's ruling on its emissions plan the clearest case, alongside US challenges to California's clean ports rules and IPCC funding pressures.",
+    "decarbonisation": "SBTi's net-zero standard revisions and corporate exits, including NVIDIA, dominate the theme, but the summaries provide little detail on the specific requirements or reasons.",
+    "reporting_regulation": "Disclosure requirements are moving in two directions: California has extended reporting reliefs, while ISSB nature proposals and KPMG data show sustainability reporting adoption continuing to rise.",
+    "carbon_markets": "EU lawmakers have backed reforms to the Emissions Trading System to ease industry pressure, but the description is empty so the specific amendments and status are unconfirmed."
+  },
+  "categories": {
+    "emissions_accounting": "Emissions accounting",
+    "decarbonisation": "Decarbonisation",
+    "reporting_regulation": "Reporting & disclosure",
+    "carbon_markets": "Carbon markets & pricing",
+    "national_policy": "National policy & reports"
+  },
+  "items": [
+    {
+      "title": "High court rules New Zealand’s climate plan is too weak",
+      "link": "https://www.climatechangenews.com/2026/12/10/high-court-rules-new-zealands-climate-plan-is-too-weak/",
+      "source": "Climate Home News",
+      "publisher": "Climate Home News",
+      "published": "2026-12-10T17:51:20+00:00",
+      "description": "The government is considering its response to a judgement that its emissions reduction plan puts at risk the country's legally binding carbon budget The post High court rules New Zealand’s climate plan is too weak appeared first on Climate Home News .",
+      "trust": 2,
+      "domain": "climatechangenews.com",
+      "vetted_feed": true,
+      "category": "national_policy",
+      "scores": {
+        "decarbonisation": 2,
+        "national_policy": 2
+      },
+      "jurisdictions": [
+        "Asia-Pacific"
+      ],
+      "score": 4,
+      "impact": "high",
+      "matched": [
+        "emissions reduction",
+        "government"
+      ],
+      "summary": "New Zealand's High Court ruled that the government's emissions reduction plan is too weak and puts the legally binding carbon budget at risk. The government is still considering its response to the judgement.",
+      "why_it_matters": "A court finding that a national plan is inadequate may force revisions to sector abatement assumptions and the timing of required reductions.",
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "regulation_policy",
+      "excluded": "",
+      "id": "d15a779274726923"
+    },
+    {
+      "title": "EU Lawmakers Back Major Reforms to Emissions Trading System to Ease Pressure on Industry",
+      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOVV9MM0pXNnkxR2szaXI1cEthUVNJRHpyX1Jic2pjdTdEQjlZTS15QXJzcHhPZDdKWmlOTjFiNEkwM2ZrNFJkOThORFc2aEZCdm9iOHhUZjNPMTF3eGlBQ1BRMGJRU0V3T2lma0xTajl6eFA0ZUd3aHQ2VFJfLVg0bWNOdWt4WWhEUlF5QVFYRVFuOEJJRVh4NzVZdk5aZmtiaUJlOEhvTUZOOUZEWXc5WWpqaV8?oc=5",
+      "source": "News – decarbonisation",
+      "publisher": "ESG Today",
+      "published": "2026-12-08T12:36:46+00:00",
+      "description": "",
+      "trust": 3,
+      "domain": "esgtoday.com",
+      "vetted_feed": false,
+      "category": "carbon_markets",
+      "scores": {
+        "carbon_markets": 4
+      },
+      "jurisdictions": [
+        "EU"
+      ],
+      "score": 4,
+      "impact": "high",
+      "matched": [
+        "emissions trading"
+      ],
+      "summary": "EU lawmakers have backed major reforms to the Emissions Trading System intended to ease pressure on industry. The description is empty, so the specific amendments and their status are not confirmed.",
+      "why_it_matters": "ETS changes could alter allowance costs and free allocation assumptions for industrial installations. Confirm final text before revising carbon cost forecasts.",
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "regulation_policy",
+      "excluded": "",
+      "id": "588a5389d3761c30"
+    },
+    {
+      "title": "California Extends Corporate Climate Reporting Reliefs to Give Companies More Time to Prepare",
+      "link": "https://www.esgtoday.com/california-extends-corporate-climate-reporting-reliefs-to-give-companies-more-time-to-prepare/?utm_source=rss&utm_medium=rss&utm_campaign=california-extends-corporate-climate-reporting-reliefs-to-give-companies-more-time-to-prepare",
+      "source": "ESG Today",
+      "publisher": "ESG Today",
+      "published": "2026-12-10T11:00:08+00:00",
+      "description": "The California Air Resources Board (CARB), the regulator charged with developing and enforcing the state’s […]",
+      "trust": 2,
+      "domain": "esgtoday.com",
+      "vetted_feed": true,
+      "category": "reporting_regulation",
+      "scores": {
+        "reporting_regulation": 3
+      },
+      "jurisdictions": [
+        "US"
+      ],
+      "score": 3,
+      "impact": "high",
+      "matched": [
+        "California Air Resources Board"
+      ],
+      "summary": "The California Air Resources Board has extended reliefs in its corporate climate reporting rules, giving companies more time to prepare. The description is truncated and the new deadlines are not stated.",
+      "why_it_matters": "Extended timelines for SB 253 and SB 261 compliance may shift Scope 1-3 data collection and assurance planning. Check the updated deadlines directly.",
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "regulation_policy",
+      "excluded": "",
+      "id": "b39051d33b3fe3d6"
+    },
+    {
+      "title": "SBTi net-zero V2.0: Renewable energy procurement and Scope 3 in 2027",
+      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOeWFISG9TV3RlS29fdDhfR09NTzJqR3VLMDVXNXNDZzNtekZ3U2JCLTE1cXo0MWdQQUpTUXZTRjhQSG5NYURHVUcwVHdtRzdEcXEwbmRsZ1JLSGM4R2ZENUNYcVVKNFBGY1ByLUwzZm9wSS12TXItcy1ya1pPbEdsbmNyYw?oc=5",
+      "source": "News – emissions accounting",
+      "publisher": "Trellis Group",
+      "published": "2026-12-11T22:59:28+00:00",
+      "description": "",
+      "trust": 3,
+      "domain": "trellis.net",
+      "vetted_feed": false,
+      "category": "decarbonisation",
+      "scores": {
+        "emissions_accounting": 6,
+        "decarbonisation": 12
+      },
+      "jurisdictions": [
+        "Global"
+      ],
+      "score": 18,
+      "impact": "medium",
+      "matched": [
+        "net-zero",
+        "renewable energy",
+        "SBTi",
+        "Scope 3"
+      ],
+      "summary": "Trellis reports on the SBTi net-zero V2.0 draft, which appears to address renewable energy procurement and Scope 3 expectations from 2027. No description was provided, so the specific requirements cannot be confirmed.",
+      "why_it_matters": "Changes to procurement and Scope 3 expectations could affect target-setting and clean energy sourcing plans. Confirm details in the draft itself.",
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "standards_methodology",
+      "excluded": "",
+      "id": "b9ca2ac7b2e473e1"
+    },
+    {
+      "title": "IFRS Publishes Comparison of Proposed ISSB Nature Reporting Requirements and TNFD Recommendations",
+      "link": "https://www.esgtoday.com/ifrs-publishes-comparison-of-proposed-issb-nature-reporting-requirement-and-tnfd-recommendations/?utm_source=rss&utm_medium=rss&utm_campaign=ifrs-publishes-comparison-of-proposed-issb-nature-reporting-requirement-and-tnfd-recommendations",
+      "source": "ESG Today",
+      "publisher": "ESG Today",
+      "published": "2026-12-10T16:27:07+00:00",
+      "description": "The IFRS Foundation announced the publication of a new document comparing its International Sustainability Standards […]",
+      "trust": 2,
+      "domain": "esgtoday.com",
+      "vetted_feed": true,
+      "category": "reporting_regulation",
+      "scores": {
+        "reporting_regulation": 12
+      },
+      "jurisdictions": [
+        "Global"
+      ],
+      "score": 12,
+      "impact": "medium",
+      "matched": [
+        "ISSB",
+        "TNFD"
+      ],
+      "summary": "The IFRS Foundation published a document comparing its proposed ISSB nature reporting requirements with TNFD recommendations. The description is truncated, so the detailed findings are not available.",
+      "why_it_matters": "Helps companies map overlaps between ISSB nature proposals and TNFD, which may reduce duplicate nature disclosure work.",
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "standards_methodology",
+      "excluded": "",
+      "id": "a1d0506d752a4f01"
+    },
+    {
+      "title": "Global Sustainability Reporting Adoption Hits Record 83% Among Large Companies: KPMG Survey",
+      "link": "https://www.esgtoday.com/use-of-double-materiality-in-sustainability-reporting-surges-to-77-among-worlds-largest-companies-kpmg-survey/?utm_source=rss&utm_medium=rss&utm_campaign=use-of-double-materiality-in-sustainability-reporting-surges-to-77-among-worlds-largest-companies-kpmg-survey",
+      "source": "ESG Today",
+      "publisher": "ESG Today",
+      "published": "2026-12-09T15:48:57+00:00",
+      "description": "Sustainability reporting rates among large companies globally continued to increase over the past two years, […]",
+      "trust": 2,
+      "domain": "esgtoday.com",
+      "vetted_feed": true,
+      "category": "reporting_regulation",
+      "scores": {
+        "reporting_regulation": 6
+      },
+      "jurisdictions": [],
+      "score": 6,
+      "impact": "medium",
+      "matched": [
+        "sustainability reporting"
+      ],
+      "summary": "A KPMG survey reports that sustainability reporting rates among large companies globally rose again over the past two years, reaching a record 83%. The description is truncated.",
+      "why_it_matters": "Indicates rising baseline expectations for disclosure readiness, which may increase peer pressure on reporting teams.",
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "data_research",
+      "excluded": "",
+      "id": "34cec72e8259f373"
+    },
+    {
+      "title": "Republicans go after California’s clean ports rules",
+      "link": "https://www.canarymedia.com/articles/sea-transport/republicans-go-after-clean-port-rules",
+      "source": "Canary Media",
+      "publisher": "Canary Media",
+      "published": "2026-12-10T17:00:00+00:00",
+      "description": "This is California Wire , a weekly newsletter from Jeff St. John on the state’s clean energy transition. Subscribe to get it weekly via Substack. Welcome to California Wire! Let’s get right into this week’s topic: The Republicans in Congress and the Trump administration are going after California again, this…",
+      "trust": 2,
+      "domain": "canarymedia.com",
+      "vetted_feed": true,
+      "category": "national_policy",
+      "scores": {
+        "decarbonisation": 2,
+        "national_policy": 2
+      },
+      "jurisdictions": [
+        "US"
+      ],
+      "score": 4,
+      "impact": "medium",
+      "matched": [
+        "clean energy",
+        "Congress"
+      ],
+      "summary": "Republicans in Congress and the Trump administration are reportedly challenging California's clean ports rules. The description is a newsletter excerpt and lacks the specifics of the actions taken.",
+      "why_it_matters": "Federal challenges to state port rules could affect timing and scope of compliance for port-linked emissions and fleet electrification plans.",
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "regulation_policy",
+      "excluded": "",
+      "id": "68599be0a52458d6"
+    },
+    {
+      "title": "Q&A: How the IPCC narrowly avoided a financial ‘precipice’ – and what happens next",
+      "link": "https://www.carbonbrief.org/qa-how-the-ipcc-narrowly-avoided-a-financial-precipice-and-what-happens-next",
+      "source": "Carbon Brief",
+      "publisher": "Carbon Brief",
+      "published": "2026-12-07T17:30:00+00:00",
+      "description": "The Intergovernmental Panel on Climate Change (IPCC) has agreed on a partial budget for 2027, in what chair Prof Jim… The post Q&A: How the IPCC narrowly avoided a financial ‘precipice’ – and what happens next appeared first on Carbon Brief .",
+      "trust": 2,
+      "domain": "carbonbrief.org",
+      "vetted_feed": true,
+      "category": "national_policy",
+      "scores": {
+        "national_policy": 4
+      },
+      "jurisdictions": [
+        "Global"
+      ],
+      "score": 4,
+      "impact": "medium",
+      "matched": [
+        "IPCC"
+      ],
+      "summary": "Carbon Brief's Q&A explains how the IPCC agreed a partial budget for 2027 to avoid a financial shortfall, according to chair Jim Skea. The description is truncated.",
+      "why_it_matters": "Funding constraints on IPCC work could affect the timing of assessment outputs that inform national inventories and corporate target benchmarks.",
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "notable_corporate",
+      "excluded": "",
+      "id": "43b53b60b4413ff3"
+    },
+    {
+      "title": "Why SBTi no longer focuses on 1.5 C of warming",
+      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9aU2FFWmFpVnJxYmZwT3lKY0RlUjdXRWNwN3ZhalJObUN2WEhkcEdUcEhuVm8wZWhFeG5JdU42ZXo5VldvUjBKNDJoa2dIY3dMeEpXZlZQdzRDc1FmcE9ielRCcVI0SHdsdVAzOUhxNzA2eml0NmJCZnMtdUlzZw?oc=5",
+      "source": "News – decarbonisation",
+      "publisher": "Trellis Group",
+      "published": "2026-12-10T11:03:30+00:00",
+      "description": "",
+      "trust": 3,
+      "domain": "trellis.net",
+      "vetted_feed": false,
+      "category": "decarbonisation",
+      "scores": {
+        "decarbonisation": 4
+      },
+      "jurisdictions": [
+        "Global"
+      ],
+      "score": 4,
+      "impact": "medium",
+      "matched": [
+        "SBTi"
+      ],
+      "summary": "Trellis explains why SBTi no longer focuses on limiting warming to 1.5C. No description was provided, so the reasons and any replacement framing are not confirmed here.",
+      "why_it_matters": "A change in SBTi's temperature framing could affect how companies state ambition levels and justify targets in disclosures.",
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "standards_methodology",
+      "excluded": "",
+      "id": "7d71493ecc44fc24"
+    },
+    {
+      "title": "NVIDIA ditches SBTi after ‘achieving targets ahead of schedule’",
+      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOYTFpN1ozRWtEdVBJaE5pRGpFRVk2LU9JMy1oVmJkUk5wRHBpS0NNT0oyRldjaDZidmQwd0NBcjg5NE1pQjk0S3JRcWJHUjA4bEF2UWRmZ3Z4eUpXbHlHZ1VPNHRfSE4yNHFFcllJSVpnRjdRVVdPMENXVjdwbHl6cVUtV0p3eGlKQnMw0gGXAUFVX3lxTE1YVTFZa05hVkoyMjFqUmdPQnZya0JnVEp2SXJKOGxqTUpmRXJwZzZJQmVHUEM4Z21kMENlWVdkWHBpRkRrZmY4ZXhOZVBSbE82TnZXSUtTVDdFcmtXdzhaVzRMRDRjTWEzT1R2NGw3MG5VODRHVk5tS3hFTFgwdUdtZGkySXUtUGZfaGVVcnRKdXduQzlDbms?oc=5",
+      "source": "News – decarbonisation",
+      "publisher": "edie",
+      "published": "2026-12-09T11:41:59+00:00",
+      "description": "",
+      "trust": 3,
+      "domain": "edie.net",
+      "vetted_feed": false,
+      "category": "decarbonisation",
+      "scores": {
+        "decarbonisation": 4
+      },
+      "jurisdictions": [
+        "Global"
+      ],
+      "score": 4,
+      "impact": "medium",
+      "matched": [
+        "SBTi"
+      ],
+      "summary": "edie reports that NVIDIA is leaving the Science Based Targets initiative after saying it achieved its targets ahead of schedule. No description was provided, so details of its new approach are unknown.",
+      "why_it_matters": "A major technology company exiting SBTi may prompt peers to review their own validation strategy and target-governance choices.",
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "notable_corporate",
+      "excluded": "",
+      "id": "9fc30885904fe079"
+    },
+    {
+      "title": "Public Support for Climate Policy Is Up Despite Greenhushing",
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPejBMSjJBZGVkMWF2NVRGYnRLeUJaSGtIUks4aW4xMzNIbXdEZTU3MGx0SHNWSXRxUktqTFNuaHVERzQ3ZEw2OWRmcDZzem0wazkwcnFSakZxOF82amdTSTZ5c21uajdLN3podHBCd2lHXy1mckFqczNmcGE0eWxPcUlkTGRLN1JaQzJmUTNyeWQzZ25BcnFoUkJhdk9FUy1KSndMTTdScXh5VUVWUThndA?oc=5",
+      "source": "News – national policy & reports",
+      "publisher": "Bloomberg.com",
+      "published": "2026-12-10T12:26:23+00:00",
+      "description": "",
+      "trust": 3,
+      "domain": "bloomberg.com",
+      "vetted_feed": false,
+      "category": "national_policy",
+      "scores": {
+        "national_policy": 4
+      },
+      "jurisdictions": [],
+      "score": 4,
+      "impact": "low",
+      "matched": [
+        "climate policy"
+      ],
+      "summary": "Bloomberg reports that public support for climate policy has risen even as companies engage in greenhushing. No description was provided, so the survey method and figures are unknown.",
+      "why_it_matters": "Suggests public demand for climate action persists, which may influence policy direction, though the evidence is unverified from this headline.",
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "data_research",
+      "excluded": "",
+      "id": "2b815e04b5e03a81"
+    },
+    {
+      "title": "Case Study: Google’s Approach to Ongoing Emissions Responsibility via Net-Zero Warming",
+      "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPOHAyMWs4XzFEb2ZKUWJfam9sVXFKcVZ5Yk1MZV8tSV90ZUpuM0pPLXRQZlZ6d0hTZ1BBbzV1TTI2c2FXZUc2X01xWGp4YTZDRE10YnFmSnVNaW5fQlQ3cy0yUnhTQ25xNjVLZ3dMY3RraXZqQkZMdWoyZFFRY1pScE00VUZKNElGeFVtNUhEaTVtUmxzenl4TThpdTRaeVVoX2xmQjktVzRtWG50cFJiaHU2ZFFTcndjZ1BpakVZRW5jek1IdlJfWG9Td29BMDZJejFZNHl6RTEwYUxjbm4zeTA3TzBHX2g4?oc=5",
+      "source": "News – decarbonisation",
+      "publisher": "Science Based Targets Initiative",
+      "published": "2026-12-09T10:39:29+00:00",
+      "description": "",
+      "trust": 3,
+      "domain": "sciencebasedtargets.org",
+      "vetted_feed": false,
+      "category": "decarbonisation",
+      "scores": {
+        "decarbonisation": 4
+      },
+      "jurisdictions": [],
+      "score": 4,
+      "impact": "low",
+      "matched": [
+        "net-zero"
+      ],
+      "summary": "The Science Based Targets initiative published a case study on Google's approach to ongoing emissions responsibility through net-zero warming. No description was provided, so the specific method and details cannot be confirmed.",
+      "why_it_matters": "May show how a large emitter addresses residual warming impact, but the details are not available from the headline alone.",
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "notable_corporate",
+      "excluded": "",
+      "id": "8408b93380fb4e43"
+    }
+  ],
+  "excluded": [
+    {
+      "title": "COMMENTARY: Big tech companies shouldn’t get a free pass on climate disclosure",
+      "publisher": "Reuters",
+      "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNT3dhaXlVYl81UXl2T3NDMGtqYnAzWnFBMXZJSGh0YTdkMGFZc0lnNko3T1NUV2JLYkwwM2praUlTSDdVYjR2WWNvUUZ4SmVscXJmZ3Y4dE9OVWkxU21Udmdidm9wUURHUjlYU0tlbF9KRlZPTmU5OFR5WEs5VDZxd1U2S1dTanVIMUdINW4zakNtZGVDZGZFX0lhZWFEdGNCdUlScFBOWEdDbDhqUDJ6VVpVcVlmUEktYWVnTm5xZmZhOS1zRS1tNE9XSjYwQQ?oc=5",
+      "reason": "rule:opinion"
+    },
+    {
+      "title": "ESG Today: Week in Review",
+      "publisher": "ESG Today",
+      "link": "https://www.esgtoday.com/esg-today-week-in-review-287/?utm_source=rss&utm_medium=rss&utm_campaign=esg-today-week-in-review-287",
+      "reason": "ai:opinion"
+    },
+    {
+      "title": "EFRAG calls for standalone ISSB nature standard",
+      "publisher": "Responsible Investor",
+      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPWXdfRFpKc0MyZjNOZ2lCZFAtdWFYZlI5OGMwVkJuR2tMRnZkeFJlVVJ3QUFmbm5tZHV6MGwzTTZ6cGtXSHp2SE5wQUxyYnV2djRGUmhOZi1JdmpkaXJWOEl5eDBmOFpSZ19XS1QzMHpmT1NLaGx6TVdKblZqY2o0ejg3QzJ0TUd2Tld6OEJn?oc=5",
+      "reason": "ai:opinion"
+    },
+    {
+      "title": "GRI Calls for Global Sustainability Reporting System Based on “GRI+ISSB” Model",
+      "publisher": "ESG Today",
+      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQdDVYSFBhcVZETVBOaDNBV0lzQS1nLTJaT29Lb1lxOXc2VDlUbV9qMWdXSGNCbUoxc2EydzNRWEc0OWNmcTZnMmVMNnVFN0lLQ3hTYVU4b1BTWkVQSGZhQURFRmZmT0gxQXBQcHMyRDhhNXo5NWpLbGM3a3QyMlREb1FoYjFTSVJ2SFRTSHowU3U4S2pUUGF1V1JjdERhMjZfMmtn?oc=5",
+      "reason": "ai:opinion"
+    },
+    {
+      "title": "‘Petroleum mafia’: What drove Panama’s contrary positions at COP31 and shipping talks?",
+      "publisher": "Carbon Brief",
+      "link": "https://www.carbonbrief.org/petroleum-mafia-what-drove-panamas-contrary-positions-at-cop31-and-shipping-talks",
+      "reason": "ai:opinion"
+    },
+    {
+      "title": "Companies ‘are putting CSRD ahead of modern slavery disclosures’",
+      "publisher": "Responsible Investor",
+      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxObTllVTRSV3FXamk5WU5nSk04YzAzRkVLLW8yekpOak9xV3pxRUU4QnV3X0JiZFBucDJVcHZyb3Y1cUNzVDlveUdEY1lPamdfZTZfQWlNLU1UUFZwZzJTZ3MzaHRMREZWSzR3Z0g4SHh0U2hnNldkcjBIanpSdmdtbl8yQXFFS0k0MmI1QllVSU5TYWg2NldPeXI1d2NKWUV5UGc?oc=5",
+      "reason": "ai:opinion"
+    },
+    {
+      "title": "Can North Carolina Democrats make progress on affordable clean energy?",
+      "publisher": "Canary Media",
+      "link": "https://www.canarymedia.com/articles/politics/north-carolina-democrats-clean-energy",
+      "reason": "ai:opinion"
+    },
+    {
+      "title": "Why small companies are leading on decarbonization",
+      "publisher": "Trellis Group",
+      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPVHk2UnRMWlVrdURPVUgzZTFRYU1scXo2b0s3QzFGS2tUdlNpOG9Jb0RNanVVd095NjdsYWJnSENmNzZyaFp5MUNZLU9MSThZU0VpVTB2d2ZUQXJjRWdzM082UXZrTEZ2cmNUOVBGR1U0YS1UdjhTTnJETXZYQzhnUEJpTFVWQQ?oc=5",
+      "reason": "ai:opinion"
+    },
+    {
+      "title": "Why Carney's plan to get to net zero is like betting on 'wild cards'",
+      "publisher": "CBC",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE81UXNWbE9FWlpoc1FwMTJxTnB5LUVsMjVobDdQUzRXMFBqaDUyaEJaRkpEREdqamw0c01Lc3M5RlFMcDYtcDNFVmV4UnZ0NExhTEhNRG9lcmsyQ1J5NFBDS0hhbzA2Zw?oc=5",
+      "reason": "ai:opinion"
+    }
+  ]
+}
