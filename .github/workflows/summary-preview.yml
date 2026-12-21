@@ -1,6 +1,6 @@
 name: Summary preview (temporary)
 
-# Temporary: runs this branch's summariser on this week's stories so the result can be
+# Temporary (run 3): runs this branch's summariser on this week's stories so the result can be
 # checked before merging. Sends nothing to Telegram and commits nothing. Removed before merge.
 on:
   push:

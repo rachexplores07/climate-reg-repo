@@ -294,11 +294,18 @@ def _lookup(client, model: str, it: Item) -> str:
     return "" if not text or "NOT_FOUND" in text else " ".join(text.split())
 
 
+def _needs_details(desc: str) -> bool:
+    """Headline only, very short, or cut off by the feed ("... […]", "Read more")."""
+    d = desc.strip()
+    return (len(d.split()) < THIN_WORDS or d.endswith(("…", "...", "[…]", "[...]"))
+            or d.lower().endswith(("read more", "continue reading")))
+
+
 def add_details(items: list[Item], model: str | None = None) -> int:
     """Look up stories whose feed gave only a headline (most Google News results), so the
     summary has facts to work from. Needs ANTHROPIC_API_KEY and web search enabled for the
     API organisation. Returns how many stories were filled in; failures leave the story as it was."""
-    thin = [it for it in items if len(it.description.split()) < THIN_WORDS]
+    thin = [it for it in items if _needs_details(it.description)]
     if not thin or not os.environ.get("ANTHROPIC_API_KEY"):
         return 0
     import anthropic

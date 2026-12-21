@@ -163,3 +163,9 @@ def test_lookups_stop_when_search_is_unavailable(monkeypatch):
     calls = []
     install_fake(monkeypatch, [RuntimeError("web search not enabled")] * 6, calls)
     assert summarise.add_details(items) == 0 and len(calls) == 3
+
+
+def test_truncated_feed_text_counts_as_thin():
+    full = " ".join(["word"] * 40)
+    assert summarise._needs_details("") and summarise._needs_details(full + " …")
+    assert summarise._needs_details(full + " [...]") and not summarise._needs_details(full + ".")
