@@ -6,7 +6,8 @@
 #          All-capital entries (CBAM, ISSB) match only in capitals; others ignore case.
 #   plain: one or two sentences for someone new to the subject. Leave it out when `guide` is set
 #          to reuse that guide's own one-line summary from Carbon Concepts 101.
-#   guide: the Carbon Concepts 101 guide to link to (its file name in content/explainers/).
+#   guide: the Carbon Concepts 101 guide to link to (its file name in content/explainers/). Only
+#          set it when that guide really explains the term: readers get a "Read the guide" link.
 #
 # A story shows at most 4 terms, in the order they appear here, so put the more useful ones first.
 
@@ -45,7 +46,6 @@ terms:
     match: [GRI, Global Reporting Initiative]
     plain: The Global Reporting Initiative, an independent body whose standards are the most widely
       used for reporting a company's impacts on people and the planet.
-    guide: climate-disclosure
 
   - term: TNFD
     match: [TNFD, Taskforce on Nature-related Financial Disclosures]
@@ -122,7 +122,7 @@ terms:
     match: [carbon removal, removals, direct air capture]
     plain: Taking CO2 out of the air and storing it, for example in forests, soils, rock or deep
       underground. It is different from avoiding emissions in the first place.
-    guide: net-zero
+    guide: carbon-offsets
 
 
   - term: CO2e

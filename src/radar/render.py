@@ -130,7 +130,7 @@ def collect_site_data(data_dir: Path, labels: dict[str, str], glossary: list[dic
     for i in items:
         i["terms"] = terms_in(" ".join([i["title"], i["summary"], *i["points"], i["why"]]), glossary)
     return {"title": SITE_TITLE,
-            "glossary": [{k: g[k] for k in ("term", "plain", "link")} for g in glossary],
+            "glossary": [{k: g[k] for k in ("term", "plain", "link", "guide")} for g in glossary],
             "categories": [{"key": k, "label": v} for k, v in labels.items()],
             "regions": REGIONS, "weeks": weeks, "items": items}
 
@@ -257,7 +257,8 @@ min-height:44px;padding:8px 14px;display:inline-flex;align-items:center;gap:8px;
 .terms{margin:4px 0 0;font-size:14px}
 .terms summary{cursor:pointer;color:var(--accent);font-weight:600;min-height:32px;display:inline-flex;align-items:center}
 .terms dl{margin:4px 0 0;padding:10px 12px;background:var(--paper);border-radius:6px}
-.terms dt{font-weight:600}.terms dt a{color:var(--accent);text-underline-offset:2px}
+.terms dt{font-weight:600}
+.guide-link{display:inline-block;margin-top:2px;color:var(--accent);font-weight:600;text-underline-offset:3px;white-space:nowrap}
 .terms dd{margin:0 0 8px;color:var(--ink);line-height:1.5}.terms dd:last-child{margin-bottom:0}
 @media print{
 @page{size:A4;margin:16mm 15mm 18mm}
@@ -305,6 +306,7 @@ h1{font-size:28pt}
 .p-gloss h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;font-size:17pt;margin:0 0 8pt}
 .p-gloss dl{display:grid;grid-template-columns:120pt minmax(0,1fr);gap:5pt 12pt;margin:0;font-size:10pt}
 .p-gloss dt{font-weight:600;break-inside:avoid}.p-gloss dd{margin:0;break-inside:avoid}
+.p-gloss .guide-link{font-size:9pt;white-space:normal}.p-gloss .p-none a{color:var(--accent)}
 footer{padding:14pt 0 0;font-size:8.5pt;max-width:none}
 footer p:nth-child(2){display:none}
 }
@@ -361,6 +363,13 @@ function fillCountries() {
 const inPlace = (i, r, p) => p !== 'all' ? i.places.includes(p)
   : r === 'all' || i.places.some(t => regionOf(t) === r);
 
+// A term's definition, with a "Read the guide" link when Carbon Concepts 101 has a guide for it.
+function defn(g) {
+  const dd = el('dd', null, g.plain);
+  if (g.link) { const a = el('a', 'guide-link', `Read the guide: ${g.guide} →`); a.href = g.link; dd.append(' ', a); }
+  return dd;
+}
+
 function story(i, w) {
   const it = el('article', 'item' + (i.impact === 'low' ? ' fyi' : '')), row = el('div', 'row');
   const tag = el('span', 'imp ' + i.impact, IMPACT[i.impact]); tag.title = MEANS[i.impact]; row.append(tag);
@@ -381,9 +390,7 @@ function story(i, w) {
     i.points.forEach(p => ul.append(el('li', null, p))); dt.append(ul); it.append(dt); }
   if (i.terms && i.terms.length) { const dt = el('details', 'terms');
     dt.append(el('summary', null, `Terms explained (${i.terms.length})`)); const dl = el('dl');
-    i.terms.forEach(n => { const g = GLOSS[n], t = el('dt');
-      if (g.link) { const a = el('a', null, g.term); a.href = g.link; t.append(a); } else t.textContent = g.term;
-      dl.append(t, el('dd', null, g.plain)); });
+    i.terms.forEach(n => { const g = GLOSS[n]; dl.append(el('dt', null, g.term), defn(g)); });
     dt.append(dl); it.append(dt); }
   if (i.why) { const q = el('p', 'why'); q.append(el('b', null, 'Why it matters: '), i.why); it.append(q); }
   if (i.link) { let host = ''; try { host = new URL(i.link).hostname.replace(/^www\./, ''); } catch (e) {}
@@ -479,8 +486,9 @@ function render() {
   });
   const used = [...new Set(items.flatMap(i => i.terms || []))].sort((a, b) => a - b);
   if (used.length) { const sec = el('section', 'p-gloss print-only'); sec.append(el('h2', null, 'Terms used in this briefing'));
-    const dl = el('dl'); used.forEach(n => dl.append(el('dt', null, GLOSS[n].term), el('dd', null, GLOSS[n].plain)));
-    sec.append(dl, el('p', 'p-none', 'More plain-language guides: Carbon Concepts 101 on the website.')); main.append(sec); }
+    const dl = el('dl'); used.forEach(n => dl.append(el('dt', null, GLOSS[n].term), defn(GLOSS[n])));
+    const more = el('p', 'p-none'), a = el('a', null, 'Carbon Concepts 101'); a.href = 'explainers.html';
+    more.append('More plain-language guides, with diagrams: ', a, ' on the website.'); sec.append(dl, more); main.append(sec); }
   try { history.replaceState(null, '', '#' + new URLSearchParams({year: y, week: w, region: r, country: p, impact: im}).toString()); } catch (e) {}
 }
 

@@ -29,3 +29,12 @@ def test_terms_in_story_order_and_limit():
 
 def test_missing_glossary_is_empty(tmp_path):
     assert load(tmp_path) == []
+
+
+def test_guide_links_point_to_real_guides():
+    from radar.explainers import load as load_guides
+    slugs = {e.slug for e in load_guides(ROOT / "content" / "explainers")}
+    g = load(ROOT)
+    linked = [t for t in g if t["link"]]
+    assert linked and all(t["link"].split("#")[1] in slugs and t["guide"] for t in linked)
+    assert not [t for t in g if t["term"] == "GRI"][0]["link"]  # no guide covers GRI yet

@@ -33,7 +33,7 @@ def _pattern(phrases: list[str]) -> re.Pattern | None:
 
 
 def load(root: Path) -> list[dict]:
-    """The glossary as [{"term", "plain", "link", "re"}], in the file's order. Empty if there is none."""
+    """The glossary as [{"term", "plain", "link", "guide", "re"}], in the file's order. Empty if there is none."""
     path = root / "config" / "glossary.yaml"
     if not path.exists():
         return []
@@ -57,8 +57,9 @@ def load(root: Path) -> list[dict]:
         if not plain or not rx:
             log.warning("Skipping glossary term %r: it needs a plain definition (or a guide) and words to match", row["term"])
             continue
-        out.append({"term": str(row["term"]), "plain": plain,
-                    "link": f"explainers.html#{guide.slug}" if guide else "", "re": rx})
+        out.append({"term": str(row["term"]), "plain": plain, "re": rx,
+                    "link": f"explainers.html#{guide.slug}" if guide else "",
+                    "guide": guide.title if guide else ""})
     return out
 
 
