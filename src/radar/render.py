@@ -58,6 +58,8 @@ def to_markdown(week: str, note: str, cat_notes: dict[str, str], items: list[Ite
                          f"{it.publisher}, {it.published:%d %b}{' · ' + where if where else ''}  ")
             if it.summary:
                 lines.append(f"  {it.summary}  ")
+            for pt in it.key_points:
+                lines.append(f"  - {pt}")
             if it.why_it_matters:
                 lines.append(f"  _Why it matters:_ {it.why_it_matters}  ")
         lines.append("")
@@ -96,7 +98,7 @@ def _page_item(it: dict, week: str) -> dict | None:
         "publisher": it.get("publisher", ""), "date": it.get("published", "")[:10],
         "category": it["category"], "impact": it.get("impact", "low"),
         "places": it.get("jurisdictions", []), "summary": summary, "thin": thin,
-        "why": it.get("why_it_matters", ""), "ai": it.get("summarised_by", "rules") != "rules",
+        "why": it.get("why_it_matters", ""), "points": [p for p in it.get("key_points", []) if p][:5], "ai": it.get("summarised_by", "rules") != "rules",
     }
 
 
@@ -235,6 +237,9 @@ PRINT_CSS = """
 min-height:44px;padding:8px 14px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;align-self:flex-end}
 .export-btn:hover{border-color:var(--accent)}.export-btn svg{width:16px;height:16px;flex:none}
 .print-only{display:none}
+.pts{margin:8px 0 0;font-size:14px}
+.pts summary{cursor:pointer;color:var(--accent);font-weight:600;min-height:32px;display:inline-flex;align-items:center}
+.pts ul{margin:4px 0 0;padding-left:18px;line-height:1.5}.pts li{margin:2px 0}
 @media print{
 @page{size:A4;margin:16mm 15mm 18mm}
 :root,:root[data-theme]{color-scheme:light !important}
@@ -275,6 +280,7 @@ h1{font-size:28pt}
 .g-key{display:grid;grid-template-columns:62pt minmax(0,1fr);gap:4pt 8pt;margin:0;font-size:9.5pt}
 .g-key dt .imp{font-size:8pt;display:inline-block}.g-key dd{margin:0;color:var(--muted)}
 .p-none{font-size:10pt;color:var(--muted);font-style:italic;margin:5pt 0 0}
+.pts summary{display:none}.pts ul{margin:4pt 0 0;font-size:9.5pt}
 footer{padding:14pt 0 0;font-size:8.5pt;max-width:none}
 footer p:nth-child(2){display:none}
 }
@@ -345,6 +351,9 @@ function story(i, w) {
     if (i.thin) { const t = el('span', 'thin', 'Limited detail at source'); t.title = 'The feed gave little detail. Check the original article.'; s.append(t); }
     it.append(s); }
   if (!i.summary && !i.why) it.append(el('p', 'p-none print-only', 'Headline only: the source gave no description. Open the original for details.'));
+  if (i.points && i.points.length) { const dt = el('details', 'pts'); dt.open = printing;
+    dt.append(el('summary', null, `Key details (${i.points.length})`)); const ul = el('ul');
+    i.points.forEach(p => ul.append(el('li', null, p))); dt.append(ul); it.append(dt); }
   if (i.why) { const q = el('p', 'why'); q.append(el('b', null, 'Why it matters: '), i.why); it.append(q); }
   if (i.link) { let host = ''; try { host = new URL(i.link).hostname.replace(/^www\./, ''); } catch (e) {}
     const u = el('a', 'p-url print-only', 'Read the original' + (host ? ` at ${host}` : '') + ' ↗'); u.href = i.link; it.append(u); }

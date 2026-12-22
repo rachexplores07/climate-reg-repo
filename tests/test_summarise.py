@@ -169,3 +169,18 @@ def test_truncated_feed_text_counts_as_thin():
     full = " ".join(["word"] * 40)
     assert summarise._needs_details("") and summarise._needs_details(full + " …")
     assert summarise._needs_details(full + " [...]") and not summarise._needs_details(full + ".")
+
+
+def test_key_points_are_kept_and_capped(monkeypatch):
+    a, b = _item("a"), _item("b")
+    install_fake(monkeypatch, [
+        tool_reply({"items": [
+            {"id": a.id, "category": "emissions_accounting", "summary": "S", "why_it_matters": "W", "impact": "low",
+             "key_points": ["86 issuers reviewed", " ", "40% matched the definition", "3", "4", "5", "6"]},
+            {"id": b.id, "category": "emissions_accounting", "summary": "S", "why_it_matters": "W", "impact": "low",
+             "key_points": "not a list"}]}),
+        tool_reply({"editor_note": "n", "category_notes": {}}),
+    ])
+    summarise.summarise([a, b], LABELS, DESCS, use_llm=True)
+    assert a.key_points == ["86 issuers reviewed", "40% matched the definition", "3", "4", "5"]
+    assert b.key_points == []

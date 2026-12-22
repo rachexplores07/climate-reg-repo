@@ -51,6 +51,10 @@ a large emitter's strategy shift, litigation, enforcement
 dates, and what happens next (a deadline, vote, consultation close or entry into force). Use every \
 concrete fact the description gives; leave out a point only if the input does not say it. Do not \
 write about the input itself (never "the description is empty" or similar)
+- "key_points": up to 5 short bullet points (max 20 words each) with the concrete specifics \
+behind the summary: figures, dates and deadlines, who is covered or affected, scope or thresholds, \
+and the next step. Only facts stated in the input; give fewer points, or none, when the input has \
+fewer facts. Never pad, repeat the summary, or note what is missing
 - "why_it_matters": the practical consequence for a company's emissions accounting, \
 decarbonisation or disclosure team, max 35 words
 - "impact": "high" (binding rule or policy adopted, changed, delayed or struck down), \
@@ -102,6 +106,7 @@ ITEMS_TOOL = {
                 "category": {"type": "string"},
                 "summary": {"type": "string"},
                 "why_it_matters": {"type": "string"},
+                "key_points": {"type": "array", "items": {"type": "string"}},
                 "impact": {"type": "string", "enum": ["high", "medium", "low"]},
                 "story_type": {"type": "string", "enum": STORY_TYPES},
             },
@@ -180,7 +185,7 @@ def _summarise_chunk(client, model: str, cats: str, chunk: list[Item], labels: d
                 "description": _truncate_words(it.description, 160),
                 "suggested_category": it.category} for it in chunk]
     data = _ask(client, model, ITEMS_PROMPT.format(categories=cats, items=json.dumps(payload, indent=1)),
-                12000, ITEMS_TOOL)
+                16000, ITEMS_TOOL)
     by_id = {d.get("id"): d for d in _records(data)}
     done = 0
     for it in chunk:
@@ -189,6 +194,8 @@ def _summarise_chunk(client, model: str, cats: str, chunk: list[Item], labels: d
             continue
         it.summary = d["summary"]
         it.why_it_matters = d.get("why_it_matters", "")
+        pts = d.get("key_points")
+        it.key_points = [str(x).strip() for x in pts if str(x).strip()][:5] if isinstance(pts, list) else []
         if d.get("impact") in ("high", "medium", "low"):
             it.impact = d["impact"]
         if d.get("category") in labels:  # only accept a category that exists
@@ -264,8 +271,9 @@ Publisher: {publisher}
 Published: {date}
 
 Search for this exact article. Use only a page that reports this same story, ideally the \
-publisher's own. Then write 80-150 words of plain facts from it: what happened, who is involved, \
-where, figures and dates, and what happens next. No opinion, no background from elsewhere, and \
+publisher's own. Then write up to 250 words of plain facts from it: what happened, who is \
+involved and affected, where, every figure, threshold and date it gives, and what happens next. \
+Write less when the article says less. No opinion, no background from elsewhere, and \
 no remarks about your search. If you cannot find this same story, reply only NOT_FOUND."""
 
 
