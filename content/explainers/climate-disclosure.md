@@ -10,7 +10,7 @@ facts:
   - [Adoption, "Nearly 50 jurisdictions on the way to using ISSB standards"]
   - [EU, "CSRD: from 2027, companies with over 1,000 staff and €450m turnover"]
   - [US, "No federal rule; California requires Scope 1 and 2 reports"]
-related: [scope-emissions, sbti, co2e]
+related: [eu-reporting, scope-emissions, sbti, co2e]
 sources:
   - ["IFRS S2 Climate-related Disclosures (ISSB)", https://www.ifrs.org/issued-standards/ifrs-sustainability-standards-navigator/ifrs-s2-climate-related-disclosures/]
   - ["European Commission: Corporate sustainability reporting (CSRD)", https://finance.ec.europa.eu/capital-markets-union-and-financial-markets/company-reporting-and-auditing/company-reporting/corporate-sustainability-reporting_en]

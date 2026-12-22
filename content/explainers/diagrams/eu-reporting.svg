@@ -1,0 +1,17 @@
+<svg viewBox="0 0 600 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dg-er-t">
+<title id="dg-er-t">EFRAG drafts the standards, the European Commission makes them law, companies report, and national regulators coordinated by ESMA check. Companies ask two questions: how does the world affect us, and how do we affect the world?</title>
+<defs><marker id="dg-er-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="f-ink"/></marker></defs>
+<rect x="0" y="10" width="126" height="104" rx="6" class="f-acc"/><text x="63" y="44" class="b w mid">EFRAG</text><text x="63" y="68" class="sm w mid">drafts the</text><text x="63" y="87" class="sm w mid">standards</text>
+<path d="M130 62H154" class="s-ink" marker-end="url(#dg-er-a)"/>
+<rect x="158" y="10" width="126" height="104" rx="6" class="f-soft s-ink"/><text x="221" y="44" class="b mid">Commission</text><text x="221" y="68" class="sm mid">makes them</text><text x="221" y="87" class="sm mid">law</text>
+<path d="M288 62H312" class="s-ink" marker-end="url(#dg-er-a)"/>
+<rect x="316" y="10" width="126" height="104" rx="6" class="f-soft s-ink"/><text x="379" y="44" class="b mid">Companies</text><text x="379" y="68" class="sm mid">publish their</text><text x="379" y="87" class="sm mid">reports</text>
+<path d="M446 62H470" class="s-ink" marker-end="url(#dg-er-a)"/>
+<rect x="474" y="10" width="126" height="104" rx="6" class="f-acc"/><text x="537" y="36" class="b w mid">ESMA</text><text x="537" y="58" class="sm w mid">and national</text><text x="537" y="77" class="sm w mid">regulators</text><text x="537" y="96" class="sm w mid">check them</text>
+<text x="0" y="152" class="b">Double materiality: two questions for every topic</text>
+<rect x="0" y="176" width="130" height="130" rx="6" class="f-ink"/><text x="65" y="236" class="b w mid">The</text><text x="65" y="258" class="b w mid">company</text>
+<rect x="470" y="176" width="130" height="130" rx="6" class="f-soft s-ink"/><text x="535" y="236" class="b mid">People and</text><text x="535" y="258" class="b mid">the planet</text>
+<path d="M462 214H140" class="s-ink thick" marker-end="url(#dg-er-a)"/><text x="300" y="182" class="sm b act mid">Financial materiality</text><text x="300" y="202" class="sm mid">How does this affect our finances?</text>
+<path d="M138 284H460" class="s-ink thick" marker-end="url(#dg-er-a)"/><text x="300" y="250" class="sm b act mid">Impact materiality</text><text x="300" y="272" class="sm mid">How do we affect them?</text>
+<text x="300" y="338" class="sm m mid">If the answer to either one matters, the company reports it.</text>
+</svg>

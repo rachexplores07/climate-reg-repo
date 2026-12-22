@@ -9,7 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_starter_explainers_load_in_order():
     found = load(ROOT / "content/explainers")
     slugs = [e.slug for e in found]
-    assert slugs[:8] == ["co2e", "scope-emissions", "climate-disclosure", "net-zero", "sbti", "ets", "carbon-tax", "cbam"]
+    assert slugs[:10] == ["co2e", "scope-emissions", "climate-disclosure", "eu-reporting", "net-zero", "sbti",
+                          "electrification", "ets", "carbon-tax", "cbam"]
     known = set(slugs)
     for e in found:
         assert e.title and e.short and e.body

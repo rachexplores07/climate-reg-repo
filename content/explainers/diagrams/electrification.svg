@@ -1,0 +1,19 @@
+<svg viewBox="0 0 600 308" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dg-el-t">
+<title id="dg-el-t">Three groups. Ready to switch: cars, home heating and low-heat factories. Possible but harder: heavy trucks and hotter factory processes. Hardest: steel, cement, planes and ships, which also need hydrogen, carbon capture or cleaner fuels. The cleaner the electricity, the bigger the cut.</title>
+<defs><marker id="dg-el-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="f-ink"/></marker></defs>
+<text x="0" y="20" class="sm b">Easier to electrify</text><text x="600" y="20" class="sm b end">Harder to electrify</text>
+<path d="M150 15H446" class="s-ink" marker-end="url(#dg-el-a)"/>
+<rect x="0" y="38" width="190" height="212" rx="6" class="f-acc"/>
+<text x="95" y="68" class="b w mid">Ready now</text>
+<text x="95" y="104" class="sm w mid">Cars and vans</text><text x="95" y="130" class="sm w mid">Home heating</text><text x="95" y="156" class="sm w mid">Low-heat factories</text>
+<text x="95" y="206" class="sm b w mid">Batteries and</text><text x="95" y="226" class="sm b w mid">heat pumps</text>
+<rect x="205" y="38" width="190" height="212" rx="6" class="f-soft s-acc"/>
+<text x="300" y="68" class="b act mid">Possible, but harder</text>
+<text x="300" y="104" class="sm mid">Heavy trucks</text><text x="300" y="130" class="sm mid">Hotter factory</text><text x="300" y="150" class="sm mid">processes</text>
+<text x="300" y="206" class="sm b mid">Bigger batteries,</text><text x="300" y="226" class="sm b mid">electric furnaces</text>
+<rect x="410" y="38" width="190" height="212" rx="6" class="f-soft s-ink"/>
+<text x="505" y="68" class="b mid">Needs more help</text>
+<text x="505" y="104" class="sm mid">Steel from iron ore</text><text x="505" y="130" class="sm mid">Cement</text><text x="505" y="156" class="sm mid">Planes and ships</text>
+<text x="505" y="206" class="sm b mid">Hydrogen, carbon</text><text x="505" y="226" class="sm b mid">capture, clean fuels</text>
+<rect x="0" y="264" width="600" height="40" rx="4" class="f-ink"/><text x="300" y="290" class="b w mid">The cleaner the electricity, the bigger the cut</text>
+</svg>

@@ -10,7 +10,7 @@ facts:
   - [Corporate net zero, "Cut most emissions, then remove the rest (SBTi)"]
   - [Carbon neutral standard, ISO 14068-1:2023]
   - [EU rule, "From 27 September 2026, no product claims like 'climate neutral' based on offsetting"]
-related: [sbti, carbon-offsets, carbon-budget]
+related: [sbti, carbon-offsets, carbon-budget, electrification]
 sources:
   - ["IPCC Special Report on Global Warming of 1.5°C", https://www.ipcc.ch/sr15/]
   - ["UN High-Level Expert Group on net-zero pledges", https://www.un.org/en/climatechange/high-level-expert-group]

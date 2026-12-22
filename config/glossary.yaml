@@ -56,18 +56,21 @@ terms:
     match: [EFRAG]
     plain: The European body that drafts the ESRS reporting standards and advises the European
       Commission on them.
+    guide: eu-reporting
 
 
   - term: ESMA
     match: [ESMA, European Securities and Markets Authority]
     plain: The European Securities and Markets Authority, the EU's financial markets watchdog. It
       checks how listed companies apply reporting rules.
+    guide: eu-reporting
 
 
   - term: Double materiality
     match: [double materiality]
     plain: Looking at sustainability both ways round. How climate and other issues affect a
       company's finances, and how the company affects people and the planet. The CSRD requires both.
+    guide: eu-reporting
 
 
   - term: Scope 1, 2 and 3 emissions
@@ -176,18 +179,21 @@ terms:
     match: [electrification, electrify, electrifying]
     plain: Switching things that burn fuel, such as boilers, vehicles and furnaces, to run on
       electricity, which can come from clean sources.
+    guide: electrification
 
 
   - term: Hard-to-abate industries
     match: [hard-to-abate, hard-to-electrify, hard to abate]
     plain: Industries such as steel, cement and chemicals, where emissions are hard to cut with
       today's technology because they need very high heat or release CO2 in the process itself.
+    guide: electrification
 
 
   - term: Heat pump
     match: [heat pump]
     plain: A machine that heats or cools a building by moving heat from the outside air or ground.
       It runs on electricity and uses far less energy than a boiler.
+    guide: electrification
 
 
   - term: Clinker

@@ -16,12 +16,12 @@ strips:
         question: Who sees the numbers?
         answer: Disclosure laws make companies publish emissions, risks and plans.
         icon: report
-        links: [climate-disclosure]
+        links: [climate-disclosure, eu-reporting]
       - title: Set a target
         question: How far and how fast?
         answer: Cut in line with 1.5°C, reaching net zero by 2050 at the latest.
         icon: target
-        links: [net-zero, sbti]
+        links: [net-zero, sbti, electrification]
       - title: Put a price on it
         question: Who pays for the pollution?
         answer: Governments charge per tonne, by capping and trading allowances or by a tax.
