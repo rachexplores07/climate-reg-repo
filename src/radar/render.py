@@ -108,8 +108,13 @@ def _page_item(it: dict, week: str) -> dict | None:
     }
 
 
-def collect_site_data(data_dir: Path, labels: dict[str, str]) -> dict:
-    """Merge every weekly JSON file into one dataset for the page."""
+def collect_site_data(data_dir: Path, labels: dict[str, str], glossary: list[dict] | None = None) -> dict:
+    """Merge every weekly JSON file into one dataset for the page.
+
+    `glossary` defaults to config/glossary.yaml of the project that holds `data_dir` (docs/data)."""
+    from .glossary import load as load_glossary, terms_in
+    if glossary is None:
+        glossary = load_glossary(data_dir.parent.parent)
     weeks, items = {}, []
     for f in sorted(data_dir.glob("*.json")):
         try:
@@ -122,7 +127,10 @@ def collect_site_data(data_dir: Path, labels: dict[str, str]) -> dict:
                      "method": d.get("method", "rules"), "generated": d.get("generated", ""),
                      "excluded": len(d.get("excluded", []))}
         items += [p for p in (_page_item(i, wk) for i in d.get("items", [])) if p]
+    for i in items:
+        i["terms"] = terms_in(" ".join([i["title"], i["summary"], *i["points"], i["why"]]), glossary)
     return {"title": SITE_TITLE,
+            "glossary": [{k: g[k] for k in ("term", "plain", "link")} for g in glossary],
             "categories": [{"key": k, "label": v} for k, v in labels.items()],
             "regions": REGIONS, "weeks": weeks, "items": items}
 
@@ -246,6 +254,11 @@ min-height:44px;padding:8px 14px;display:inline-flex;align-items:center;gap:8px;
 .pts{margin:8px 0 0;font-size:14px}
 .pts summary{cursor:pointer;color:var(--accent);font-weight:600;min-height:32px;display:inline-flex;align-items:center}
 .pts ul{margin:4px 0 0;padding-left:18px;line-height:1.5}.pts li{margin:2px 0}
+.terms{margin:4px 0 0;font-size:14px}
+.terms summary{cursor:pointer;color:var(--accent);font-weight:600;min-height:32px;display:inline-flex;align-items:center}
+.terms dl{margin:4px 0 0;padding:10px 12px;background:var(--paper);border-radius:6px}
+.terms dt{font-weight:600}.terms dt a{color:var(--accent);text-underline-offset:2px}
+.terms dd{margin:0 0 8px;color:var(--ink);line-height:1.5}.terms dd:last-child{margin-bottom:0}
 @media print{
 @page{size:A4;margin:16mm 15mm 18mm}
 :root,:root[data-theme]{color-scheme:light !important}
@@ -287,6 +300,11 @@ h1{font-size:28pt}
 .g-key dt .imp{font-size:8pt;display:inline-block}.g-key dd{margin:0;color:var(--muted)}
 .p-none{font-size:10pt;color:var(--muted);font-style:italic;margin:5pt 0 0}
 .pts summary{display:none}.pts ul{margin:4pt 0 0;font-size:9.5pt}
+.terms{display:none !important}
+.p-gloss{padding:16pt 0 0;break-before:page}
+.p-gloss h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;font-size:17pt;margin:0 0 8pt}
+.p-gloss dl{display:grid;grid-template-columns:120pt minmax(0,1fr);gap:5pt 12pt;margin:0;font-size:10pt}
+.p-gloss dt{font-weight:600;break-inside:avoid}.p-gloss dd{margin:0;break-inside:avoid}
 footer{padding:14pt 0 0;font-size:8.5pt;max-width:none}
 footer p:nth-child(2){display:none}
 }
@@ -304,6 +322,7 @@ const MEANS = {high: 'A binding rule, law or policy was adopted, changed, delaye
   medium: 'A consultation, draft, proposal, guidance or major report that may become binding',
   low: 'Background: commentary, analysis, events or company news'};
 const opened = new Set();
+const GLOSS = D.glossary || [];
 let printing = false;
 const weeks = Object.keys(D.weeks).sort().reverse();
 const yearOf = w => w.slice(0, 4);
@@ -360,6 +379,12 @@ function story(i, w) {
   if (i.points && i.points.length) { const dt = el('details', 'pts'); dt.open = printing;
     dt.append(el('summary', null, `Key details (${i.points.length})`)); const ul = el('ul');
     i.points.forEach(p => ul.append(el('li', null, p))); dt.append(ul); it.append(dt); }
+  if (i.terms && i.terms.length) { const dt = el('details', 'terms');
+    dt.append(el('summary', null, `Terms explained (${i.terms.length})`)); const dl = el('dl');
+    i.terms.forEach(n => { const g = GLOSS[n], t = el('dt');
+      if (g.link) { const a = el('a', null, g.term); a.href = g.link; t.append(a); } else t.textContent = g.term;
+      dl.append(t, el('dd', null, g.plain)); });
+    dt.append(dl); it.append(dt); }
   if (i.why) { const q = el('p', 'why'); q.append(el('b', null, 'Why it matters: '), i.why); it.append(q); }
   if (i.link) { let host = ''; try { host = new URL(i.link).hostname.replace(/^www\./, ''); } catch (e) {}
     const u = el('a', 'p-url print-only', 'Read the original' + (host ? ` at ${host}` : '') + ' ↗'); u.href = i.link; it.append(u); }
@@ -452,6 +477,10 @@ function render() {
     }
     main.append(sec);
   });
+  const used = [...new Set(items.flatMap(i => i.terms || []))].sort((a, b) => a - b);
+  if (used.length) { const sec = el('section', 'p-gloss print-only'); sec.append(el('h2', null, 'Terms used in this briefing'));
+    const dl = el('dl'); used.forEach(n => dl.append(el('dt', null, GLOSS[n].term), el('dd', null, GLOSS[n].plain)));
+    sec.append(dl, el('p', 'p-none', 'More plain-language guides: Carbon Concepts 101 on the website.')); main.append(sec); }
   try { history.replaceState(null, '', '#' + new URLSearchParams({year: y, week: w, region: r, country: p, impact: im}).toString()); } catch (e) {}
 }
 
