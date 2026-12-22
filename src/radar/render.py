@@ -72,18 +72,23 @@ def to_markdown(week: str, note: str, cat_notes: dict[str, str], items: list[Ite
 # its own input ("The description is empty, so ..."). Removed from the page; the second kind
 # becomes a small "Limited detail at source" marker instead.
 _BOILERPLATE = re.compile(r"\s+The post [^\s].*$", re.S)
-_THIN = re.compile(r"\s*(?:The (?:item|description|feed)[^.]*\b(?:empty|truncated|no further description|"
-                   r"not (?:stated|given|available))|No (?:further )?details? (?:is|are) given|"
-                   r"No (?:further )?description (?:was|is) (?:provided|given)|The available text does not|"
-                   r"The (?:input|provided material)\b|[^.]*\b(?:the provided material|the available text)\b|"
-                   r"(?:Full detail|Details?)[^.]* (?:is|are) not in the description)[^.]*\.", re.I)
+# A sentence is a remark about the input when it mentions the item/description/headline it was
+# given, or says something "cannot be confirmed". Matched one sentence at a time.
+_THIN = re.compile(
+    r"\b(?:the|this) (?:item|input|description|feed|feed text|available (?:information|text)|"
+    r"provided (?:material|information|text))\b|\bonly (?:a|the|its) headline\b|\bcannot be confirmed\b|"
+    r"\bno (?:further )?(?:details?|description) (?:is|are|was|were) (?:given|provided)\b|"
+    r"\b(?:full detail|details?)\b[^.]* not in the description\b|\bdescription (?:is|was) (?:empty|truncated)\b", re.I)
+_SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9'\"‘“])")
 
 
 def clean_summary(text: str) -> tuple[str, bool]:
     """Return the summary without boilerplate, and whether the source gave little detail."""
     text, boiler = _BOILERPLATE.subn("", text or "")
-    cleaned, n = _THIN.subn("", text.strip())
-    cleaned = cleaned.strip()
+    parts = [x for x in _SENTENCE.split(text.strip()) if x]
+    kept = [x for x in parts if not _THIN.search(x)]
+    n = len(parts) - len(kept)
+    cleaned = " ".join(kept).strip()
     if cleaned and cleaned[-1] not in ".!?…":
         cleaned += "." if boiler else "…"
     return cleaned, bool(n)
