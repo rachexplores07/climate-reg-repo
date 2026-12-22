@@ -270,8 +270,9 @@ Headline: {title}
 Publisher: {publisher}
 Published: {date}
 
-Search for this exact article. Use only a page that reports this same story, ideally the \
-publisher's own. Then write up to 250 words of plain facts from it: what happened, who is \
+Search for this exact article on the publisher's own website. Use only text the publisher \
+makes freely available to every reader: if the article is for subscribers only, use only its \
+public headline and standfirst. Never use cached, archived, syndicated or copied versions. Then write up to 250 words of plain facts from it: what happened, who is \
 involved and affected, where, every figure, threshold and date it gives, and what happens next. \
 Write less when the article says less. No opinion, no background from elsewhere, and \
 no remarks about your search. If you cannot find this same story, reply only NOT_FOUND."""
@@ -279,9 +280,9 @@ no remarks about your search. If you cannot find this same story, reply only NOT
 
 def _lookup(client, model: str, it: Item) -> str:
     """Facts about one story from the web, or "" if the same story wasn't found."""
-    search = {"type": "web_search_20260318", "name": "web_search", "max_uses": 3}
-    if it.domain:
-        search["allowed_domains"] = [it.domain]  # the publisher's own site only
+    # Only the publisher's own site: no archives, caches, aggregators or republished copies.
+    search = {"type": "web_search_20260318", "name": "web_search", "max_uses": 3,
+              "allowed_domains": [it.domain]}
     messages = [{"role": "user", "content": LOOKUP_PROMPT.format(
         title=it.title, publisher=it.publisher, date=it.published.strftime("%d %B %Y"))}]
     extra: dict = {}
@@ -309,11 +310,17 @@ def _needs_details(desc: str) -> bool:
             or d.lower().endswith(("read more", "continue reading")))
 
 
-def add_details(items: list[Item], model: str | None = None) -> int:
+def _on(domain: str, domains: list[str]) -> bool:
+    return any(domain == d or domain.endswith("." + d) for d in domains)
+
+
+def add_details(items: list[Item], model: str | None = None, paywalled: list[str] | None = None) -> int:
     """Look up stories whose feed gave only a headline (most Google News results), so the
     summary has facts to work from. Needs ANTHROPIC_API_KEY and web search enabled for the
     API organisation. Returns how many stories were filled in; failures leave the story as it was."""
-    thin = [it for it in items if _needs_details(it.description)]
+    # Never for subscription publishers, and never without the publisher's site to search within.
+    thin = [it for it in items if _needs_details(it.description) and it.domain
+            and not _on(it.domain, paywalled or [])]
     if not thin or not os.environ.get("ANTHROPIC_API_KEY"):
         return 0
     import anthropic

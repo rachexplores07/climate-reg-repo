@@ -140,7 +140,7 @@ def search_reply(text, stop="end_turn"):
 def test_headline_only_stories_are_looked_up(monkeypatch):
     bare, found, rich = _item("bare"), _item("found"), _item("rich")
     bare.description = found.description = ""
-    found.domain = "canarymedia.com"
+    bare.domain, found.domain = "edie.net", "canarymedia.com"
     rich.description = " ".join(["word"] * 40)
     calls = []
     install_fake(monkeypatch, [search_reply("NOT_FOUND"), search_reply("The council approved the rule on 3 December.")], calls)
@@ -151,7 +151,7 @@ def test_headline_only_stories_are_looked_up(monkeypatch):
 
 
 def test_lookup_without_a_search_is_ignored(monkeypatch):
-    it = _item("x"); it.description = ""
+    it = _item("x"); it.description = ""; it.domain = "edie.net"
     install_fake(monkeypatch, [text_reply("It is probably about carbon.")])
     assert summarise.add_details([it]) == 0 and it.description == ""
 
@@ -159,7 +159,7 @@ def test_lookup_without_a_search_is_ignored(monkeypatch):
 def test_lookups_stop_when_search_is_unavailable(monkeypatch):
     items = [_item(str(n)) for n in range(6)]
     for it in items:
-        it.description = ""
+        it.description, it.domain = "", "edie.net"
     calls = []
     install_fake(monkeypatch, [RuntimeError("web search not enabled")] * 6, calls)
     assert summarise.add_details(items) == 0 and len(calls) == 3
@@ -184,3 +184,15 @@ def test_key_points_are_kept_and_capped(monkeypatch):
     summarise.summarise([a, b], LABELS, DESCS, use_llm=True)
     assert a.key_points == ["86 issuers reviewed", "40% matched the definition", "3", "4", "5"]
     assert b.key_points == []
+
+
+def test_paywalled_or_unknown_publishers_are_never_looked_up(monkeypatch):
+    paid, unknown, free = _item("paid"), _item("unknown"), _item("free")
+    for it in (paid, unknown, free):
+        it.description = ""
+    paid.domain, free.domain = "uk.ft.com", "edie.net"
+    calls = []
+    install_fake(monkeypatch, [search_reply("Facts.")], calls)
+    assert summarise.add_details([paid, unknown, free], paywalled=["ft.com"]) == 1
+    assert free.description == "Facts." and paid.description == unknown.description == ""
+    assert len(calls) == 1 and calls[0]["tools"][0]["allowed_domains"] == ["edie.net"]

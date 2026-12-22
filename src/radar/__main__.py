@@ -37,7 +37,8 @@ def main(argv: list[str] | None = None) -> int:
     cfg = args.root / "config"
     sources = yaml.safe_load((cfg / "sources.yaml").read_text(encoding="utf-8"))["sources"]
     topic_cfg = yaml.safe_load((cfg / "topics.yaml").read_text(encoding="utf-8"))
-    approved = yaml.safe_load((cfg / "publishers.yaml").read_text(encoding="utf-8"))["domains"]
+    pubs = yaml.safe_load((cfg / "publishers.yaml").read_text(encoding="utf-8"))
+    approved, paywalled = pubs["domains"], pubs.get("paywalled") or []
     clf = Classifier(topic_cfg)
     labels = clf.labels
     descriptions = {k: c.get("description", "") for k, c in topic_cfg["categories"].items()}
@@ -67,7 +68,7 @@ def main(argv: list[str] | None = None) -> int:
     candidates = balance(fresh, list(labels), int(args.max_items * 1.5), args.per_category + 4)
 
     if not args.no_llm:
-        add_details(candidates)  # look up stories whose feed gave only a headline
+        add_details(candidates, paywalled=paywalled)  # look up stories whose feed gave only a headline
     note, cat_notes, method = summarise(candidates, labels, descriptions, use_llm=not args.no_llm)
     for it in candidates:
         if it.story_type in DROP_TYPES:
