@@ -1,0 +1,206 @@
+# Plain-language definitions shown under Weekly Radar stories ("Terms explained") and at the end
+# of the exported PDF. One shared list, so every week uses the same checked wording.
+#
+#   term:  the name shown
+#   match: words or phrases that mark the term in a story's headline, summary or key details.
+#          All-capital entries (CBAM, ISSB) match only in capitals; others ignore case.
+#   plain: one or two sentences for someone new to the subject. Leave it out when `guide` is set
+#          to reuse that guide's own one-line summary from Carbon Concepts 101.
+#   guide: the Carbon Concepts 101 guide to link to (its file name in content/explainers/). Only
+#          set it when that guide really explains the term: readers get a "Read the guide" link.
+#
+# A story shows at most 4 terms, in the order they appear here, so put the more useful ones first.
+
+terms:
+  - term: ISSB
+    match: [ISSB, International Sustainability Standards Board]
+    plain: The International Sustainability Standards Board writes global standards for how
+      companies report sustainability and climate information to investors. It sits under the
+      same foundation that sets international accounting rules, and each country decides
+      whether to adopt its standards.
+    guide: climate-disclosure
+
+
+  - term: IFRS S1 and S2
+    match: [IFRS S1, IFRS S2]
+    plain: The ISSB's two standards. S1 covers sustainability risks and opportunities in general;
+      S2 covers climate, including a company's emissions and its plans to cut them.
+    guide: climate-disclosure
+
+
+  - term: CSRD
+    match: [CSRD, Corporate Sustainability Reporting Directive]
+    plain: The EU's Corporate Sustainability Reporting Directive, a law that makes large companies,
+      and some non-EU groups with big EU business, publish a yearly sustainability report.
+    guide: climate-disclosure
+
+
+  - term: ESRS
+    match: [ESRS, European Sustainability Reporting Standards]
+    plain: The European Sustainability Reporting Standards set out exactly what companies covered
+      by the CSRD must report. ESRS E1 is the climate standard.
+    guide: climate-disclosure
+
+
+  - term: GRI
+    match: [GRI, Global Reporting Initiative]
+    plain: The Global Reporting Initiative, an independent body whose standards are the most widely
+      used for reporting a company's impacts on people and the planet.
+
+  - term: TNFD
+    match: [TNFD, Taskforce on Nature-related Financial Disclosures]
+    plain: The Taskforce on Nature-related Financial Disclosures, which gives companies a framework
+      for reporting how they depend on and affect nature, such as water, soil and wildlife.
+
+  - term: EFRAG
+    match: [EFRAG]
+    plain: The European body that drafts the ESRS reporting standards and advises the European
+      Commission on them.
+
+
+  - term: ESMA
+    match: [ESMA, European Securities and Markets Authority]
+    plain: The European Securities and Markets Authority, the EU's financial markets watchdog. It
+      checks how listed companies apply reporting rules.
+
+
+  - term: Double materiality
+    match: [double materiality]
+    plain: Looking at sustainability both ways round. How climate and other issues affect a
+      company's finances, and how the company affects people and the planet. The CSRD requires both.
+
+
+  - term: Scope 1, 2 and 3 emissions
+    match: [Scope 1, Scope 2, Scope 3]
+    guide: scope-emissions
+
+
+  - term: GHG Protocol
+    match: [GHG Protocol, Greenhouse Gas Protocol]
+    plain: The most widely used rulebook for how companies count their greenhouse gas emissions.
+      It defines Scopes 1, 2 and 3.
+    guide: scope-emissions
+
+
+  - term: Net zero
+    match: [net zero, net-zero]
+    guide: net-zero
+
+
+  - term: Science-based targets (SBTi)
+    match: [SBTi, science-based target, Science Based Targets]
+    guide: sbti
+
+
+  - term: Transition plan
+    match: [transition plan]
+    plain: A company's plan for how it will change its business to meet its climate targets,
+      with the steps, dates and money involved.
+
+
+  - term: CBAM
+    match: [CBAM, Carbon Border Adjustment Mechanism, carbon border]
+    guide: cbam
+
+
+  - term: Emissions trading system (ETS)
+    match: [ETS, emissions trading, cap-and-trade]
+    guide: ets
+
+
+  - term: Carbon tax
+    match: [carbon tax, carbon levy]
+    guide: carbon-tax
+
+
+  - term: Carbon credits and offsets
+    match: [carbon credit, carbon offset, offsets, voluntary carbon market]
+    guide: carbon-offsets
+
+
+  - term: Carbon removal
+    match: [carbon removal, removals, direct air capture]
+    plain: Taking CO2 out of the air and storing it, for example in forests, soils, rock or deep
+      underground. It is different from avoiding emissions in the first place.
+    guide: carbon-offsets
+
+
+  - term: CO2e
+    match: [CO2e, carbon dioxide equivalent]
+    guide: co2e
+
+
+  - term: Paris Agreement
+    match: [Paris Agreement]
+    guide: paris-agreement
+
+
+  - term: COP and the UNFCCC
+    match: [UNFCCC, COP29, COP30, COP31, COP32, Conference of the Parties]
+    guide: unfccc-cop
+
+
+  - term: Article 6
+    match: [Article 6]
+    guide: article-6
+
+
+  - term: IPCC
+    match: [IPCC]
+    guide: ipcc
+
+
+  - term: Climate finance
+    match: [climate finance, loss and damage]
+    guide: climate-finance
+
+
+  - term: Carbon budget
+    match: [carbon budget]
+    guide: carbon-budget
+
+
+  - term: Limited assurance
+    match: [limited assurance, assurance standard]
+    plain: An outside check on reported information that is lighter than a full audit. The checker
+      says they found nothing wrong, rather than confirming everything is right.
+
+
+  - term: Power purchase agreement (PPA)
+    match: [PPA, power purchase agreement]
+    plain: A long-term contract to buy electricity, often from a specific wind or solar farm, at
+      an agreed price. Companies use them to buy clean power.
+
+
+  - term: Electrification
+    match: [electrification, electrify, electrifying]
+    plain: Switching things that burn fuel, such as boilers, vehicles and furnaces, to run on
+      electricity, which can come from clean sources.
+
+
+  - term: Hard-to-abate industries
+    match: [hard-to-abate, hard-to-electrify, hard to abate]
+    plain: Industries such as steel, cement and chemicals, where emissions are hard to cut with
+      today's technology because they need very high heat or release CO2 in the process itself.
+
+
+  - term: Heat pump
+    match: [heat pump]
+    plain: A machine that heats or cools a building by moving heat from the outside air or ground.
+      It runs on electricity and uses far less energy than a boiler.
+
+
+  - term: Clinker
+    match: [clinker]
+    plain: The main ingredient of cement, made by heating limestone in a kiln. Making it releases a
+      lot of CO2.
+
+
+  - term: IMO
+    match: [IMO, International Maritime Organization]
+    plain: The UN agency that sets rules for international shipping, including its emissions.
+
+  - term: Greenhushing
+    match: [greenhushing]
+    plain: When a company stays quiet about its climate goals or progress, often to avoid criticism
+      or legal risk, even though it is still working on them.

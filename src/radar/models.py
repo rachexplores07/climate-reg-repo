@@ -29,6 +29,7 @@ class Item:
     # Filled in by summarise.py
     summary: str = ""
     why_it_matters: str = ""
+    key_points: list[str] = field(default_factory=list)  # the story's figures, dates, who and what's next
     summarised_by: str = "rules"  # "rules" or the model name
     story_type: str = ""          # set by the AI screen, e.g. "regulation_policy", "opinion"
     excluded: str = ""            # reason the story was left out, if it was

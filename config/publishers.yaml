@@ -76,3 +76,27 @@ domains:
   - xbrl.org
   - icvcm.org
   - cdp.net
+
+# Subscription or metered publishers. Stories from these are still listed and linked, but the
+# weekly build never looks their articles up on the web to fill in a summary: the summary uses
+# only the headline and the feed's own text, and the page marks it "Limited detail at source".
+# Add any publisher whose articles sit behind a paywall or login.
+paywalled:
+  - bloomberg.com
+  - bnef.com
+  - ft.com
+  - wsj.com
+  - nytimes.com
+  - washingtonpost.com
+  - economist.com
+  - afr.com
+  - nikkei.com
+  - theglobeandmail.com
+  - scmp.com
+  - straitstimes.com
+  - lemonde.fr
+  - spglobal.com
+  - carbon-pulse.com
+  - eenews.net
+  - climatewire.com
+  - responsible-investor.com

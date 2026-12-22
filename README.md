@@ -97,6 +97,7 @@ If the secrets aren't set, the Telegram step is skipped. If sending fails, the r
 
 - **Sources:** add an RSS feed or Google News query to `config/sources.yaml`.
 - **Approved publishers:** add or remove domains in `config/publishers.yaml`.
+- **Article look-ups:** when a feed gives only a headline or cut-off text, the weekly build asks Claude's web search for the article on the publisher's own site only (no archives, caches or copies), using only freely available text. Publishers listed under `paywalled:` in `config/publishers.yaml` are never looked up; their stories keep the headline-only summary, marked "Limited detail at source".
 - **Categories:** edit keywords, or add a new category block, in `config/topics.yaml`. The AI picks up new categories automatically from their `label` and `description`.
 - **Schedule:** edit the `cron` line in `.github/workflows/weekly-digest.yml`.
 - **Carbon Concepts 101:** each plain-language guide on that tab is one Markdown file in `content/explainers/`, with an optional diagram (see below).

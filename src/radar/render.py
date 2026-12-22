@@ -58,6 +58,8 @@ def to_markdown(week: str, note: str, cat_notes: dict[str, str], items: list[Ite
                          f"{it.publisher}, {it.published:%d %b}{' · ' + where if where else ''}  ")
             if it.summary:
                 lines.append(f"  {it.summary}  ")
+            for pt in it.key_points:
+                lines.append(f"  - {pt}")
             if it.why_it_matters:
                 lines.append(f"  _Why it matters:_ {it.why_it_matters}  ")
         lines.append("")
@@ -70,16 +72,23 @@ def to_markdown(week: str, note: str, cat_notes: dict[str, str], items: list[Ite
 # its own input ("The description is empty, so ..."). Removed from the page; the second kind
 # becomes a small "Limited detail at source" marker instead.
 _BOILERPLATE = re.compile(r"\s+The post [^\s].*$", re.S)
-_THIN = re.compile(r"\s*(?:The (?:item|description|feed)[^.]*\b(?:empty|truncated|no further description|"
-                   r"not (?:stated|given|available))|No (?:further )?details? (?:is|are) given|"
-                   r"(?:Full detail|Details?)[^.]* (?:is|are) not in the description)[^.]*\.", re.I)
+# A sentence is a remark about the input when it mentions the item/description/headline it was
+# given, or says something "cannot be confirmed". Matched one sentence at a time.
+_THIN = re.compile(
+    r"\b(?:the|this) (?:item|input|description|feed|feed text|available (?:information|text)|"
+    r"provided (?:material|information|text))\b|\bonly (?:a|the|its) headline\b|\bcannot be confirmed\b|"
+    r"\bno (?:further )?(?:details?|description) (?:is|are|was|were) (?:given|provided)\b|"
+    r"\b(?:full detail|details?)\b[^.]* not in the description\b|\bdescription (?:is|was) (?:empty|truncated)\b", re.I)
+_SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9'\"‘“])")
 
 
 def clean_summary(text: str) -> tuple[str, bool]:
     """Return the summary without boilerplate, and whether the source gave little detail."""
     text, boiler = _BOILERPLATE.subn("", text or "")
-    cleaned, n = _THIN.subn("", text.strip())
-    cleaned = cleaned.strip()
+    parts = [x for x in _SENTENCE.split(text.strip()) if x]
+    kept = [x for x in parts if not _THIN.search(x)]
+    n = len(parts) - len(kept)
+    cleaned = " ".join(kept).strip()
     if cleaned and cleaned[-1] not in ".!?…":
         cleaned += "." if boiler else "…"
     return cleaned, bool(n)
@@ -95,12 +104,17 @@ def _page_item(it: dict, week: str) -> dict | None:
         "publisher": it.get("publisher", ""), "date": it.get("published", "")[:10],
         "category": it["category"], "impact": it.get("impact", "low"),
         "places": it.get("jurisdictions", []), "summary": summary, "thin": thin,
-        "why": it.get("why_it_matters", ""), "ai": it.get("summarised_by", "rules") != "rules",
+        "why": it.get("why_it_matters", ""), "points": [p for p in it.get("key_points", []) if p][:5], "ai": it.get("summarised_by", "rules") != "rules",
     }
 
 
-def collect_site_data(data_dir: Path, labels: dict[str, str]) -> dict:
-    """Merge every weekly JSON file into one dataset for the page."""
+def collect_site_data(data_dir: Path, labels: dict[str, str], glossary: list[dict] | None = None) -> dict:
+    """Merge every weekly JSON file into one dataset for the page.
+
+    `glossary` defaults to config/glossary.yaml of the project that holds `data_dir` (docs/data)."""
+    from .glossary import load as load_glossary, terms_in
+    if glossary is None:
+        glossary = load_glossary(data_dir.parent.parent)
     weeks, items = {}, []
     for f in sorted(data_dir.glob("*.json")):
         try:
@@ -113,7 +127,10 @@ def collect_site_data(data_dir: Path, labels: dict[str, str]) -> dict:
                      "method": d.get("method", "rules"), "generated": d.get("generated", ""),
                      "excluded": len(d.get("excluded", []))}
         items += [p for p in (_page_item(i, wk) for i in d.get("items", [])) if p]
+    for i in items:
+        i["terms"] = terms_in(" ".join([i["title"], i["summary"], *i["points"], i["why"]]), glossary)
     return {"title": SITE_TITLE,
+            "glossary": [{k: g[k] for k in ("term", "plain", "link", "guide")} for g in glossary],
             "categories": [{"key": k, "label": v} for k, v in labels.items()],
             "regions": REGIONS, "weeks": weeks, "items": items}
 
@@ -225,6 +242,76 @@ footer p{margin:0 0 6px}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 """
 
+# "Export summary": a button that opens the browser's print dialog, where visitors choose
+# "Save as PDF". The print stylesheet below turns the current view (with its filters) into a
+# clean briefing: an "At a glance" page (key developments, coverage, how to read the ratings),
+# then every story by category, with light colours, no controls and a link to each source.
+PRINT_CSS = """
+.export-btn{font:inherit;font-size:14px;font-weight:600;color:var(--accent);background:var(--bg);border:1px solid var(--line);border-radius:6px;
+min-height:44px;padding:8px 14px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;align-self:flex-end}
+.export-btn:hover{border-color:var(--accent)}.export-btn svg{width:16px;height:16px;flex:none}
+.print-only{display:none}
+.pts{margin:8px 0 0;font-size:14px}
+.pts summary{cursor:pointer;color:var(--accent);font-weight:600;min-height:32px;display:inline-flex;align-items:center}
+.pts ul{margin:4px 0 0;padding-left:18px;line-height:1.5}.pts li{margin:2px 0}
+.terms{margin:4px 0 0;font-size:14px}
+.terms summary{cursor:pointer;color:var(--accent);font-weight:600;min-height:32px;display:inline-flex;align-items:center}
+.terms dl{margin:4px 0 0;padding:10px 12px;background:var(--paper);border-radius:6px}
+.terms dt{font-weight:600}
+.guide-link{display:inline-block;margin-top:2px;color:var(--accent);font-weight:600;text-underline-offset:3px;white-space:nowrap}
+.terms dd{margin:0 0 8px;color:var(--ink);line-height:1.5}.terms dd:last-child{margin-bottom:0}
+@media print{
+@page{size:A4;margin:16mm 15mm 18mm}
+:root,:root[data-theme]{color-scheme:light !important}
+html,body{background:#fff;color:#14161a;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-size:10.5pt;line-height:1.45}
+.wrap{max-width:none;padding:0}
+.tabs,.controls,.export-btn,.jump,.key,.more,noscript,.thin{display:none !important}
+.print-only{display:block}
+.site{padding-top:0}.brand{font-size:15pt}.brand svg{width:22px;height:22px}
+.mast{padding:14pt 0 10pt;display:block}
+h1{font-size:28pt}
+.p-filters{margin-top:6pt;font-size:9.5pt;color:#14161a}
+.p-filters b{font-weight:600}
+.lead{display:block;padding:12pt 0 10pt}
+#note{font-size:12pt;max-width:none}
+.figs{display:flex;flex-wrap:wrap;gap:4pt 18pt;border:0;border-top:1px solid var(--line);padding:6pt 0 0;margin-top:10pt}
+.figs li{border:0;padding:0;gap:5pt;font-size:9pt}.figs b{font-size:12pt}
+.cat{padding:16pt 0 4pt;break-before:auto}
+.cat-h{break-after:avoid}.cat-h h2{font-size:17pt}
+.cat-note{font-size:10pt;break-after:avoid}
+.list{display:block;margin-top:6pt}
+.item{padding:9pt 0 10pt;break-inside:avoid}
+.item h3,.item.fyi h3{font-size:11.5pt}
+.item h3 a{text-decoration:none}
+.sum,.item.fyi .sum{font-size:10pt;color:#14161a;margin-top:5pt}
+.why{font-size:9.5pt;margin-top:4pt}
+.p-url{display:block;margin-top:4pt;font-size:9pt;font-weight:600;color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.cat:has(.empty){display:none}
+.glance{display:block;padding:14pt 0 6pt;border-bottom:1px solid var(--line)}
+.glance h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;font-size:17pt;margin:0 0 6pt}
+.glance h3{font-size:10pt;font-weight:600;color:var(--muted);margin:12pt 0 4pt;break-after:avoid}
+.g-list{list-style:none;margin:0;padding:0}
+.g-list li{display:grid;grid-template-columns:62pt minmax(0,1fr);gap:8pt;padding:5pt 0;border-top:1px solid var(--line);break-inside:avoid;font-size:10pt}
+.g-list li .imp{justify-self:start;align-self:start;font-size:8pt}
+.g-list b{font-weight:600}.g-list a{text-decoration:none}.g-list p{margin:2pt 0 0;color:var(--muted);font-size:9.5pt}
+.g-cov{display:grid;grid-template-columns:1fr 1fr;gap:4pt 24pt;font-size:10pt}
+.g-cov p{margin:0}.g-cov span{color:var(--muted)}
+.g-key{display:grid;grid-template-columns:62pt minmax(0,1fr);gap:4pt 8pt;margin:0;font-size:9.5pt}
+.g-key dt .imp{font-size:8pt;display:inline-block}.g-key dd{margin:0;color:var(--muted)}
+.p-none{font-size:10pt;color:var(--muted);font-style:italic;margin:5pt 0 0}
+.pts summary{display:none}.pts ul{margin:4pt 0 0;font-size:9.5pt}
+.terms{display:none !important}
+.p-gloss{padding:16pt 0 0;break-before:page}
+.p-gloss h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;font-size:17pt;margin:0 0 8pt}
+.p-gloss dl{display:grid;grid-template-columns:120pt minmax(0,1fr);gap:5pt 12pt;margin:0;font-size:10pt}
+.p-gloss dt{font-weight:600;break-inside:avoid}.p-gloss dd{margin:0;break-inside:avoid}
+.p-gloss .guide-link{font-size:9pt;white-space:normal}.p-gloss .p-none a{color:var(--accent)}
+footer{padding:14pt 0 0;font-size:8.5pt;max-width:none}
+footer p:nth-child(2){display:none}
+}
+"""
+
 JS = r"""
 {
 const D = JSON.parse(document.getElementById('radar-data').textContent);
@@ -237,6 +324,8 @@ const MEANS = {high: 'A binding rule, law or policy was adopted, changed, delaye
   medium: 'A consultation, draft, proposal, guidance or major report that may become binding',
   low: 'Background: commentary, analysis, events or company news'};
 const opened = new Set();
+const GLOSS = D.glossary || [];
+let printing = false;
 const weeks = Object.keys(D.weeks).sort().reverse();
 const yearOf = w => w.slice(0, 4);
 const years = [...new Set(weeks.map(yearOf))];
@@ -274,6 +363,13 @@ function fillCountries() {
 const inPlace = (i, r, p) => p !== 'all' ? i.places.includes(p)
   : r === 'all' || i.places.some(t => regionOf(t) === r);
 
+// A term's definition, with a "Read the guide" link when Carbon Concepts 101 has a guide for it.
+function defn(g) {
+  const dd = el('dd', null, g.plain);
+  if (g.link) { const a = el('a', 'guide-link', `Read the guide: ${g.guide} →`); a.href = g.link; dd.append(' ', a); }
+  return dd;
+}
+
 function story(i, w) {
   const it = el('article', 'item' + (i.impact === 'low' ? ' fyi' : '')), row = el('div', 'row');
   const tag = el('span', 'imp ' + i.impact, IMPACT[i.impact]); tag.title = MEANS[i.impact]; row.append(tag);
@@ -288,8 +384,49 @@ function story(i, w) {
   if (i.summary) { const s = el('p', 'sum', i.summary);
     if (i.thin) { const t = el('span', 'thin', 'Limited detail at source'); t.title = 'The feed gave little detail. Check the original article.'; s.append(t); }
     it.append(s); }
+  if (!i.summary && !i.why) it.append(el('p', 'p-none print-only', 'Headline only: the source gave no description. Open the original for details.'));
+  if (i.points && i.points.length) { const dt = el('details', 'pts'); dt.open = printing;
+    dt.append(el('summary', null, `Key details (${i.points.length})`)); const ul = el('ul');
+    i.points.forEach(p => ul.append(el('li', null, p))); dt.append(ul); it.append(dt); }
+  if (i.terms && i.terms.length) { const dt = el('details', 'terms');
+    dt.append(el('summary', null, `Terms explained (${i.terms.length})`)); const dl = el('dl');
+    i.terms.forEach(n => { const g = GLOSS[n]; dl.append(el('dt', null, g.term), defn(g)); });
+    dt.append(dl); it.append(dt); }
   if (i.why) { const q = el('p', 'why'); q.append(el('b', null, 'Why it matters: '), i.why); it.append(q); }
+  if (i.link) { let host = ''; try { host = new URL(i.link).hostname.replace(/^www\./, ''); } catch (e) {}
+    const u = el('a', 'p-url print-only', 'Read the original' + (host ? ` at ${host}` : '') + ' ↗'); u.href = i.link; it.append(u); }
   return it;
+}
+
+// The "At a glance" page that opens the exported summary (print only).
+function glance(items, w) {
+  const g = $('#glance'); g.innerHTML = '';
+  g.append(el('h2', null, 'At a glance'));
+  const key = items.filter(i => i.impact !== 'low')
+    .sort((a, b) => RANK[a.impact] - RANK[b.impact] || b.date.localeCompare(a.date));
+  g.append(el('h3', null, key.length ? `Key developments: ${key.length} rated High impact or Watch` : 'Key developments'));
+  if (!key.length) g.append(el('p', 'p-none', 'No stories rated High impact or Watch in this view.'));
+  const ul = el('ul', 'g-list');
+  key.forEach(i => { const li = el('li'), body = el('div'), a = el('a');
+    a.href = i.link; a.append(el('b', null, i.title)); body.append(a);
+    const take = i.why || i.summary; if (take) body.append(el('p', null, take));
+    li.append(el('span', 'imp ' + i.impact, IMPACT[i.impact]), body); ul.append(li); });
+  g.append(ul);
+  const low = items.length - key.length;
+  if (low) g.append(el('p', 'p-none', `Plus ${low} FYI ${low === 1 ? 'story' : 'stories'} for background, listed by topic below.`));
+  g.append(el('h3', null, 'Coverage'));
+  const cov = el('div', 'g-cov'), count = (arr) => { const m = {}; arr.forEach(k => m[k] = (m[k] || 0) + 1);
+    return Object.entries(m).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} (${n})`).join(', '); };
+  const by = (label, text) => { const p = el('p'); p.append(el('span', null, label + ': '), text || 'none'); cov.append(p); };
+  by('By topic', count(items.map(i => (D.categories.find(c => c.key === i.category) || {label: i.category}).label)));
+  by('By region', count(items.flatMap(i => [...new Set(i.places.map(regionOf))])));
+  by('Countries and blocs', count(items.flatMap(i => i.places.filter(t => !(t in REG)))));
+  by('Sources', count(items.map(i => i.publisher)));
+  g.append(cov);
+  g.append(el('h3', null, 'How to read the ratings'));
+  const dl = el('dl', 'g-key');
+  ['high', 'medium', 'low'].forEach(k => { const dt = el('dt'); dt.append(el('span', 'imp ' + k, IMPACT[k])); dl.append(dt, el('dd', null, MEANS[k] + '.')); });
+  g.append(dl);
 }
 
 function render() {
@@ -315,6 +452,12 @@ function render() {
        : m === 'rules' ? 'Summaries from feed text' : 'Archive view')
     + ' · Approved publishers only' + (one && one.excluded ? ` · ${one.excluded} marketing or opinion items screened out` : '');
 
+  const sel = id => $(id).selectedOptions[0].textContent;
+  $('#p-filters').innerHTML = '';
+  [['Week', w === 'all' ? (y === 'all' ? 'All weeks' : `All weeks of ${y}`) : `${w.slice(0, 4)} · ${fmtWeek(w)}`],
+   ['Region', sel('#region')], ['Country', sel('#place')], ['Impact', sel('#impact')]]
+    .forEach(([k, v], n) => $('#p-filters').append(n ? ' · ' : '', el('b', null, k + ': '), v));
+  glance(items, w);
   const jump = $('#jump'), main = $('#cats'); jump.innerHTML = ''; main.innerHTML = '';
   D.categories.forEach((c, idx) => {
     const list = items.filter(i => i.category === c.key)
@@ -331,7 +474,7 @@ function render() {
     const cn = one && !filtered && one.cat_notes[c.key];
     if (cn) sec.append(el('p', 'cat-note', cn));
     if (!list.length) { sec.append(el('div', 'empty', 'No stories for this selection.')); main.append(sec); return; }
-    const body = el('div', 'list'), all = opened.has(c.key);
+    const body = el('div', 'list'), all = printing || opened.has(c.key);
     (all ? list : list.slice(0, SHOW)).forEach(i => body.append(story(i, w)));
     sec.append(body);
     if (!all && list.length > SHOW) {
@@ -341,6 +484,11 @@ function render() {
     }
     main.append(sec);
   });
+  const used = [...new Set(items.flatMap(i => i.terms || []))].sort((a, b) => a - b);
+  if (used.length) { const sec = el('section', 'p-gloss print-only'); sec.append(el('h2', null, 'Terms used in this briefing'));
+    const dl = el('dl'); used.forEach(n => dl.append(el('dt', null, GLOSS[n].term), defn(GLOSS[n])));
+    const more = el('p', 'p-none'), a = el('a', null, 'Carbon Concepts 101'); a.href = 'explainers.html';
+    more.append('More plain-language guides, with diagrams: ', a, ' on the website.'); sec.append(dl, more); main.append(sec); }
   try { history.replaceState(null, '', '#' + new URLSearchParams({year: y, week: w, region: r, country: p, impact: im}).toString()); } catch (e) {}
 }
 
@@ -353,6 +501,11 @@ const sc = s.get('country'), sr = s.get('region') || (sc && sc !== 'all' && tags
 if ([...$('#region').options].some(o => o.value === sr)) $('#region').value = sr;
 fillCountries(); if (sc && [...$('#place').options].some(o => o.value === sc)) $('#place').value = sc;
 if (['high', 'medium', 'low'].includes(s.get('impact'))) $('#impact').value = s.get('impact');
+const pageTitle = document.title;
+addEventListener('beforeprint', () => { printing = true; render(); const w = $('#week').value;
+  document.title = `${D.title} - Weekly Radar` + (w === 'all' ? '' : ` ${w}`); });
+addEventListener('afterprint', () => { printing = false; render(); document.title = pageTitle; });
+$('#export').addEventListener('click', () => print());
 $('#year').addEventListener('change', () => { fillWeeks(); render(); });
 $('#region').addEventListener('change', () => { fillCountries(); opened.clear(); render(); });
 ['#week', '#place', '#impact'].forEach(q => $(q).addEventListener('change', () => { opened.clear(); render(); }));
@@ -366,6 +519,10 @@ TABS = [("index.html", BRIEFING_TITLE), ("explainers.html", "Carbon Concepts 101
 
 MARK = ('<svg viewBox="0 0 30 30" aria-hidden="true" focusable="false"><circle cx="15" cy="15" r="15" class="mk-c"/>'
         '<path d="M8 10h14M8 15h9M8 20h12" class="mk-l"/></svg>')
+
+
+PDF_ICON = ('<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" '
+            'stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M2.5 13.5h11"/></svg>')
 
 
 def site_tabs(active: str) -> str:
@@ -385,10 +542,11 @@ def to_html(site: dict) -> str:
 <meta name="description" content="Weekly AI-summarised briefing on emissions accounting, decarbonisation and climate policy from reputable sources.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Text&display=swap">
-<style>{CSS}</style></head><body><div class="wrap">
+<style>{CSS}{PRINT_CSS}</style></head><body><div class="wrap">
 {site_tabs("index.html")}
 <header class="mast"><div><p class="kicker">Weekly briefing on climate regulation and decarbonisation</p>
-<h1>{escape(BRIEFING_TITLE)}</h1><div class="meta" id="meta"></div></div>
+<h1>{escape(BRIEFING_TITLE)}</h1><div class="meta" id="meta"></div>
+<p class="p-filters print-only" id="p-filters"></p></div>
 <div class="controls">
 <label>Year<select id="year"></select></label>
 <label>Week<select id="week"></select></label>
@@ -396,6 +554,7 @@ def to_html(site: dict) -> str:
 <label>Country<select id="place"></select></label>
 <label>Impact<select id="impact"><option value="all">All ratings</option><option value="high">High impact</option>
 <option value="medium">Watch</option><option value="low">FYI</option></select></label>
+<button type="button" class="export-btn" id="export" title="Save this week's briefing as a PDF: choose Save as PDF in the print dialog. It follows the filters you have set.">{PDF_ICON}Export summary</button>
 </div></header>
 <section class="lead" aria-labelledby="note-h">
 <div><h2 id="note-h">This week</h2><p id="note"></p></div>
@@ -419,6 +578,7 @@ official guidance or a significant report. <span>Worth tracking, and sometimes r
 "consultation" or "draft" for Watch). When AI summaries are on, Claude then checks each story against the definitions above
 and may move it up or down. Ratings are a guide for triage, not legal advice.</p>
 </details></section>
+<section class="glance print-only" id="glance" aria-hidden="true"></section>
 <nav class="jump" id="jump" aria-label="Categories"></nav>
 <main id="cats"></main>
 <noscript><p>This page needs JavaScript. Weekly digests are also available as Markdown in the repository's <code>digests/</code> folder.</p></noscript>

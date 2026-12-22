@@ -232,3 +232,12 @@ def test_clean_summary_strips_boilerplate_and_flags_thin_items():
     s, thin = clean_summary("EFRAG is rethinking reliefs. The description is empty, so the specifics are unclear.")
     assert s == "EFRAG is rethinking reliefs." and thin
     assert clean_summary("") == ("", False)
+    s, thin = clean_summary("Platts clarified its CBAM cost treatment. No description was provided, so the change is unknown.")
+    assert s == "Platts clarified its CBAM cost treatment." and thin
+    s, thin = clean_summary("SBTi published guidance. The input contains only the headline, so its contents cannot be confirmed.")
+    assert s == "SBTi published guidance." and thin
+    s, thin = clean_summary("S&P Global published a piece on ISSB adoption. The item provides only a headline, so the "
+                            "jurisdictions cannot be confirmed from the available information.")
+    assert s == "S&P Global published a piece on ISSB adoption." and thin
+    s, thin = clean_summary("Thailand adopted IFRS S2 in 2026. Brazil is consulting on mandatory rules.")
+    assert s == "Thailand adopted IFRS S2 in 2026. Brazil is consulting on mandatory rules." and not thin
