@@ -72,6 +72,7 @@ def to_markdown(week: str, note: str, cat_notes: dict[str, str], items: list[Ite
 _BOILERPLATE = re.compile(r"\s+The post [^\s].*$", re.S)
 _THIN = re.compile(r"\s*(?:The (?:item|description|feed)[^.]*\b(?:empty|truncated|no further description|"
                    r"not (?:stated|given|available))|No (?:further )?details? (?:is|are) given|"
+                   r"No (?:further )?description (?:was|is) (?:provided|given)|The available text does not|"
                    r"(?:Full detail|Details?)[^.]* (?:is|are) not in the description)[^.]*\.", re.I)
 
 
