@@ -1,0 +1,351 @@
+{
+  "week": "2026-W53",
+  "generated": "2026-12-28T08:34:55.112444+00:00",
+  "method": "llm",
+  "editor_note": "The most consequential development this week is the US Department of Energy's emergency order keeping Xcel Energy's Sherburne County Unit 1 in Minnesota running through March 2027, despite its planned year-end retirement. In the Netherlands, Advocates-General advised the Supreme Court to back Shell's win against a court-ordered sharp emissions cut, though the Supreme Court has not yet ruled. Other notable items include Apollo's $1.46 billion deal for Shell's Silicon Ranch stake and Ghana's TREES certification for its forest carbon credits.",
+  "category_notes": {
+    "national_policy": "A Dutch legal opinion questions whether courts can impose a specific, near-term emissions reduction duty on a company like Shell, with the final Supreme Court ruling still pending.",
+    "decarbonisation": "Federal intervention to delay a coal plant retirement stands out, alongside large clean-energy capital moves (Apollo and Silicon Ranch), a solar finance raise in India, and SBTi's account of DHL's transport decarbonisation hierarchy.",
+    "carbon_markets": "Carbon removal and forest credit integrity dominate, with Catharos's $68 million launch and Ghana's TREES-certified credits, while the Alberta item cannot be assessed beyond its headline.",
+    "emissions_accounting": "Consolidation in carbon accounting software continues, with Greenly acquiring Foodsteps and its 45,000-plus food-sector emission factor database."
+  },
+  "categories": {
+    "emissions_accounting": "Emissions accounting",
+    "decarbonisation": "Decarbonisation",
+    "reporting_regulation": "Reporting & disclosure",
+    "carbon_markets": "Carbon markets & pricing",
+    "national_policy": "National policy & reports"
+  },
+  "items": [
+    {
+      "title": "Trump keeps Minnesota coal plant open amid its clean energy transition",
+      "link": "https://www.canarymedia.com/articles/fossil-fuels/trump-keeps-minnesota-coal-plant-open",
+      "source": "Canary Media",
+      "publisher": "Canary Media",
+      "published": "2026-12-21T20:00:00+00:00",
+      "description": "For a decade, the utility Xcel Energy has been working on plans to shut down a Minnesota coal plant and replace it with clean energy and batteries. Now, days before that coal-fired facility was set to shutter, the Trump administration has ordered it to stay online. On Friday, the Department of Energy issued an … Jeff St. John's article, dated 21 December 2026, reports that federal authorities have stepped in to stop a Minnesota coal unit from closing as planned. Xcel must now keep Unit 1 at the Sherburne County Generating Station (Sherco) running through 31 March 2027, under an emergency order from the Department of Energy issued on a Friday. The plant is in Becker, Minnesota, according to the image caption describing the Sherburne County Generating Station (Sherco) in Becker, Minnesota . The unit was due to retire on 31 December, under a long-standing plan by Xcel, state regulators and regional grid operators to replace it with cheaper solar power, batteries and new power lines. The order relies on Section 202(c) of the 1935 Federal Power Act, the same authority the DOE has used to force seven fossil-fuel plants to stay open over alleged blackout risks. Those claims conflict with determinations by utilities and regulators that these units could close without threatening grid reliability. Related rulings: A federal appeals court found that the DOE had acted illegally in issuing its initial order for the J.H. Campbell plant in Michigan. That decision was upheld earlier this month, but the DOE has 90 days to appeal to the U.S. Supreme Court. Among the plants forced to stay online are one in Indiana that cannot operate due to mechanical failures and another in Washington that has produced no electricity all year. Costs: The Sierra Club estimates that the DOE's must-run orders have so far led to $720 million in unnecessary costs being pushed onto utility customers. Reliability: The North American Electric Reliability Corp. found that the upper Midwest region served by the facility faces \"normal risk\" this winter and for the vast majority of the next five years. Challenges: The DOE's 202(c) orders can be challenged via a request for rehearing at the agency, and then via lawsuits in federal court. Groups including the Clean Grid Alliance, Earthjustice, the Environmental Law and Policy Center, Fresh Energy, the Center for Environmental Advocacy, the Minnesota Tribal Energy Resources Association, the Sierra Club, and Vote Solar intend to challenge the DOE's Sherco order. Xcel's replacement effort: Xcel has been working to replace Sherco since 2016.",
+      "trust": 2,
+      "domain": "canarymedia.com",
+      "vetted_feed": true,
+      "category": "decarbonisation",
+      "scores": {
+        "decarbonisation": 4
+      },
+      "jurisdictions": [],
+      "score": 4,
+      "impact": "high",
+      "matched": [
+        "clean energy"
+      ],
+      "summary": "The US Department of Energy issued an emergency order requiring Xcel Energy to keep Unit 1 at the Sherburne County Generating Station in Becker, Minnesota, running through 31 March 2027. The unit was due to retire on 31 December under a long-standing plan involving Xcel, state regulators and grid operators to replace it with solar, batteries and other clean resources. The order was issued on a Friday, days before the planned closure. The article does not detail further next steps beyond the operating deadline.",
+      "why_it_matters": "Coal retirement timelines affect utility Scope 2 emission factors and decarbonisation roadmaps for companies buying power in the region.",
+      "key_points": [
+        "Emergency DOE order keeps Sherco Unit 1 online through 31 March 2027.",
+        "Unit was scheduled to retire on 31 December under the existing plan.",
+        "Replacement plan included solar and batteries, per the existing retirement plan.",
+        "Order issued by the Department of Energy on a Friday, days before closure."
+      ],
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "regulation_policy",
+      "excluded": "",
+      "id": "827e0120998d79b4"
+    },
+    {
+      "title": "Alberta’s plan to shore up its carbon market squeezes renewables, critics warn",
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQU2Jhb0ltRkhSWjdaVmE4YUlQV0NYSHBQbm9INmxZWnl2X2tBMWtTazk2RTlFT3RYOVpFUFRtaDdkRFlCZUItMVRKSGZSb01QdkRaWDJpUzJycWFHLTU2M2NhQmZPRHBrZVhQVVVHbmgyY2NfVVlBdDNmeWZ4Y1NLZXNnODdMZGtUX3BBa1d0SXZuNlduOGJDTXJsa201Tk9uU0hVX0dObFNoN3NXS0xpMw?oc=5",
+      "source": "News – carbon markets",
+      "publisher": "The Globe and Mail",
+      "published": "2026-12-22T22:12:12+00:00",
+      "description": "",
+      "trust": 3,
+      "domain": "theglobeandmail.com",
+      "vetted_feed": false,
+      "category": "carbon_markets",
+      "scores": {
+        "decarbonisation": 4,
+        "carbon_markets": 4
+      },
+      "jurisdictions": [],
+      "score": 8,
+      "impact": "medium",
+      "matched": [
+        "carbon market",
+        "renewables"
+      ],
+      "summary": "The Globe and Mail reports on Alberta's plan to shore up its carbon market, with critics warning it squeezes renewable energy. The available input contains only the headline and no description, so the specifics of the plan, its design and any timelines cannot be confirmed from this item.",
+      "why_it_matters": "Changes to Alberta's carbon pricing could affect compliance costs and the economics of renewable projects for companies operating there.",
+      "key_points": [],
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "regulation_policy",
+      "excluded": "",
+      "id": "f53d6264ee9cb370"
+    },
+    {
+      "title": "Apollo to Acquire $1.5 Billion Stake in Clean Energy Producer Silicon Ranch from Shell",
+      "link": "https://www.esgtoday.com/apollo-to-acquire-1-5-billion-stake-in-clean-energy-producer-silicon-ranch-from-shell/?utm_source=rss&utm_medium=rss&utm_campaign=apollo-to-acquire-1-5-billion-stake-in-clean-energy-producer-silicon-ranch-from-shell",
+      "source": "ESG Today",
+      "publisher": "ESG Today",
+      "published": "2026-12-22T13:50:34+00:00",
+      "description": "Global alternative investment manager Apollo announced an agreement by Apollo-managed funds to acquire Shell’s interest […] Published December 22, 2026 by Mark Segal on ESG Today. The article reports that Apollo-managed funds agreed to buy Shell's interest in Silicon Ranch, a U.S. renewable energy, carbon and battery storage provider, in a deal valued at $1.46 billion . The headline rounds this to $1.5 billion. Silicon Ranch was launched in 2011 and is based in Nashville, Tennessee. It ranks among the largest independent power producers in the U.S. Its utility-scale solar and storage holdings total 8.5 GW, including 4.5 GW operating and 4 GW contracted or under construction, across more than 200 projects in the US and Canada. The article says that demand in the Southeast is rising due to population growth, industrial reshoring and digital infrastructure. Silicon Ranch's portfolio and pipeline are presented as positioning it to meet that demand. Closing is expected in the first half of 2027. At that point, Apollo's funds would become the largest shareholder in Silicon Ranch. For Shell, the sale continues a run of divestments from its renewables assets. Shell recently sold its India-based platform Sprng to Aditya Birla Renewables and its European onshore renewables business to TotalEnergies. Shell's new strategy, announced in March 2025, focuses its Power business on high-grading its portfolio and shifting toward flexible generation, with a goal of around 10% ROACE by 2030. Machteld de Haan, President of Downstream, Renewables and Energy Solutions at Shell, is quoted saying the agreement reflects active portfolio management. It realises value from a minority holding, and the proceeds can be redeployed to areas where Shell has stronger competitive positions.",
+      "trust": 2,
+      "domain": "esgtoday.com",
+      "vetted_feed": true,
+      "category": "decarbonisation",
+      "scores": {
+        "decarbonisation": 4
+      },
+      "jurisdictions": [],
+      "score": 4,
+      "impact": "medium",
+      "matched": [
+        "clean energy"
+      ],
+      "summary": "Apollo-managed funds have agreed to acquire Shell's interest in Silicon Ranch, a Nashville-based US renewable energy, carbon and battery storage provider, in a deal valued at $1.46 billion. Silicon Ranch has 8.5 GW of utility-scale solar and storage, including 4.5 GW operating and 4 GW contracted or under construction, across more than 200 projects in the US and Canada. Closing is expected in the first half of 2027.",
+      "why_it_matters": "Shows a major oil company exiting a large renewable portfolio, which may affect project ownership and renewable supply options for buyers.",
+      "key_points": [
+        "Deal valued at $1.46 billion for Shell's stake in Silicon Ranch.",
+        "Portfolio totals 8.5 GW, with 4.5 GW operating and 4 GW contracted or under construction.",
+        "Covers more than 200 projects in the US and Canada.",
+        "Closing expected in the first half of 2027."
+      ],
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "notable_corporate",
+      "excluded": "",
+      "id": "68ebcdd1e87184d1"
+    },
+    {
+      "title": "Dutch Supreme Court Advisors Back Rejection of Mandatory Emissions Target for Shell",
+      "link": "https://www.esgtoday.com/dutch-supreme-court-advisors-back-rejection-of-mandatory-emissions-target-for-shell/?utm_source=rss&utm_medium=rss&utm_campaign=dutch-supreme-court-advisors-back-rejection-of-mandatory-emissions-target-for-shell",
+      "source": "ESG Today",
+      "publisher": "ESG Today",
+      "published": "2026-12-21T14:33:47+00:00",
+      "description": "The Dutch Advocates-General issued an advisory opinion to the Supreme Court of the Netherlands supporting […] **Source:** ESG Today, \"Dutch Supreme Court Advisors Back Rejection of Mandatory Emissions Target for Shell,\" by Mark Segal, dated 21 December 2026. The article is freely available on the publisher's site. **What happened:** Dutch advisers to the Supreme Court have recommended upholding a ruling that rejected a court-imposed requirement for Shell to cut emissions sharply by the end of the decade. The Advocates-General issued an advisory opinion supporting Shell's win in the case. **Advisers' view:** They concluded that an emissions reduction order against Shell could theoretically be lawful, but there is currently insufficient scientific basis to set a specific emissions duty for the company. They also said the appeals court was incorrect that such an order would be legally ineffective, but agreed there was insufficient basis for a specific reduction duty. **Background:** A Dutch appeals court in 2024 overturned a 2021 ruling in a case brought by Friends of the Earth Netherlands (Milieudefensie). That earlier ruling ordered Shell to cut emissions 45% by 2030 on a 2019 basis, covering Scope 1, 2 and 3 emissions. Scope 3 emissions represent more than 95% of the company's carbon footprint, with \"use of sold products\" accounting for approximately three quarters. **Who is involved:** Milieudefensie welcomed the advice. It upheld the finding that Shell has a responsibility to help mitigate climate change, and highlighted the finding that the court could in principle determine an emissions reduction target for the company. Its lawyer, Roger Cox, said the group remains convinced of the legal basis for attaching a percentage to Shell's obligation, and Milieudefensie will take this into account in its response to the opinion addressed to the Supreme Court. Thomas de Boer, president director of Shell Netherlands, said the opinion supports the appeals court's dismissal of the claims. He argued that government policymaking and customer demand, not piecemeal litigation, will help drive the progress needed in the energy transition. **What happens next:** A Supreme Court ruling is expected in July 2027.",
+      "trust": 2,
+      "domain": "esgtoday.com",
+      "vetted_feed": true,
+      "category": "national_policy",
+      "scores": {
+        "national_policy": 4
+      },
+      "jurisdictions": [
+        "EU"
+      ],
+      "score": 4,
+      "impact": "medium",
+      "matched": [
+        "emissions target"
+      ],
+      "summary": "Dutch Advocates-General have issued an advisory opinion to the Netherlands Supreme Court supporting Shell's win against a court-imposed order to cut emissions sharply by the end of the decade. They said such an order could theoretically be lawful but that there is currently insufficient scientific basis to set a specific reduction duty. They also said the appeals court was wrong that such an order would be legally ineffective. A 2024 appeals ruling had overturned a 2021 decision. The Supreme Court has yet to rule.",
+      "why_it_matters": "Shows how courts may treat company-specific emissions reduction obligations and the scientific evidence needed, relevant to target-setting and litigation risk for large emitters.",
+      "key_points": [
+        "Advocates-General back upholding the appeals court ruling rejecting the Shell reduction order.",
+        "Advisers say a reduction order could theoretically be lawful.",
+        "Insufficient scientific basis currently exists to set a specific emissions duty for Shell.",
+        "Appeals court wrongly held such an order would be legally ineffective.",
+        "A 2024 appeals ruling overturned a 2021 decision in the case."
+      ],
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "regulation_policy",
+      "excluded": "",
+      "id": "2a5b1063d5352958"
+    },
+    {
+      "title": "Carbon credits can pay for protecting a forest. But before they do, who bears the cost? - UNEP",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPdF9KdTFxaU56ZTk0bFRqRjJoOHJTenk2YWliaWN4RUYxeUFrZ3NWc2ZiWl9TelR6ZDVXWHhtZUxaS3B4TG9QaEh6NV9HcVFtOEsxbGE5NUFfQXljYzVvUDRKV3luenNDTjRqVUNIVTRyVmVucHpmM0xYTjJTZGp4VHVma0NiY29tNXpuNDhRRlBVNFNoX2s1Qno3T1hsSHhDOE9UVndwV1RyUER6bW9R?oc=5",
+      "source": "News – carbon markets",
+      "publisher": "UNEP - UN Environment Programme",
+      "published": "2026-12-22T10:12:02+00:00",
+      "description": "The UNEP article \"Carbon credits can pay for protecting a forest. But before they do, who bears the cost?\" is about Ghana's forest carbon credits. - Ghana's forest carbon credits have received TREES certification, making it the first African country to earn this, after roughly two decades of community work and state investment After nearly 20 years of community effort and national investment in its forests, Ghana has become the first African country whose forest carbon credits are certified under TREES. - The certified credits cover about 6.57 million tonnes of avoided carbon dioxide emissions from 2017 to 2021, which the article compares to removing about 1.5 million cars from the road for a year The certified credits represent about 6.57 million tonnes of carbon dioxide emissions avoided between 2017 and 2021, roughly equivalent to taking 1.5 million cars off the road for a year. - Credits are issued only when deforestation falls below a reference level, a historical average, and only once the emissions reductions are verified Ghana earns credits by measuring forest loss nationwide and comparing it with a historical average, known as a reference level. When deforestation falls below that level, the emissions avoided can be converted to credits – but only once they have been verified. - To qualify, Ghana had to build a national emissions monitoring system checked by an independent auditor, and apply safeguards including consultations with communities and Indigenous Peoples, a benefit-sharing plan and a grievance mechanism The TREES standard comes with strict requirements. In order to qualify, Ghana had to put in place a national system to monitor and report forest emissions, then have the results checked by an independent auditor. It also had to apply safeguards to ensure that its forest activities do no harm and provide benefits to local communities. These included consultations with communities and Indigenous Peoples, as well as a benefit-sharing plan and a mechanism for people to raise grievances and seek redress. - Ghana's Forestry Commission built and runs the monitoring system, and UNEP and UN-REDD partners have given technical support Ghana's Forestry Commission built and now runs the national forest monitoring system that produces the data required for TREES. UNEP, alongside partners of the UN-REDD Programme, has been providing technical support to help the government meet the conditions for payment . - The article's central point is that costs arrive before payments. Ghana began the process in 2008–2009, and its first certified credits came 18 years later Ghana started this process in 2008–2009; its first certified credits only came 18 years later. - National and local authorities bore significant costs for systems that needed repeated changes, and farmers lost income and invested labour while waiting for new practices to pay off For national and local authorities there were significant costs associated with building and running the systems behind the credits, and these systems required repeated adjustments as requirements changed. But farmers incurred costs as well. They lost income while waiting for the new practices to pay off, and they put in the labour and learning those practices required. - The Forestry Commission provided earlier non-carbon support, such as farming inputs, training and help with cocoa yields, to offset farmers' lost revenue \"We had to frontload a lot of the non-carbon benefits,\" explains Charles Sarpong Duah of Ghana's Forestry Commission. That meant providing support such as farming inputs, training and help with cocoa yields in order to help compensate the farmers for any lost revenue. - Carbon payments now fund boreholes, schools, health facilities and farming inputs in local communities Today, forest carbon credit payments are funding community assets in Ghana such as boreholes, schools, health facilities and farming inputs. - Martin Krause, Director of UNEP's Climate Change Division, said the next step is ensuring the revenue reaches the people who protected the forest But for Martin Krause, Director of UNEP's Climate Change Division, the certification is only part of the story. \"Stable and rapid forest finance is key to keeping countries and communities engaged in conserving and restoring our natural resources,\" he says. \"The next step is making sure the revenue reaches the people who protected the forest.\" - Sustaining progress requires long-term commitment and finance. The article names governments, communities, carbon buyers, donors and technical and financial partners as sharing that responsibility But certification is only one milestone. Sustaining progress will require long-term commitment and finance, and keeping forests standing will require everyone to share that responsibility.",
+      "trust": 3,
+      "domain": "unep.org",
+      "vetted_feed": false,
+      "category": "carbon_markets",
+      "scores": {
+        "carbon_markets": 4
+      },
+      "jurisdictions": [],
+      "score": 4,
+      "impact": "medium",
+      "matched": [
+        "carbon credits"
+      ],
+      "summary": "UNEP reports that Ghana's forest carbon credits have received TREES certification, making it the first African country to achieve this. The certified credits cover about 6.57 million tonnes of avoided CO2 emissions from 2017 to 2021, roughly equal to removing 1.5 million cars for a year. Credits are issued only when deforestation falls below a reference level, a historical average. The article also examines who bears the costs of protecting the forest before credits are sold.",
+      "why_it_matters": "Shows how jurisdictional REDD-type credits are certified and tied to reference levels, relevant to credit quality and due diligence for offset purchases.",
+      "key_points": [
+        "Ghana is the first African country with forest carbon credits certified under TREES.",
+        "Certified credits cover about 6.57 million tonnes of avoided CO2 from 2017 to 2021.",
+        "Credits are issued only when deforestation falls below a historical reference level."
+      ],
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "data_research",
+      "excluded": "",
+      "id": "a28e6a3b93708906"
+    },
+    {
+      "title": "Putting the implementation hierarchy into practice: DHL’s approach to transport decarbonization",
+      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNT09oVHd4SURKYnhNSVBnOWpmYUN1VDJlU0NfbldmbXlHcy1mRGJINkdpWFdNd1RqOXNQX1JhRU1TM1hEUDVxR3VFLW8yNkk2M2NWYUF3c0JvMzZZUU5JZ0JxU0NtX3cwZDJ4by1iQXZCY1E4Rko3ZU5IXzItcnBLcmNyWjJpdUFVbGpR?oc=5",
+      "source": "News – decarbonisation",
+      "publisher": "Science Based Targets Initiative",
+      "published": "2026-12-21T21:08:57+00:00",
+      "description": "DHL Group, a large international logistics company, set net-zero targets in 2024. DHL explains how it uses the implementation hierarchy when decarbonizing its operations. DHL starts with direct action where it is feasible and extends to shared transport networks. Outsourced transport accounts for more than 80% of DHL Group's total transport activity. DHL Global Forwarding buys capacity from airline, ocean and road carrier partners and operates no aircraft, vehicles or vessels of its own. Activity pools are shared systems where individual shipments cannot be physically traced. Sustainable aviation fuel is mixed with conventional jet fuel at airports, so the exact share carried by each aircraft is unknown. DHL uses book-and-claim to handle this, which separates the physical fuel from its environmental attributes. Lifecycle emissions for biofuels are often around 80% lower than their fossil-fuel equivalents, but supply is limited globally. To ensure integrity, DHL assesses the level of the implementation hierarchy where action is taken and applies controls that link fuel purchases to transport activity, verify benefits, and prevent double counting. These processes are independently reviewed through third-party assurance. DHL's lessons include the following. DHL Global Forwarding introduced \"GoGreen Plus Base\" in 2026, offering lower-emission shipping as a standard option for eligible shipments. Making lower-emission solutions available does not automatically lead to adoption. In road transport, charging infrastructure, grid capacity, and the higher cost of electric trucks can affect deployment rates even within the same geographic market. The article closes by summarizing the framework: act directly where possible, work with value-chain partners within the relevant activity pool where constraints exist, and consider sector-level action only where those options cannot deliver the required change.",
+      "trust": 3,
+      "domain": "sciencebasedtargets.org",
+      "vetted_feed": false,
+      "category": "decarbonisation",
+      "scores": {
+        "decarbonisation": 4
+      },
+      "jurisdictions": [],
+      "score": 4,
+      "impact": "medium",
+      "matched": [
+        "decarbonization"
+      ],
+      "summary": "The Science Based Targets initiative publishes DHL Group's account of applying the implementation hierarchy to transport decarbonisation. DHL set net-zero targets in 2024 and starts with direct action where feasible, then moves to shared networks. Outsourced transport makes up more than 80% of its transport activity. Where fuels and shipments are pooled, DHL uses book-and-claim to separate physical SAF from its environmental attributes, and applies controls to ensure integrity.",
+      "why_it_matters": "Illustrates how a logistics company with mostly outsourced transport applies the implementation hierarchy and book-and-claim controls to Scope 3 freight reductions.",
+      "key_points": [
+        "DHL set net-zero targets in 2024.",
+        "Outsourced transport accounts for more than 80% of DHL Group's transport activity.",
+        "Book-and-claim is used to handle blended sustainable aviation fuel.",
+        "Biofuel lifecycle emissions are often around 80% lower than fossil equivalents, per the article."
+      ],
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "standards_methodology",
+      "excluded": "",
+      "id": "5196fda74f6781bf"
+    },
+    {
+      "title": "Catharos Launches with $68 Million to Cut the Cost of Carbon Removal",
+      "link": "https://www.esgtoday.com/catharos-raises-68-million-to-deploy-low-cost-electrochemical-carbon-removal-solution/?utm_source=rss&utm_medium=rss&utm_campaign=catharos-raises-68-million-to-deploy-low-cost-electrochemical-carbon-removal-solution",
+      "source": "ESG Today",
+      "publisher": "ESG Today",
+      "published": "2026-12-21T17:02:02+00:00",
+      "description": "Carbon capture and energy storage technology developer Catharos announced that it has emerged from stealth […] The article is on ESG Today's site and its full text is publicly visible. **Funding and acquisition:** Catharos, a developer of carbon capture and energy storage technology, has publicly launched after raising $68 million across seed and Series A rounds. The money is meant to turn its technologies into products that make carbon removal affordable and dependable at commercial scale. The company also announced the acquisition of long-duration energy storage startup Flux XII. The Flux XII deal is expected to bring electrochemistry expertise, advanced materials and manufacturing capabilities in-house, and Catharos will use common components across its direct air capture systems and flow batteries, according to the company. **Who is involved:** Co-founded in 2025 by Nobel laureate and former U.S. Secretary of Energy Dr. Steve Chu and Dr. Richard Klausner, former Director of the U.S. National Cancer Institute, Palo Alto, California-based Catharos develops electrochemical technologies for direct air capture (DAC) and flow batteries. Investors in the financing included General Catalyst, Bezos Expeditions, Milky Way Investments, ARCH Venture Partners, Foresite Capital and the Rockefeller Foundation. **Problem and scale:** The company says high construction and operating costs have held back commercial deployment of carbon capture. It cites International Energy Agency estimates that direct air capture and bioenergy with carbon capture must remove 2.7 billion metric tons of carbon dioxide a year by 2050 under the IEA's net zero scenario. Catharos also aims to convert captured carbon dioxide into fuels, chemicals and materials. **Approach:** Catharos plans to combine research and development, component design and manufacturing to lower technology costs and allow commercial-scale deployment without subsidies. **Next steps:** The article gives no specific timelines, further milestones or projects beyond these stated aims.",
+      "trust": 2,
+      "domain": "esgtoday.com",
+      "vetted_feed": true,
+      "category": "carbon_markets",
+      "scores": {
+        "decarbonisation": 2,
+        "carbon_markets": 4
+      },
+      "jurisdictions": [],
+      "score": 6,
+      "impact": "low",
+      "matched": [
+        "carbon capture",
+        "carbon removal"
+      ],
+      "summary": "Carbon capture and energy storage developer Catharos has publicly launched after raising $68 million across seed and Series A rounds. Co-founded in 2025 by Nobel laureate Steve Chu and Richard Klausner, the Palo Alto company aims to make carbon removal affordable at commercial scale. It also announced the acquisition of long-duration storage startup Flux XII, which is expected to add electrochemistry, materials and manufacturing capabilities. Catharos plans common components across its direct air capture systems and flow batteries.",
+      "why_it_matters": "Signals investment in lower-cost engineered carbon removal supply, which may matter for future removal sourcing and cost assumptions.",
+      "key_points": [
+        "Raised $68 million across seed and Series A funding rounds.",
+        "Co-founded in 2025 by Steve Chu and Richard Klausner.",
+        "Acquiring long-duration energy storage startup Flux XII.",
+        "Plans common components across direct air capture systems and flow batteries."
+      ],
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "notable_corporate",
+      "excluded": "",
+      "id": "b76a683dd6547d71"
+    },
+    {
+      "title": "Greenly Acquires Food Sector Carbon Accounting Platform Foodsteps",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPUTEyNHlfdTdpX2xFM3pEN2hNYkRKV0RPaG44NXZBRy1LRUFMUmJ0Vkl2MmpYdjBkNXAyQU5oTmdJYXVzSzlseTJUNml0bEJxWmV1WEM0QzBBWVl4WjdSbWJTV19jckFCMHZiaklublo2TkxCMWoweXpMNG5LZlRpNWNYeXlUTWdtbGN5SEo3bGtKenhTamc?oc=5",
+      "source": "News – emissions accounting",
+      "publisher": "ESG Today",
+      "published": "2026-12-21T14:29:44+00:00",
+      "description": "The article is on ESG Today's site: [Greenly Acquires Food Sector Carbon Accounting Platform Foodsteps](https://www.esgtoday.com/greenly-acquires-food-sector-carbon-accounting-platform-foodsteps/). I could only see search-result excerpts of it, not the full page, so this summary covers those excerpts. Paris-based Greenly is the buyer, and it says the purchase adds food-sector depth to its software. Greenly provides software enabling companies to measure, reduce and report greenhouse gas emissions, with capabilities including Scope 3 emissions measurement at the product level. Foodsteps, the target, is a UK company. It was founded in 2019 by Anya Doherty, out of research at the University of Cambridge . Its tools serve food makers, grocers and foodservice operators in tracking and cutting their environmental effects. Its data assets include a database of more than 45,000 emission factors covering 147 countries. Its platform measures carbon emissions, water consumption and land use across the food value chain, drawing on primary data from farms and suppliers. Doherty says the deal lets Foodsteps reach a global audience and combine its food expertise with Greenly's broader sustainability offering. Greenly CEO Alexis Normand cites the platform's scale, with 4,000+ companies on the platform. He presents the deal as the next step after Greenly's earlier acquisition of Normative, and says each step makes the data finer. And finer data means actions that move a footprint. The article places the deal within a wave of consolidation: the transaction follows Greenly's recent acquisition of missions measurement and management software provider Normative, amid a series of acquisitions this year in the carbon accounting space, including the acquisition of Optera by Green Project Technologies, of Minimum by Novisto, and of Plan A by Diginex. The article does not state the purchase price, the completion date or any next steps.",
+      "trust": 3,
+      "domain": "esgtoday.com",
+      "vetted_feed": false,
+      "category": "emissions_accounting",
+      "scores": {
+        "emissions_accounting": 6
+      },
+      "jurisdictions": [],
+      "score": 6,
+      "impact": "low",
+      "matched": [
+        "carbon accounting"
+      ],
+      "summary": "Paris-based Greenly, a greenhouse gas measurement software provider, is acquiring UK food-sector carbon accounting platform Foodsteps. Foodsteps was founded in 2019 out of University of Cambridge research and serves food makers, grocers and foodservice operators. Its database holds more than 45,000 emission factors covering 147 countries. The platform measures carbon, water and land use across food value chains using farm and supplier primary data. The founder says the deal will help Foodsteps reach a global market. Only search excerpts were available.",
+      "why_it_matters": "Consolidation among carbon accounting tools brings food-specific emission factors and primary supplier data into larger platforms, relevant to Scope 3 product footprinting.",
+      "key_points": [
+        "Foodsteps holds more than 45,000 emission factors covering 147 countries.",
+        "Platform measures carbon, water consumption and land use in food supply chains.",
+        "Foodsteps was founded in 2019 by Anya Doherty, out of Cambridge research."
+      ],
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "notable_corporate",
+      "excluded": "",
+      "id": "f6b35698df1e230e"
+    },
+    {
+      "title": "Metafin Raises $16 Million to Help India Homes, Businesses Transition to Clean Energy",
+      "link": "https://www.esgtoday.com/metafin-raises-16-million-to-help-india-homes-businesses-transition-to-clean-energy/?utm_source=rss&utm_medium=rss&utm_campaign=metafin-raises-16-million-to-help-india-homes-businesses-transition-to-clean-energy",
+      "source": "ESG Today",
+      "publisher": "ESG Today",
+      "published": "2026-12-22T14:16:30+00:00",
+      "description": "Solar financing platform Metafin announced today that it has raised INR 150 crore (USD$16 million) […] The article is on ESG Today's website, and the full text is publicly available. It reports that Metafin, an Indian solar financing company, has raised INR 150 crore (about USD 16 million) in a Series B round to expand solar access in rural India Solar financing platform Metafin announced today that it has raised INR 150 crore (USD$16 million) in a Series B funding round, aimed at expanding access to solar energy in rural India. **Company:** Metafin is a non-banking financial company based in India that was founded in 2018 by Sandeep Chopra and Aditya Shah Founded in 2018 by Sandeep Chopra and Aditya Shah, India-based Metafin is a non-banking financial company (NBFC) specializing in financing off-grid solar projects for underserved households and micro, small and medium-sized enterprises (MSMEs). . It pairs digital lending with local solar installers and real-time energy monitoring, helping customers switch from diesel systems to solar. **Investors:** Lightrock led the round, and existing investors also took part. The investment came through Lightrock's Accelerate7 strategy, which backs businesses that support UN Sustainable Development Goal 7 on affordable, clean energy. **Customers and results:** Chopra says four in ten clients are borrowing for the first time, and most repay within three years. **Next steps:** Metafin will use the new capital to deepen its presence in current states, enter new ones, and invest in technology, credit capabilities and services. Its stated goal is to power one million solar users by 2030.",
+      "trust": 2,
+      "domain": "esgtoday.com",
+      "vetted_feed": true,
+      "category": "decarbonisation",
+      "scores": {
+        "decarbonisation": 4
+      },
+      "jurisdictions": [
+        "India"
+      ],
+      "score": 4,
+      "impact": "low",
+      "matched": [
+        "clean energy"
+      ],
+      "summary": "India-based solar financing company Metafin has raised INR 150 crore (about USD 16 million) in a Series B round to expand solar access in rural India. Founded in 2018 by Sandeep Chopra and Aditya Shah, Metafin is a non-banking financial company that finances off-grid solar for underserved households and MSMEs. It combines digital lending with local installers and real-time energy monitoring.",
+      "why_it_matters": "Growing off-grid solar finance in India expands distributed clean power access, relevant to clean energy supply in emerging-market value chains.",
+      "key_points": [
+        "Raised INR 150 crore (about USD 16 million) in a Series B round.",
+        "Founded in 2018 by Sandeep Chopra and Aditya Shah.",
+        "Finances off-grid solar for households and micro, small and medium enterprises."
+      ],
+      "summarised_by": "claude-haiku-5-5",
+      "story_type": "notable_corporate",
+      "excluded": "",
+      "id": "5f56b2078fada742"
+    }
+  ],
+  "excluded": [
+    {
+      "title": "Seeing it from the supplier’s side: from Scope 3 reporting to real change",
+      "publisher": "edie",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPaTBwSVJadnJKb09jSlVoalY1WC1xUGlNbXB2cUZncld4dVRvdno5RnRwM3pELWlTb00tbTBzVWVyeURRT011ZW9nNzlUMGlGSlUwcUNtN3lMWktubDdwQUltdjU2bkxKeHEwUXZiOHFWVzdxTnBTRENlYUwyUjFnUUhRZjBGMTdSV0lBV0NzY1RNVnRHOVJNY9IBpAFBVV95cUxOam9oQVVOOGVfNkNZNTVtZkpnUnlBdXlxQ3lkaFQ1ZnNDQl9TWkJVd1B0OGV0TWt1LS1FekRMT3o3cDRRdXNWU2RrX2NZOU1DN2tGbXhET3pwWmxwak5jV1hRRVJmX0FpMzBuYUFGOGFXM3J3dnhJYjJYSVpIN1hQcGU5c0lHd3ZBUFBkclB0MUwwYUUwVFEzeE1aVEZObWpxbXBYTA?oc=5",
+      "reason": "ai:vendor_marketing"
+    },
+    {
+      "title": "My year-end gratitude list for California’s clean energy wins",
+      "publisher": "Canary Media",
+      "link": "https://www.canarymedia.com/articles/clean-energy/california-clean-energy-wins",
+      "reason": "ai:opinion"
+    },
+    {
+      "title": "Five North Carolina towns get federal grant for clean energy microgrids",
+      "publisher": "Canary Media",
+      "link": "https://www.canarymedia.com/articles/clean-energy/five-north-carolina-towns-microgrids",
+      "reason": "ai:routine_company"
+    },
+    {
+      "title": "What to read, watch, and play this holiday season if you’re into clean energy",
+      "publisher": "Canary Media",
+      "link": "https://www.canarymedia.com/articles/culture/clean-energy-books-movies-games-recommendations",
+      "reason": "ai:opinion"
+    },
+    {
+      "title": "Canopy Growth Announces Chief Financial Officer Transition Plan",
+      "publisher": "The Globe and Mail",
+      "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOY01pVWFfbmlETXZMcWhxT1JZeUFlbGZ0cGNOTDM4TGk2d3VEb3VOeTlVX3ZTY1ItRV83QjIxTENpWGhlRDZhdXNGR1Z0OGtrQ3N5Mm5HODhMTXNMNEFhWndlak5lSTQ5d1RPSFBXN01zWEtwa1FIQ05iUzlZR0otZ1RoaVU1NFFwZWxobkFjM3oyY05SSlVYUzZ3Yi0zT1VYUHFIN0JFVk4tV0JsNjBMQ0J0Z0pDM3N4SnUyRWtrNXVJZE9XcmZPa0tSdEVrOTJyT2RZcERYQ0x2aU1C?oc=5",
+      "reason": "ai:routine_company"
+    }
+  ]
+}
